@@ -3,6 +3,7 @@ import { Text, View } from "react-native";
 import Button from "../common/Button";
 import { useTranslation } from "react-i18next";
 import { TRANSLATIONS_NAMESPACES } from "@/constants/translations";
+import { ComponentColors } from "@/constants/colors";
 
 export default function PortfolioSummary() {
   const { t: tDashboard } = useTranslation(TRANSLATIONS_NAMESPACES.DASHBOARD);
@@ -12,7 +13,7 @@ export default function PortfolioSummary() {
         <Text className="text-base text-neutral-900">
           {tDashboard("portfolio")}
         </Text>
-        <Feather name="eye" size={16} color="#6b7280" />
+        <Feather name="eye" size={16} color={ComponentColors.darkGrey} />
       </View>
       <Text className="text-5xl font-extrabold tracking-tight text-neutral-900">
         {tDashboard("usdValue", {

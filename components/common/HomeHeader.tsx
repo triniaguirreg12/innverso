@@ -2,6 +2,7 @@ import { Feather } from "@expo/vector-icons";
 import { Text, View } from "react-native";
 import { TRANSLATIONS_NAMESPACES } from "@/constants/translations";
 import { useTranslation } from "react-i18next";
+import { ComponentColors } from "@/constants/colors";
 
 export default function HomeHeader() {
   const { t: tDashboard } = useTranslation(TRANSLATIONS_NAMESPACES.DASHBOARD);
@@ -26,13 +27,13 @@ export default function HomeHeader() {
           onPress={() => console.log("bell")}
           name="bell"
           size={20}
-          color="#4b5563"
+          color={ComponentColors.darkGrey}
         />
         <Feather
           onPress={() => console.log("settings")}
           name="settings"
           size={20}
-          color="#4b5563"
+          color={ComponentColors.darkGrey}
         />
       </View>
     </View>
