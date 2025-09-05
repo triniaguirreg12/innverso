@@ -1,0 +1,17 @@
+{
+  "welcomeMessage": "Hola {{name}}!",
+  "userInitials": "{{initials}}",
+  "portfolio": "Portafolio",
+  "viewDetail": "Ver detalle",
+  "balance": "Balance",
+  "deposit": "Depositar",
+  "withdraw": "Retirar",
+  "exchange": "Intercambiar",
+  "buy": "Comprar acciones",
+  "usdValue": "{{value}} USD",
+  "transactions": "Transacciones",
+  "date": "Fecha {{date}}",
+  "availableBalances": "Balances disponibles",
+  "current": "Actual",
+  "forStocks": "Para acciones"
+}
