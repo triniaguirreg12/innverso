@@ -4,15 +4,18 @@ import { TRANSLATIONS_NAMESPACES } from "@/constants/translations";
 import { usePathname } from "expo-router";
 import { View } from "react-native";
 import TabItem from "./TabItem";
+import HomeIcon from "@/assets/home.svg";
+import PortfolioIcon from "@/assets/portfolio.svg";
+import MarketIcon from "@/assets/market.svg";
 
 export default function TabBar() {
   const pathname = usePathname();
   const { t } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
 
   const tabs: Tab[] = [
-    { href: "/home", label: t("home"), icon: "home" },
-    { href: "/portfolio", label: t("portfolio"), icon: "pie-chart" },
-    { href: "/market", label: t("market"), icon: "bar-chart-2" },
+    { href: "/home", label: t("home"), icon: HomeIcon },
+    { href: "/portfolio", label: t("portfolio"), icon: PortfolioIcon },
+    { href: "/market", label: t("market"), icon: MarketIcon },
   ];
 
   return (
@@ -23,7 +26,7 @@ export default function TabBar() {
             key={String(t.href)}
             href={t.href}
             label={t.label}
-            icon={t.icon}
+            Icon={t.icon}
             active={pathname === t.href}
           />
         ))}

@@ -1,17 +1,16 @@
 import { Link } from "expo-router";
 import { Pressable, Text } from "react-native";
-import { Feather } from "@expo/vector-icons";
-import { ComponentColors } from "@/constants/colors";
+import { ComponentColors } from "@/constants/Colors";
 
 export default function TabItem({
   href,
   label,
-  icon,
+  Icon,
   active,
 }: {
   href: string;
   label: string;
-  icon: React.ComponentProps<typeof Feather>["name"];
+  Icon: React.FC<any>;
   active: boolean;
 }) {
   return (
@@ -20,7 +19,7 @@ export default function TabItem({
         accessibilityRole="button"
         className={`flex-1 items-center justify-center py-2`}
       >
-        <Feather name={icon} size={22} color={ComponentColors.white} />
+        <Icon height={22} width={22} />
         <Text className="mt-1 text-xs text-white">{label}</Text>
       </Pressable>
     </Link>

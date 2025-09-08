@@ -1,8 +1,8 @@
-import { Feather } from "@expo/vector-icons";
 import { Text, View } from "react-native";
 import { TRANSLATIONS_NAMESPACES } from "@/constants/translations";
 import { useTranslation } from "react-i18next";
-import { ComponentColors } from "@/constants/colors";
+import BellIcon from "@/assets/bell.svg";
+import SettingsIcon from "@/assets/settings.svg";
 
 export default function HomeHeader() {
   const { t: tDashboard } = useTranslation(TRANSLATIONS_NAMESPACES.DASHBOARD);
@@ -23,17 +23,15 @@ export default function HomeHeader() {
         </Text>
       </View>
       <View className="flex-row items-center gap-x-3">
-        <Feather
+        <BellIcon
           onPress={() => console.log("bell")}
-          name="bell"
-          size={20}
-          color={ComponentColors.darkGrey}
+          height={20}
+          width={20}
         />
-        <Feather
+        <SettingsIcon
           onPress={() => console.log("settings")}
-          name="settings"
-          size={20}
-          color={ComponentColors.darkGrey}
+          height={20}
+          width={20}
         />
       </View>
     </View>

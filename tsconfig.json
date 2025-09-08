@@ -5,11 +5,13 @@
     "paths": {
       "@/*": ["./*"]
     },
-    "types": ["nativewind/types"]
+    "types": ["nativewind/types"],
+    "typeRoots": ["./types", "./node_modules/@types"]
   },
   "include": [
     "**/*.ts",
     "**/*.tsx",
+    "**/*.d.ts",
     ".expo/types/**/*.ts",
     "expo-env.d.ts",
     "nativewind-env.d.ts",

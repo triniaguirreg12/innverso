@@ -1,9 +1,8 @@
 import { Text, View } from "react-native";
-import { Feather } from "@expo/vector-icons";
 import Button from "../common/Button";
 import { useTranslation } from "react-i18next";
 import { TRANSLATIONS_NAMESPACES } from "@/constants/translations";
-import { ComponentColors } from "@/constants/colors";
+import InfoIcon from "@/assets/info.svg";
 
 export default function BalanceContainer() {
   const { t: tDashboard } = useTranslation(TRANSLATIONS_NAMESPACES.DASHBOARD);
@@ -17,7 +16,7 @@ export default function BalanceContainer() {
         <Text className="text-xs text-neutral-500">
           {tDashboard("current")}
         </Text>
-        <Feather name="info" size={16} color={ComponentColors.darkGrey} />
+        <InfoIcon height={16} width={16}  />
       </View>
       <Text className="text-2xl font-bold text-neutral-900 mb-3">
         {tDashboard("usdValue", {
@@ -38,7 +37,7 @@ export default function BalanceContainer() {
         <Text className="text-xs text-neutral-500">
           {tDashboard("forStocks")}
         </Text>
-        <Feather name="info" size={16} color={ComponentColors.darkGrey} />
+        <InfoIcon height={16} width={16}  />
       </View>
       <Text className="text-2xl font-bold text-neutral-900 mb-3">
         30,00 USD

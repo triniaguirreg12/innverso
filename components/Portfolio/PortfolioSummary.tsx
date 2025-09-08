@@ -1,9 +1,9 @@
-import { Feather } from "@expo/vector-icons";
 import { Text, View } from "react-native";
 import Button from "../common/Button";
 import { useTranslation } from "react-i18next";
 import { TRANSLATIONS_NAMESPACES } from "@/constants/translations";
-import { ComponentColors } from "@/constants/colors";
+import { ComponentColors } from "@/constants/Colors";
+import EyeIcon from "@/assets/eye.svg";
 
 export default function PortfolioSummary() {
   const { t: tDashboard } = useTranslation(TRANSLATIONS_NAMESPACES.DASHBOARD);
@@ -13,7 +13,7 @@ export default function PortfolioSummary() {
         <Text className="text-base text-neutral-900">
           {tDashboard("portfolio")}
         </Text>
-        <Feather name="eye" size={16} color={ComponentColors.darkGrey} />
+        <EyeIcon height={16} width={16} />
       </View>
       <Text className="text-5xl font-extrabold tracking-tight text-neutral-900">
         {tDashboard("usdValue", {
