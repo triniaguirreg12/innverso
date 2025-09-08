@@ -4,9 +4,9 @@ import { TRANSLATIONS_NAMESPACES } from "@/constants/translations";
 import { usePathname } from "expo-router";
 import { View } from "react-native";
 import TabItem from "./TabItem";
-import HomeIcon from "@/assets/home.svg";
-import PortfolioIcon from "@/assets/portfolio.svg";
-import MarketIcon from "@/assets/market.svg";
+import HomeIcon from "@/assets/svg/home.svg";
+import PortfolioIcon from "@/assets/svg/portfolio.svg";
+import MarketIcon from "@/assets/svg/market.svg";
 
 export default function TabBar() {
   const pathname = usePathname();

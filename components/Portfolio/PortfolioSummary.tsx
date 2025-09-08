@@ -3,7 +3,7 @@ import Button from "../common/Button";
 import { useTranslation } from "react-i18next";
 import { TRANSLATIONS_NAMESPACES } from "@/constants/translations";
 import { ComponentColors } from "@/constants/Colors";
-import EyeIcon from "@/assets/eye.svg";
+import EyeIcon from "@/assets/svg/eye.svg";
 
 export default function PortfolioSummary() {
   const { t: tDashboard } = useTranslation(TRANSLATIONS_NAMESPACES.DASHBOARD);
@@ -13,7 +13,7 @@ export default function PortfolioSummary() {
         <Text className="text-base text-neutral-900">
           {tDashboard("portfolio")}
         </Text>
-        <EyeIcon height={16} width={16} />
+        <EyeIcon height={16} width={16} color={ComponentColors.makoGrey} />
       </View>
       <Text className="text-5xl font-extrabold tracking-tight text-neutral-900">
         {tDashboard("usdValue", {

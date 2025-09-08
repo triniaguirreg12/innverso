@@ -19,7 +19,7 @@ export default function TabItem({
         accessibilityRole="button"
         className={`flex-1 items-center justify-center py-2`}
       >
-        <Icon height={22} width={22} />
+        <Icon height={22} width={22} color={ComponentColors.white} />
         <Text className="mt-1 text-xs text-white">{label}</Text>
       </Pressable>
     </Link>
