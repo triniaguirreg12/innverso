@@ -1,0 +1,31 @@
+{
+  "welcomeMessage": "Hola {{name}}!",
+  "userInitials": "{{initials}}",
+  "portfolio": "Portafolio",
+  "viewDetail": "Ver detalle",
+  "balance": "Balance",
+  "deposit": "Depositar",
+  "withdraw": "Retirar",
+  "exchange": "Intercambiar",
+  "buy": "Comprar acciones",
+  "usdValue": "{{value}} USD",
+  "transactions": "Transacciones",
+  "date": "Fecha {{date}}",
+  "availableBalances": "Balances disponibles",
+  "current": "Actual",
+  "forStocks": "Para acciones",
+  "modals": {
+    "current": {
+      "title": "Balance actual",
+      "content": "El Balance Actual es el disponible para acceder a Real Estate o P2P.",
+      "acceptLabel": "Retirar",
+      "cancelLabel": "Depositar"
+    },
+    "forStocks": {
+      "title": "Balance para Acciones",
+      "content": "Balance disponible para utlizar únicamente en acciones.",
+      "acceptLabel": "Comprar acciones",
+      "cancelLabel": "Intercambiar"
+    }
+  }
+}

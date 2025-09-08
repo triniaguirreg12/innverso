@@ -1,19 +1,9 @@
-const tintColorLight = '#2f95dc';
-const tintColorDark = '#fff';
+export const ComponentColors = {
+  white: "#ffffff",
+  black: "#000000",
+  darkGrey: "#6b7280",
+  red: "#ef4444",
+  makoGrey: "#3E464F",
+} as const;
 
-export default {
-  light: {
-    text: '#000',
-    background: '#fff',
-    tint: tintColorLight,
-    tabIconDefault: '#ccc',
-    tabIconSelected: tintColorLight,
-  },
-  dark: {
-    text: '#fff',
-    background: '#000',
-    tint: tintColorDark,
-    tabIconDefault: '#ccc',
-    tabIconSelected: tintColorDark,
-  },
-};
+export type ComponentColor = keyof typeof ComponentColors;
