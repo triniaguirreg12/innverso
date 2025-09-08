@@ -9,7 +9,7 @@ import {
   buttonStyles,
 } from "./styles";
 
-export type ButtonIntents = "primary" | "secondary" | "link";
+export type ButtonIntents = "primary" | "secondary" | "link" | "primarySquare" | "secondarySquare";
 export type ButtonSizes = "sm" | "md" | "lg" | "xl";
 
 export default function Button({
@@ -57,7 +57,10 @@ export default function Button({
           <Icon height={ICON_SIZE} width={ICON_SIZE} />
         </View>
       )}
-      <Text className="text-sm font-semibold text-white">
+      <Text className={cx("text-sm font-semibold text-center", {
+        "text-white": intent === "primary" || intent === "primarySquare",
+        "text-neutral-900": intent === "secondary" || intent === "secondarySquare",
+      })}>
         {loading ? loadingText || tCommon("loading") : title}
       </Text>
     </Pressable>

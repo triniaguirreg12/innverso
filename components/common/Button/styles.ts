@@ -3,14 +3,18 @@ import { cva } from "class-variance-authority";
 export const ICON_SIZE = 20;
 
 export const buttonStyles = cva(
-  "flex items-center justify-center font-semibold rounded-full h-fit focus:outline-none focus:ring border cursor-pointer disabled:cursor-default",
+  "flex items-center justify-center font-semibold h-fit focus:outline-none focus:ring border cursor-pointer disabled:cursor-default",
   {
     variants: {
       intent: {
         primary:
-          "bg-primary-gray border-primary-gray text-white focus:ring-neutral-300 hover:opacity-90 disabled:opacity-50",
+          "rounded-full bg-primary-gray border-primary-gray text-white focus:ring-neutral-300 hover:opacity-90 disabled:opacity-50",
         secondary:
-          "bg-transparent border-neutral-300 text-neutral-900 focus:ring-neutral-300 hover:bg-neutral-100 disabled:text-neutral-300",
+          "rounded-full bg-transparent border-neutral-300 text-neutral-900 focus:ring-neutral-300 hover:bg-neutral-100 disabled:text-neutral-300",
+        primarySquare:
+          "rounded-xl bg-primary-gray border-primary-gray text-white focus:ring-neutral-300 hover:opacity-90 disabled:opacity-50",
+        secondarySquare:
+          "rounded-xl bg-transparent border-neutral-300 text-neutral-900 focus:ring-neutral-300 hover:bg-neutral-100 disabled:text-neutral-300",
         link: "bg-transparent border-transparent text-primary-700 focus:ring-transparent hover:text-primary-800 disabled:text-neutral-300 disabled:cursor-default",
       },
       size: {
@@ -51,6 +55,8 @@ export const buttonIconStyles = cva("w-5 h-5", {
     intent: {
       primary: "text-white",
       secondary: "text-neutral-900",
+      primarySquare: "text-white",
+      secondarySquare: "text-neutral-900",
       link: "text-primary-700",
     },
     size: {
