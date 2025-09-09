@@ -1,3 +1,11 @@
 {
-  "title": "Mercado"
+  "title": "Mercado",
+  "equitiesTitle": "Acciones",
+  "equitiesSubtitle": "Lorem ipsum dolor sit amet consectetur adipiscing elit phasellus, sodales turpis pharetra vivamus fermentum nisi sed felis facilisis, consequat ligula tristique ante ultricies habitant dictumst.",
+  "realEstateTitle": "Real Estate",
+  "realEstateSubtitle": "Lorem ipsum dolor sit amet consectetur adipiscing elit phasellus, sodales turpis pharetra vivamus fermentum nisi sed felis facilisis, consequat ligula tristique ante ultricies habitant dictumst.",
+  "cryptoTitle": "Crypto",
+  "cryptoSubtitle": "Lorem ipsum dolor sit amet consectetur adipiscing elit phasellus, sodales turpis pharetra vivamus fermentum nisi sed felis facilisis, consequat ligula tristique ante ultricies habitant dictumst.",
+  "p2pTitle": "P2P",
+  "p2pSubtitle": "Lorem ipsum dolor sit amet consectetur adipiscing elit phasellus, sodales turpis pharetra vivamus fermentum nisi sed felis facilisis, consequat ligula tristique ante ultricies habitant dictumst."
 }

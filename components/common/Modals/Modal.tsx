@@ -42,7 +42,7 @@ export function Modal({
       <View className="flex-1 items-center justify-center bg-black/50 px-4">
         <Pressable accessibilityRole="button" onPress={handleClose} className="absolute inset-0" />
 
-        <View className="w-[90%] max-w-[400px] rounded-2xl border border-neutral-200 bg-white p-6 shadow-lg shadow-black/10">
+        <View className="border-main-background w-[90%] max-w-[400px] rounded-2xl border bg-white p-6 shadow-lg shadow-black/10">
           {showCloseIcon && !onlyShowCross ? (
             <Pressable
               accessibilityLabel="Close"

@@ -16,8 +16,14 @@ export default function TabItem({
   return (
     <Link href={href as any} asChild>
       <Pressable accessibilityRole="button" className={`flex-1 items-center justify-center py-2`}>
-        <Icon height={22} width={22} color={ComponentColors.white} />
-        <Text className="mt-1 text-xs text-white">{label}</Text>
+        <Icon
+          height={22}
+          width={22}
+          color={active ? ComponentColors.menuItemActive : ComponentColors.menuItemInactive}
+        />
+        <Text className={`mt-1 text-xs ${active ? 'text-menu-item-active' : 'text-menu-item-inactive'}`}>
+          {label}
+        </Text>
       </Pressable>
     </Link>
   );
