@@ -19,16 +19,20 @@ export default function TabBar() {
     { href: '/market', label: t('market'), icon: MarketIcon }
   ];
 
+  const isActive = (href: string, index: number) => {
+    return pathname === href || (!tabs.some(tab => tab.href === pathname) && index === 0);
+  };
+
   return (
     <View className="mx-4 mb-4 rounded-2xl bg-primary-gray px-4 pb-5 pt-2">
       <View className="flex-row items-center">
-        {tabs.map(t => (
+        {tabs.map((t, index) => (
           <TabItem
             key={String(t.href)}
             href={t.href}
             label={t.label}
             Icon={t.icon}
-            active={pathname === t.href}
+            active={isActive(t.href, index)}
           />
         ))}
       </View>

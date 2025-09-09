@@ -1,5 +1,6 @@
 import InfoIcon from '@/assets/svg/info-modal.svg';
 import Button from '@/components/common/Button';
+import { dSizeX3_75 } from '@/constants/dimensions';
 import React from 'react';
 import { Pressable, Modal as RNModal, Text, View } from 'react-native';
 
@@ -42,7 +43,7 @@ export function Modal({
       <View className="flex-1 items-center justify-center bg-black/50 px-4">
         <Pressable accessibilityRole="button" onPress={handleClose} className="absolute inset-0" />
 
-        <View className="w-[90%] max-w-[400px] rounded-2xl border border-neutral-200 bg-white p-6 shadow-lg shadow-black/10">
+        <View className="border-main-background w-[90%] max-w-[400px] rounded-2xl border bg-white p-6 shadow-lg shadow-black/10">
           {showCloseIcon && !onlyShowCross ? (
             <Pressable
               accessibilityLabel="Close"
@@ -56,7 +57,7 @@ export function Modal({
           ) : null}
 
           <View className="mt-1 flex-row items-center justify-center">
-            <EffectiveIcon height={60} width={60} />
+            <EffectiveIcon height={dSizeX3_75} width={dSizeX3_75} />
             {onlyShowCross ? (
               <Pressable
                 accessibilityLabel="Close"
