@@ -20,9 +20,7 @@ export default function TabBar() {
   ];
 
   const isActive = (href: string, index: number) => {
-    if (pathname === href) return true;
-    if (!tabs.some(tab => tab.href === pathname) && index === 0) return true;
-    return false;
+    return pathname === href || (!tabs.some(tab => tab.href === pathname) && index === 0);
   };
 
   return (

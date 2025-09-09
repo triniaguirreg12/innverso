@@ -8,6 +8,7 @@ import { Pressable, Text, View } from 'react-native';
 
 import Button from '../common/Button';
 import Modal from '../common/Modals/Modal';
+import { dSize } from '@/constants/dimensions';
 
 type DialogKey = 'current' | 'forStocks';
 
@@ -31,7 +32,7 @@ export default function BalanceContainer() {
       <View className="mt-4 flex-row items-center justify-between">
         <Text className="text-xs text-neutral-500">{tDashboard('current')}</Text>
         <Pressable accessibilityRole="button" onPress={() => openDialog('current')}>
-          <InfoIcon height={16} width={16} color={ComponentColors.makoGrey} />
+          <InfoIcon height={dSize} width={dSize} color={ComponentColors.makoGrey} />
         </Pressable>
       </View>
       <Text className="mb-3 text-2xl font-bold text-neutral-900">
@@ -52,7 +53,7 @@ export default function BalanceContainer() {
       <View className="flex-row items-center justify-between">
         <Text className="text-xs text-neutral-500">{tDashboard('forStocks')}</Text>
         <Pressable accessibilityRole="button" onPress={() => openDialog('forStocks')}>
-          <InfoIcon height={16} width={16} color={ComponentColors.makoGrey} />
+          <InfoIcon height={dSize} width={dSize} color={ComponentColors.makoGrey} />
         </Pressable>
       </View>
       <Text className="mb-3 text-2xl font-bold text-neutral-900">30,00 USD</Text>

@@ -17,11 +17,11 @@ export function PrimaryAppBar({
 }: PrimaryAppBarProps) {
   const router = useRouter();
 
-  function handleBack() {
+  const handleBack = () => {
     if (onPopNavigate) onPopNavigate();
     if (onPop) onPop();
     router.back();
-  }
+  };
 
   return (
     <SafeAreaView className={`bg-main-background`}>

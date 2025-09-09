@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 
 import Button from '../common/Button';
+import { dSize } from '@/constants/dimensions';
 
 export default function PortfolioSummary() {
   const { t: tDashboard } = useTranslation(TRANSLATIONS_NAMESPACES.DASHBOARD);
@@ -12,7 +13,7 @@ export default function PortfolioSummary() {
     <View className="items-center gap-y-3 rounded-2xl bg-neutral-100 p-5">
       <View className="flex-row items-center gap-x-2">
         <Text className="text-base text-neutral-900">{tDashboard('portfolio')}</Text>
-        <EyeIcon height={16} width={16} color={ComponentColors.makoGrey} />
+        <EyeIcon height={dSize} width={dSize} color={ComponentColors.makoGrey} />
       </View>
       <Text className="text-5xl font-extrabold tracking-tight text-neutral-900">
         {tDashboard('usdValue', {
