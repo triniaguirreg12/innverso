@@ -1,10 +1,10 @@
-import React from "react";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { ScrollView } from "react-native";
-import HomeHeader from "@/components/common/HomeHeader";
-import PortfolioSummary from "@/components/portfolio/PortfolioSummary";
-import BalanceContainer from "@/components/Balance/BalanceContainer";
-import TransactionsContainer from "@/components/transactions/TransactionsContainer";
+import BalanceContainer from '@/components/Balance/BalanceContainer';
+import HomeHeader from '@/components/common/HomeHeader';
+import PortfolioSummary from '@/components/portfolio/PortfolioSummary';
+import TransactionsContainer from '@/components/transactions/TransactionsContainer';
+import React from 'react';
+import { ScrollView } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function HomeScreen() {
   return (

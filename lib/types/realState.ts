@@ -1,4 +1,4 @@
-import { PaginationOptions } from "@/lib/types/pagination";
+import { PaginationOptions } from '@/lib/types/pagination';
 
 export interface GetRealState {
   id: number;
