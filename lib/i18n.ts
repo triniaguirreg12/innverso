@@ -1,30 +1,29 @@
-import i18n from "i18next";
-import { initReactI18next } from "react-i18next";
-
-import esCommon from "@/locales/es/common.json";
-import esDashboard from "@/locales/es/dashboard.json";
-import esMarket from "@/locales/es/market.json";
-import esPortfolio from "@/locales/es/portfolio.json";
+import esCommon from '@/locales/es/common.json';
+import esDashboard from '@/locales/es/dashboard.json';
+import esMarket from '@/locales/es/market.json';
+import esPortfolio from '@/locales/es/portfolio.json';
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
 
 const resources = {
   es: {
     common: esCommon,
     dashboard: esDashboard,
     market: esMarket,
-    portfolio: esPortfolio,
-  },
+    portfolio: esPortfolio
+  }
 } as const;
 
 // Initialize i18next for React Native / Expo
 void i18n.use(initReactI18next).init({
-  compatibilityJSON: "v4",
+  compatibilityJSON: 'v4',
   resources,
-  lng: "es",
-  fallbackLng: "es",
-  ns: ["common", "dashboard", "market", "portfolio"],
-  defaultNS: "common",
+  lng: 'es',
+  fallbackLng: 'es',
+  ns: ['common', 'dashboard', 'market', 'portfolio'],
+  defaultNS: 'common',
   interpolation: { escapeValue: false },
-  react: { useSuspense: false },
+  react: { useSuspense: false }
 });
 
 export default i18n;

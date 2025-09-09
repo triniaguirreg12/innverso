@@ -1,7 +1,7 @@
-import React from "react";
-import { Modal as RNModal, View, Text, Pressable } from "react-native";
-import Button from "@/components/common/Button";
-import InfoIcon from "@/assets/svg/info-modal.svg";
+import InfoIcon from '@/assets/svg/info-modal.svg';
+import Button from '@/components/common/Button';
+import React from 'react';
+import { Pressable, Modal as RNModal, Text, View } from 'react-native';
 
 interface ModalProps {
   visible: boolean;
@@ -30,7 +30,7 @@ export function Modal({
   showCloseIcon = true,
   showCancelButton = false,
   showAcceptButton = true,
-  CustomIcon,
+  CustomIcon
 }: ModalProps) {
   const EffectiveIcon = (CustomIcon || InfoIcon) as React.ComponentType<any>;
   function handleClose() {
@@ -38,18 +38,9 @@ export function Modal({
   }
 
   return (
-    <RNModal
-      transparent
-      animationType="fade"
-      visible={visible}
-      onRequestClose={handleClose}
-    >
+    <RNModal transparent animationType="fade" visible={visible} onRequestClose={handleClose}>
       <View className="flex-1 items-center justify-center bg-black/50 px-4">
-        <Pressable
-          accessibilityRole="button"
-          onPress={handleClose}
-          className="absolute inset-0"
-        />
+        <Pressable accessibilityRole="button" onPress={handleClose} className="absolute inset-0" />
 
         <View className="w-[90%] max-w-[400px] rounded-2xl border border-neutral-200 bg-white p-6 shadow-lg shadow-black/10">
           {showCloseIcon && !onlyShowCross ? (
@@ -80,9 +71,7 @@ export function Modal({
           </View>
 
           <View className="mt-4 items-center">
-            <Text className="text-center text-base font-semibold text-neutral-900">
-              {title}
-            </Text>
+            <Text className="text-center text-base font-semibold text-neutral-900">{title}</Text>
           </View>
 
           {content ? (
@@ -94,23 +83,23 @@ export function Modal({
           {!onlyShowCross ? (
             <View className="mt-6 flex-row gap-x-3">
               {showCancelButton ? (
-                  <Button
-                    title={cancelLabel || "Depositar"}
-                    onPress={onCancel || handleClose}
-                    intent="primarySquare"
-                    width="full"
-                    className="bg-black border-black"
-                  />
+                <Button
+                  title={cancelLabel || 'Depositar'}
+                  onPress={onCancel || handleClose}
+                  intent="primarySquare"
+                  width="full"
+                  className="border-black bg-black"
+                />
               ) : null}
 
               {showAcceptButton ? (
-                  <Button
-                    title={acceptLabel || "Retirar"}
-                    onPress={onAccept || handleClose}
-                    intent="secondarySquare"
-                    width="full"
-                    className="border-black text-black"
-                  />
+                <Button
+                  title={acceptLabel || 'Retirar'}
+                  onPress={onAccept || handleClose}
+                  intent="secondarySquare"
+                  width="full"
+                  className="border-black text-black"
+                />
               ) : null}
             </View>
           ) : null}
@@ -121,5 +110,3 @@ export function Modal({
 }
 
 export default Modal;
-
-

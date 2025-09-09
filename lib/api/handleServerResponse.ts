@@ -1,4 +1,4 @@
-import { ApiResponse } from "apisauce";
+import { ApiResponse } from 'apisauce';
 
 export function handleServerResponse<T>(response: ApiResponse<T>) {
   if (!response.ok) {

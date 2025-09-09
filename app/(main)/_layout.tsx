@@ -1,7 +1,7 @@
-import React from "react";
-import { View } from "react-native";
-import { Slot } from "expo-router";
-import TabBar from "@/components/common/Tabs/TabBar";
+import TabBar from '@/components/common/Tabs/TabBar';
+import { Slot } from 'expo-router';
+import React from 'react';
+import { View } from 'react-native';
 
 export default function MainLayout() {
   return (

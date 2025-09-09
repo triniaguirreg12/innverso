@@ -1,7 +1,7 @@
 export const TRANSLATIONS_NAMESPACES = {
-  COMMON: "common",
-  DASHBOARD: "dashboard",
-  PORTFOLIO: "portfolio",
-  MARKET: "market",
-  SETTINGS: "settings",
+  COMMON: 'common',
+  DASHBOARD: 'dashboard',
+  PORTFOLIO: 'portfolio',
+  MARKET: 'market',
+  SETTINGS: 'settings'
 };
