@@ -12,7 +12,7 @@ import '../global.css';
 export { ErrorBoundary } from 'expo-router';
 
 export const unstable_settings = {
-  initialRouteName: '(main)'
+  initialRouteName: '(tabs)'
 };
 
 SplashScreen.preventAutoHideAsync();
@@ -48,7 +48,7 @@ export default function RootLayout() {
 function RootLayoutNav() {
   return (
     <Stack>
-      <Stack.Screen name="(main)" options={{ headerShown: false }} />
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
     </Stack>
   );
 }
