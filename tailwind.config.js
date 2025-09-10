@@ -8,7 +8,8 @@ module.exports = {
         'primary-gray': '#343434',
         'main-background': '#F1F1F1',
         'menu-item-active': '#FFFFFF',
-        'menu-item-inactive': '#FFFFFF80'
+        'menu-item-inactive': '#FFFFFF80',
+        'input-placeholder': '#3C3C4399'
       }
     }
   },

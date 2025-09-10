@@ -7,5 +7,6 @@
   "cryptoTitle": "Crypto",
   "cryptoSubtitle": "Lorem ipsum dolor sit amet consectetur adipiscing elit phasellus",
   "p2pTitle": "P2P",
-  "p2pSubtitle": "Lorem ipsum dolor sit amet consectetur adipiscing elit phasellus"
+  "p2pSubtitle": "Lorem ipsum dolor sit amet consectetur adipiscing elit phasellus",
+  "searchPlaceholder": "Buscar por ciudad, propiedad o empresa"
 }
