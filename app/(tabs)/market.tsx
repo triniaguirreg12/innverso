@@ -1,13 +1,13 @@
-import { InvestmentOptions } from '@/components/Market/InvestmentOptions';
+import BankIcon from '@/assets/svg/bank-icon.svg';
+import { InvestmentOptions } from '@/components/business/Market/InvestmentOptions';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
+import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { useRouter } from 'expo-router';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import BankIcon from '@/assets/svg/bank-icon.svg';
-import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
-import { useRouter } from 'expo-router';
 
 export default function MarketScreen() {
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
@@ -47,7 +47,7 @@ export default function MarketScreen() {
   );
 
   return (
-    <SafeAreaView className="bg-main-background flex-1">
+    <SafeAreaView className="flex-1 bg-main-background">
       <PrimaryAppBar title={tMarket('title')} />
       <SafeAreaScrollView contentContainerClassName="pb-6">
         <View className="mt-2" />

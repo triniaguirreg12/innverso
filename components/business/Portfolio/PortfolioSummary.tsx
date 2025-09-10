@@ -1,11 +1,11 @@
 import EyeIcon from '@/assets/svg/eye.svg';
 import { ComponentColors } from '@/constants/Colors';
+import { dSize } from '@/constants/dimensions';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 
-import Button from '../common/Button';
-import { dSize } from '@/constants/dimensions';
+import Button from '../../common/Button';
 
 export default function PortfolioSummary() {
   const { t: tDashboard } = useTranslation(TRANSLATIONS_NAMESPACES.DASHBOARD);
