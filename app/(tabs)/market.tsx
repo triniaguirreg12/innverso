@@ -7,41 +7,43 @@ import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import BankIcon from '@/assets/svg/bank-icon.svg';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
+import { useRouter } from 'expo-router';
 
 export default function MarketScreen() {
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
+  const router = useRouter();
   const options = useMemo(
     () => [
       {
         key: 'equities',
         title: tMarket('equitiesTitle'),
         subtitle: tMarket('equitiesSubtitle'),
-        onPress: () => {},
+        onPress: () => router.push('/screens/market/equities'),
         Icon: BankIcon
       },
       {
         key: 'real_estate',
         title: tMarket('realEstateTitle'),
         subtitle: tMarket('realEstateSubtitle'),
-        onPress: () => {},
+        onPress: () => router.push('/screens/market/real-estate'),
         Icon: BankIcon
       },
       {
         key: 'crypto',
         title: tMarket('cryptoTitle'),
         subtitle: tMarket('cryptoSubtitle'),
-        onPress: () => {},
+        onPress: () => router.push('/screens/market/crypto'),
         Icon: BankIcon
       },
       {
         key: 'p2p',
         title: tMarket('p2pTitle'),
         subtitle: tMarket('p2pSubtitle'),
-        onPress: () => {},
+        onPress: () => router.push('/screens/market/p2p'),
         Icon: BankIcon
       }
     ],
-    [tMarket]
+    [router, tMarket]
   );
 
   return (
