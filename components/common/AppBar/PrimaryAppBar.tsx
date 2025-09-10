@@ -19,7 +19,10 @@ export function PrimaryAppBar({
 
   const handleBack = () => {
     if (onPopNavigate) onPopNavigate();
-    if (onPop) onPop();
+    if (onPop) {
+      onPop();
+      return;
+    }
     router.back();
   };
 

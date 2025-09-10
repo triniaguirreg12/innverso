@@ -1,6 +1,7 @@
 import { InvestmentOptions } from '@/components/Market/InvestmentOptions';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { Screens } from '@/constants/screens';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -8,6 +9,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import BankIcon from '@/assets/svg/bank-icon.svg';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { useRouter } from 'expo-router';
+import { TAB_BAR_HEIGHT } from '@/constants/dimensions';
 
 export default function MarketScreen() {
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
@@ -18,28 +20,28 @@ export default function MarketScreen() {
         key: 'equities',
         title: tMarket('equitiesTitle'),
         subtitle: tMarket('equitiesSubtitle'),
-        onPress: () => router.push('/screens/market/equities'),
+        onPress: () => router.push(Screens.MARKET_EQUITIES),
         Icon: BankIcon
       },
       {
         key: 'real_estate',
         title: tMarket('realEstateTitle'),
         subtitle: tMarket('realEstateSubtitle'),
-        onPress: () => router.push('/screens/market/real-estate'),
+        onPress: () => router.push(Screens.MARKET_REAL_ESTATE),
         Icon: BankIcon
       },
       {
         key: 'crypto',
         title: tMarket('cryptoTitle'),
         subtitle: tMarket('cryptoSubtitle'),
-        onPress: () => router.push('/screens/market/crypto'),
+        onPress: () => router.push(Screens.MARKET_CRYPTO),
         Icon: BankIcon
       },
       {
         key: 'p2p',
         title: tMarket('p2pTitle'),
         subtitle: tMarket('p2pSubtitle'),
-        onPress: () => router.push('/screens/market/p2p'),
+        onPress: () => router.push(Screens.MARKET_P2P),
         Icon: BankIcon
       }
     ],
@@ -49,7 +51,10 @@ export default function MarketScreen() {
   return (
     <SafeAreaView className="bg-main-background flex-1">
       <PrimaryAppBar title={tMarket('title')} />
-      <SafeAreaScrollView contentContainerClassName="pb-6">
+      <SafeAreaScrollView
+        contentContainerClassName="pb-6"
+        contentContainerStyle={{ paddingBottom: TAB_BAR_HEIGHT }}
+      >
         <View className="mt-2" />
         <InvestmentOptions options={options} />
       </SafeAreaScrollView>
