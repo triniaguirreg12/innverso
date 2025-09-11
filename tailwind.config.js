@@ -10,6 +10,7 @@ module.exports = {
         'menu-item-active': '#FFFFFF',
         'menu-item-inactive': '#FFFFFF80',
         'input-placeholder': '#3C3C4399',
+        separator: '#C0C0C080',
         'pie-chart-color-1': '#646464',
         'pie-chart-color-2': '#414141',
         'pie-chart-color-3': '#343434',
