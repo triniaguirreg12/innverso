@@ -8,5 +8,20 @@
   "cryptoSubtitle": "Lorem ipsum dolor sit amet consectetur adipiscing elit phasellus",
   "p2pTitle": "P2P",
   "p2pSubtitle": "Lorem ipsum dolor sit amet consectetur adipiscing elit phasellus",
-  "searchPlaceholder": "Buscar por ciudad, propiedad o empresa"
+  "searchPlaceholder": "Buscar por ciudad, propiedad o empresa",
+  "proyectFrom": "Proyecto de {{builderName}}",
+  "builderYearsOfExperience": "{{yearsOfExperience}} años de exp.",
+  "fullProyectPrice": "{{investingAmount}} USD",
+  "proyectSize": "{{proyectSize}} m²",
+  "fractions": "{{fractions}} fracciones",
+  "investFrom": "Desde: ${{fractionValue}}",
+  "investedPercentage": "Porcentaje invertido: {{investedPercentage}}",
+  "expectedYearlyRate": "Tasa anual esperada: {{expectedYearlyRate}}",
+  "annual": "Anual",
+  "realEstateDetails": "Detalles de la propiedad",
+  "noPropertyDataAvailable": "No hay datos disponibles para la propiedad",
+  "propertyDetails": "Detalles de la propiedad",
+  "years": "{{years}} años",
+  "collectedAmount": "Monto recaudado: ${{collectedAmount}}",
+  "investedPercentageProgress": "{{investedPercentage}}%"
 }

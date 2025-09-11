@@ -1,13 +1,12 @@
+import { ComponentColors } from '@/constants/Colors';
 import { BaseInputProps, InputStyle, InputType } from '@/lib/types/input';
-import React, { useState, useRef, useCallback, useEffect } from 'react';
-import { TextInput, Text, View, TouchableOpacity, TextInputProps } from 'react-native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 const DEFAULT_DEBOUNCE_DELAY = 200;
 
 export function BaseInput({
   hint,
-  label,
-  optionalLabel,
   inputType = InputType.text,
   enabled = true,
   errorAvailable = false,
@@ -40,7 +39,6 @@ export function BaseInput({
   const [internalText, setInternalText] = useState(value || '');
   const [isFocused, setIsFocused] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [obscureText, setObscureText] = useState(inputType === InputType.password);
   const [isTyping, setIsTyping] = useState(false);
 
   const debounceRef = useRef<number | null>(null);
@@ -114,10 +112,6 @@ export function BaseInput({
     textInputRef.current?.focus();
   }, []);
 
-  const togglePasswordVisibility = useCallback(() => {
-    setObscureText(!obscureText);
-  }, [obscureText]);
-
   const handleTypingIconPress = useCallback(() => {
     if (onTypingIconPressed) {
       onTypingIconPressed();
@@ -154,38 +148,26 @@ export function BaseInput({
 
   const getTextClassName = () => {
     if (!enabled) {
-      return 'text-gray-500 text-base font-normal';
+      return `text-neutral-500 text-base font-normal`;
     }
 
     switch (inputStyle) {
       case InputStyle.normal:
-        return 'text-gray-900 text-base font-normal';
-      case InputStyle.medium:
-        return 'text-gray-900 text-3xl font-semibold';
-      case InputStyle.large:
-        return 'text-gray-900 text-4xl font-semibold';
+        return `text-neutral-900 text-base font-normal`;
       case InputStyle.disabled:
-        return 'text-gray-500 text-4xl font-semibold';
+        return `text-neutral-500 text-4xl font-semibold`;
       default:
-        return 'text-gray-900 text-base font-normal';
+        return `text-neutral-900 text-base font-normal`;
     }
   };
 
-  const getContainerClassName = () => {
-    const baseClasses = 'flex-row items-center px-4 py-3 rounded-full border';
-    const heightClass = 'min-h-[48px]';
-    const errorClasses =
-      errorAvailable || currentError ? 'border-red-500 bg-red-50' : 'border-gray-200 bg-white';
-    const disabledClasses = !enabled ? 'bg-gray-100 border-gray-200' : '';
-
-    return `${baseClasses} ${heightClass} ${errorClasses} ${disabledClasses} ${containerClassName}`.trim();
-  };
-
-  const shouldShowLabel = label && (currentText.length > 0 || currentIsFocused);
-
   return (
     <View className="w-full">
-      <TouchableOpacity activeOpacity={1} onPress={handleFocusPress} className={getContainerClassName()}>
+      <TouchableOpacity
+        activeOpacity={1}
+        onPress={handleFocusPress}
+        className={`bg-secondary-gray mt-2 flex-row items-center rounded-2xl px-3 py-1`}
+      >
         {prefixIcon && (
           <TouchableOpacity
             onPress={onPrefixIconPressed}
@@ -196,11 +178,7 @@ export function BaseInput({
           </TouchableOpacity>
         )}
 
-        <View className="flex-1">
-          {label && shouldShowLabel && (
-            <Text className="mb-1 text-xs font-normal text-gray-500">{label}</Text>
-          )}
-
+        <View className="flex-1 py-1">
           <TextInput
             ref={textInputRef}
             value={currentText}
@@ -208,29 +186,12 @@ export function BaseInput({
             onFocus={handleFocus}
             onBlur={handleBlur}
             placeholder={hint}
-            placeholderTextColor="#9CA3AF"
+            placeholderTextColor={ComponentColors.inputPlaceholder}
             className={`flex-1 ${getTextClassName()}`}
             editable={enabled}
-            multiline={maxLines > 1}
-            numberOfLines={maxLines}
             maxLength={maxLength}
-            secureTextEntry={obscureText}
-            textContentType={
-              inputType === InputType.password
-                ? 'password'
-                : inputType === InputType.email
-                  ? 'emailAddress'
-                  : inputType === InputType.phone
-                    ? 'telephoneNumber'
-                    : 'none'
-            }
-            keyboardType={
-              inputType === InputType.number
-                ? 'numeric'
-                : inputType === InputType.phone
-                  ? 'phone-pad'
-                  : 'default'
-            }
+            numberOfLines={1}
+            multiline={false}
             {...textInputProps}
           />
         </View>
@@ -240,7 +201,7 @@ export function BaseInput({
             onPress={handleTypingIconPress}
             className="ml-2 h-6 w-6 items-center justify-center"
           >
-            <Text className="text-base text-gray-500">×</Text>
+            <Text className="text-base text-neutral-500">×</Text>
           </TouchableOpacity>
         )}
 
@@ -249,7 +210,7 @@ export function BaseInput({
             onPress={handleEditIconPress}
             className="ml-2 h-6 w-6 items-center justify-center"
           >
-            <Text className="text-base text-gray-500">✏️</Text>
+            <Text className="text-base text-neutral-500">✏️</Text>
           </TouchableOpacity>
         )}
 
@@ -262,22 +223,11 @@ export function BaseInput({
             {suffixIcon}
           </TouchableOpacity>
         )}
-
-        {inputType === InputType.password && (
-          <TouchableOpacity
-            onPress={togglePasswordVisibility}
-            className="ml-2 h-6 w-6 items-center justify-center"
-          >
-            <Text className="text-base text-gray-500">{obscureText ? '👁️' : '🙈'}</Text>
-          </TouchableOpacity>
-        )}
       </TouchableOpacity>
-
-      {optionalLabel && <Text className="mt-1 text-xs font-normal text-gray-500">{optionalLabel}</Text>}
 
       {(errorAvailable || currentError) && (
         <View className="w-full pt-1">
-          <Text className="text-sm font-normal text-red-500">{currentError || errorMessage}</Text>
+          <Text className="text-error-500 text-sm font-normal">{currentError || errorMessage}</Text>
         </View>
       )}
     </View>

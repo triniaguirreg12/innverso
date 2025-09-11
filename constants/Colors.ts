@@ -6,7 +6,10 @@ export const ComponentColors = {
   makoGrey: '#3E464F',
   menuItemActive: '#FFFFFF',
   menuItemInactive: '#FFFFFF80',
-  inputPlaceholder: '#3C3C4399'
+  inputPlaceholder: '#3C3C4399',
+  progressBar: '#4B4B4B',
+  progressBarUnfilled: '#E5E5E5',
+  backgroundGrey: '#F0F0F0'
 } as const;
 
 export type ComponentColor = keyof typeof ComponentColors;

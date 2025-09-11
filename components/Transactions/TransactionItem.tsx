@@ -1,5 +1,7 @@
 import { Text, View } from 'react-native';
 
+import ProfitTag from '../common/ProfitTag';
+
 export default function TransactionItem({
   transaction
 }: {
@@ -7,7 +9,7 @@ export default function TransactionItem({
     title: string;
     ticker: string;
     amount: string;
-    change: string;
+    change: number;
     up: boolean;
   };
 }) {
@@ -18,11 +20,9 @@ export default function TransactionItem({
         <Text className="text-base font-semibold text-neutral-900">{transaction.title}</Text>
         <Text className="text-xs text-neutral-500">{transaction.ticker}</Text>
       </View>
-      <View className="items-end">
+      <View className="items-center justify-center">
         <Text className="text-base font-semibold text-neutral-900">{transaction.amount}</Text>
-        <Text className={`text-xs ${transaction.up ? 'text-green-600' : 'text-red-600'}`}>
-          {transaction.up ? '▲' : '▼'} {transaction.change}
-        </Text>
+        <ProfitTag profit={transaction.change} outlined={true} />
       </View>
     </View>
   );

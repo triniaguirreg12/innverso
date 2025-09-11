@@ -1,23 +1,40 @@
+import SearchIcon from '@/assets/svg/search.svg';
+import RealEstateList from '@/components/Market/RealEstateList';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import { BaseInput } from '@/components/common/Input/BaseInput';
+import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import React, { useState, useCallback } from 'react';
+import { useRealEstate } from '@/lib/api/realState/useRealState';
+import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
-import SearchIcon from '@/assets/svg/search.svg';
 
 export default function RealEstateScreen() {
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
   const [searchQuery, setSearchQuery] = useState('');
 
-  const handleSearchDebounce = useCallback((q: string) => {
-    console.log('Searching for:', q);
-  }, []);
+  const { data } = useRealEstate();
+
+  const handleSearchDebounce = useCallback(
+    (q: string) => {
+      setSearchQuery(q);
+    },
+    [data]
+  );
+
+  const filteredProperties = useMemo(() => {
+    if (!data?.data) return [];
+
+    if (!searchQuery.trim()) {
+      return data.data;
+    }
+
+    return data.data.filter(property => property.name.toLowerCase().includes(searchQuery.toLowerCase()));
+  }, [data?.data, searchQuery]);
 
   return (
-    <SafeAreaView className="bg-main-background flex-1">
+    <SafeAreaView className="flex-1 bg-main-background">
       <PrimaryAppBar title={tMarket('realEstateTitle')} />
       <SafeAreaScrollView contentContainerClassName="px-5 pt-4">
         <View className="space-y-4">
@@ -32,6 +49,7 @@ export default function RealEstateScreen() {
             debounceOnEmpty={true}
           />
         </View>
+        <RealEstateList properties={filteredProperties} />
       </SafeAreaScrollView>
     </SafeAreaView>
   );
