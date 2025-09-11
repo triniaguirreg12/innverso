@@ -14,5 +14,5 @@ export default function PortfolioSummarySection({ data }: PortfolioSummarySectio
   const { t: tPortfolio } = useTranslation(TRANSLATIONS_NAMESPACES.PORTFOLIO);
   const columns = useMemo(() => getColumns(tPortfolio), [tPortfolio]);
 
-  return <Table data={data} columns={columns} />;
+  return <Table tableClassName="mb-6" data={data} columns={columns} />;
 }

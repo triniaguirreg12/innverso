@@ -1,6 +1,7 @@
 import Hourglass from '@/assets/svg/hourglass.svg';
 import Tick from '@/assets/svg/tick.svg';
 import UpAndDownSorting from '@/assets/svg/up-and-down-sorting.svg';
+import { dSize } from '@/constants/dimensions';
 import cn from 'classnames';
 import { TFunction } from 'i18next';
 import { Text, View } from 'react-native';
@@ -10,9 +11,9 @@ import { PORTFOLIO_REAL_ESTATE_MOCKED_PIE_CHART_DATA, PropertyStatus } from '../
 const getStatusIcon = (status: PropertyStatus) => {
   switch (status) {
     case PropertyStatus.HOLDING:
-      return <Hourglass />;
+      return <Hourglass width={dSize} height={dSize} />;
     case PropertyStatus.FINANCED:
-      return <Tick />;
+      return <Tick width={dSize} height={dSize} />;
   }
 };
 
