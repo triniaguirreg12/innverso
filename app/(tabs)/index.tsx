@@ -7,7 +7,6 @@ import { TAB_BAR_HEIGHT } from '@/constants/dimensions';
 import React from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-// asd
 export default function HomeScreen() {
   return (
     <SafeAreaView className="flex-1 bg-main-background">
