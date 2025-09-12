@@ -1,0 +1,11 @@
+{
+  "buy": "Comprar",
+  "sell": "Vender",
+  "section": "Sección",
+  "subSection": "Subsección",
+  "maxPrice": "Precio máximo",
+  "minPrice": "Precio mínimo",
+  "volumeInPeriod": "Volumen en periodo",
+  "openPrice": "Precio de apertura",
+  "closePrice": "Precio de cierre"
+}

@@ -17,7 +17,7 @@ export default function ActionsDetailScreen() {
         contentContainerClassName="px-5 pt-5 space-y-4"
         contentContainerStyle={{ paddingBottom: TAB_BAR_HEIGHT }}
       >
-        <ActionDetails id={id} />
+        <ActionDetails id={id as string} />
       </SafeAreaScrollView>
     </SafeAreaView>
   );

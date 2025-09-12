@@ -1,3 +1,4 @@
+import esActions from '@/locales/es/actions.json';
 import esCommon from '@/locales/es/common.json';
 import esDashboard from '@/locales/es/dashboard.json';
 import esMarket from '@/locales/es/market.json';
@@ -10,7 +11,8 @@ const resources = {
     common: esCommon,
     dashboard: esDashboard,
     market: esMarket,
-    portfolio: esPortfolio
+    portfolio: esPortfolio,
+    actions: esActions
   }
 } as const;
 

@@ -57,6 +57,11 @@ const getIntervalByType = (type: TimePeriodType) => {
 const createRandomHistoricalPrices = () =>
   Object.values(TimePeriodType).map(type => ({
     type,
+    maxPrice: 100 + Math.random() * 100,
+    minPrice: Math.random() * 100,
+    volumeInPeriod: (Math.random() * 100).toFixed(0),
+    openPrice: Math.random() * 100,
+    closePrice: Math.random() * 100,
     values: Array.from({ length: getLengthByType(type) }).map((_, index) => ({
       timestamp: STARTING_TIMESTAMP + index * getIntervalByType(type),
       price: Math.random() * 100
@@ -68,6 +73,8 @@ export const ACTIONS: Action[] = [
     id: '1',
     ticker: 'AAPL',
     name: 'Apple Inc.',
+    section: 'Technology',
+    subSection: 'Consumer Electronics',
     lastPrice: 30,
     lastYieldPercentage: 20.2,
     historicalPrices: createRandomHistoricalPrices()
@@ -76,6 +83,8 @@ export const ACTIONS: Action[] = [
     id: '2',
     ticker: 'MSFT',
     name: 'Microsoft Corp.',
+    section: 'Technology',
+    subSection: 'Software',
     lastPrice: 10,
     lastYieldPercentage: 5.2,
     historicalPrices: createRandomHistoricalPrices()
@@ -84,6 +93,8 @@ export const ACTIONS: Action[] = [
     id: '3',
     ticker: 'TSLA',
     name: 'Tesla inc.',
+    section: 'Technology',
+    subSection: 'Automotive',
     lastPrice: 20,
     lastYieldPercentage: 10.2,
     historicalPrices: createRandomHistoricalPrices()
