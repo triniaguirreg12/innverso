@@ -36,25 +36,27 @@ export interface GetRealEstateRequestVariables {
 }
 
 export interface RealEstateItemProps {
-  data: {
-    name: string;
-    builderName: string;
-    builderYearsOfExperience: number;
-    proyectSize: number;
-    investingAmount: number;
-    fractions: number;
-    fractionValue: number;
-    investedPercentage: number;
-    expectedYearlyRate: number;
-    image: string;
-    expectedTimeToFinish: number;
-    bedrooms: number;
-    parkingSpaces: number;
-    bathrooms: number;
-    collectedAmount: number;
-    description: string;
-  };
+  data: RealEstateItemPropsData;
   onPress?: () => void;
+}
+
+export interface RealEstateItemPropsData {
+  name: string;
+  builderName: string;
+  builderYearsOfExperience: number;
+  proyectSize: number;
+  investingAmount: number;
+  fractions: number;
+  fractionValue: number;
+  investedPercentage: number;
+  expectedYearlyRate: number;
+  image: string;
+  expectedTimeToFinish: number;
+  bedrooms: number;
+  parkingSpaces: number;
+  bathrooms: number;
+  collectedAmount: number;
+  description: string;
 }
 
 export interface RealEstateProps {
@@ -69,3 +71,9 @@ export interface AmenityItemProps {
   Icon: React.FC<SvgProps>;
   value: string;
 }
+
+export type PropertyDetails = {
+  key: string;
+  translationKey: string;
+  getParams: (data: RealEstateItemPropsData) => Record<string, any> | null;
+};

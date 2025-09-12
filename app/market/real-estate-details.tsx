@@ -2,6 +2,7 @@ import PropertyAmenitiesList from '@/components/Market/PropertyAmenitiesList';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { ComponentColors } from '@/constants/Colors';
+import { dSizeX0_75, dSizeX0_375, dSizeX12_5 } from '@/constants/dimensions';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useSelectedRealEstate } from '@/lib/api/realState/useSelectedRealEstate';
 import { Image } from 'expo-image';
@@ -46,7 +47,7 @@ export default function RealEstateDetailsScreen() {
           <View className="mt-4 flex-col justify-between gap-y-4">
             <Text className="text-base font-semibold text-neutral-900">{realEstateItem.name}</Text>
             <PropertyAmenitiesList property={realEstateItem} />
-            <View className="flex-row justify-between">
+            <View className="flex-row flex-wrap gap-x-4">
               <Text className="text-base text-neutral-600">
                 {tMarket('proyectFrom', { builderName: realEstateItem.builderName })}
               </Text>
@@ -65,12 +66,12 @@ export default function RealEstateDetailsScreen() {
             <View className="w-full flex-1 flex-row items-center gap-x-3">
               <Progress.Bar
                 progress={realEstateItem.investedPercentage}
-                height={12}
-                borderRadius={6}
+                height={dSizeX0_75}
+                borderRadius={dSizeX0_375}
                 color={ComponentColors.progressBar}
                 unfilledColor={ComponentColors.progressBarUnfilled}
                 borderWidth={0}
-                width={200}
+                width={dSizeX12_5}
               />
               <Text className="text-base text-neutral-600">
                 {tMarket('investedPercentageProgress', {

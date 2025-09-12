@@ -17,7 +17,7 @@ export default function RealEstateList({ properties }: RealEstateProps) {
   };
 
   return (
-    <View className="px-1 pt-4">
+    <View className="pt-4">
       {properties.map((item, index) => (
         <View key={item.name} className={index === 0 ? '' : 'mt-3'}>
           <RealEstateItem data={item} onPress={() => handleItemPress(item)} />

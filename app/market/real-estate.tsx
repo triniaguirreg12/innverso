@@ -3,6 +3,7 @@ import RealEstateList from '@/components/Market/RealEstateList';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import { BaseInput } from '@/components/common/Input/BaseInput';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
+import { dSizeX1_25 } from '@/constants/dimensions';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useRealEstate } from '@/lib/api/realState/useRealState';
 import React, { useCallback, useMemo, useState } from 'react';
@@ -36,21 +37,25 @@ export default function RealEstateScreen() {
   return (
     <SafeAreaView className="flex-1 bg-main-background">
       <PrimaryAppBar title={tMarket('realEstateTitle')} />
-      <SafeAreaScrollView contentContainerClassName="px-5 pt-4">
-        <View className="space-y-4">
+      <View className="flex-1 px-5 pt-4">
+        <View className="mb-4 space-y-4">
           <Text className="text-base text-neutral-900">{tMarket('realEstateTitle')}</Text>
           <BaseInput
+            className="py-2"
             value={searchQuery}
             onChangeText={setSearchQuery}
             hint={tMarket('searchPlaceholder')}
-            prefixIcon={<SearchIcon width={20} height={20} />}
+            prefixIcon={<SearchIcon width={dSizeX1_25} height={dSizeX1_25} />}
             debounceDelay={200}
             debounceAction={handleSearchDebounce}
-            debounceOnEmpty={true}
+            debounceOnEmpty
           />
         </View>
-        <RealEstateList properties={filteredProperties} />
-      </SafeAreaScrollView>
+
+        <SafeAreaScrollView className="flex-1">
+          <RealEstateList properties={filteredProperties} />
+        </SafeAreaScrollView>
+      </View>
     </SafeAreaView>
   );
 }
