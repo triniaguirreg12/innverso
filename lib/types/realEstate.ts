@@ -60,11 +60,11 @@ export interface RealEstateItemPropsData {
 }
 
 export interface RealEstateProps {
-  properties: RealEstateItemProps['data'][];
+  properties: RealEstateItemPropsData[];
 }
 
 export interface PropertyAmenitiesListProps {
-  property: RealEstateItemProps['data'];
+  property: RealEstateItemPropsData;
 }
 
 export interface AmenityItemProps {

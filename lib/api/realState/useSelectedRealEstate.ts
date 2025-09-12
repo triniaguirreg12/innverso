@@ -1,8 +1,8 @@
-import { RealEstateItemProps } from '@/lib/types/realEstate';
+import { RealEstateItemPropsData } from '@/lib/types/realEstate';
 import { useQueryClient } from '@tanstack/react-query';
 import { createQuery } from 'react-query-kit';
 
-export const useSelectedRealEstate = createQuery<RealEstateItemProps['data'] | null, void, Error>({
+export const useSelectedRealEstate = createQuery<RealEstateItemPropsData | null, void, Error>({
   queryKey: ['selectedRealEstate'],
   fetcher: () => {
     return null;
@@ -13,7 +13,7 @@ export const useSelectedRealEstate = createQuery<RealEstateItemProps['data'] | n
 export const useSetSelectedRealEstate = () => {
   const queryClient = useQueryClient();
 
-  const setSelectedRealEstate = (item: RealEstateItemProps['data'] | null) => {
+  const setSelectedRealEstate = (item: RealEstateItemPropsData | null) => {
     queryClient.setQueryData(['selectedRealEstate'], item);
   };
 
