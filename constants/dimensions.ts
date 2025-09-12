@@ -28,3 +28,9 @@ export const dSizeX5_25 = 84;
 export const dSizeX5_5 = 88;
 export const dSizeX5_75 = 92;
 export const dSizeX6 = 96;
+export const dSizeX6_25 = 100;
+export const dSizeX12_5 = 200;
+
+// TabBar height calculation: py-4 (32px) + icon (20px) + text (~14px) + bottom-4 (16px) = ~82px
+// Note: Red background extends to bottom of screen, so we use the rounded component height
+export const TAB_BAR_HEIGHT = 82;
