@@ -1,6 +1,6 @@
 import { Text, View } from 'react-native';
 
-import ProfitTag from '../common/ProfitTag';
+import ProfitTag from '../../common/ProfitTag';
 
 export default function TransactionItem({
   transaction

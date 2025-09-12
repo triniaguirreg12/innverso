@@ -1,3 +1,14 @@
 {
-  "title": "Portafolio"
+  "title": "Portafolio",
+  "realEstateName": "Real Estate",
+  "actionsName": "Acciones",
+  "quantity": "Cantidad",
+  "asset": "Activo",
+  "yieldPercentage": "Rendimiento %",
+  "yieldValue": "Rendimiento",
+  "expectedReturn": "Rendimiento anual esperado",
+  "status": "Estado",
+  "holdingTitle": "Holding",
+  "financedTitle": "Comprado",
+  "tokensInformation": "Tus tokens quedarán en holding de forma segura hasta que se recaude el total del monto."
 }

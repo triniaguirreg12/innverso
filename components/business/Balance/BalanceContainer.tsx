@@ -1,14 +1,14 @@
 import InfoModalIcon from '@/assets/svg/info-modal.svg';
 import InfoIcon from '@/assets/svg/info.svg';
 import { ComponentColors } from '@/constants/Colors';
+import { dSize } from '@/constants/dimensions';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 
-import Button from '../common/Button';
-import Modal from '../common/Modals/Modal';
-import { dSize } from '@/constants/dimensions';
+import Button from '../../common/Button';
+import Modal from '../../common/Modals/Modal';
 
 type DialogKey = 'current' | 'forStocks';
 
@@ -26,9 +26,9 @@ export default function BalanceContainer() {
   const isOpen = (key: DialogKey) => activeDialog === key;
 
   return (
-    <View className="border-main-background rounded-2xl border bg-white p-4">
+    <View className="rounded-2xl border border-main-background bg-white p-4">
       <Text className="mb-3 text-lg font-semibold text-neutral-900">{tDashboard('availableBalances')}</Text>
-      <View className="bg-main-background h-px w-full" />
+      <View className="h-px w-full bg-main-background" />
       <View className="mt-4 flex-row items-center justify-between">
         <Text className="text-xs text-neutral-500">{tDashboard('current')}</Text>
         <Pressable accessibilityRole="button" onPress={() => openDialog('current')}>
@@ -49,7 +49,7 @@ export default function BalanceContainer() {
           <Button title={tDashboard('withdraw')} onPress={() => {}} />
         </View>
       </View>
-      <View className="bg-main-background my-4 h-px w-full" />
+      <View className="my-4 h-px w-full bg-main-background" />
       <View className="flex-row items-center justify-between">
         <Text className="text-xs text-neutral-500">{tDashboard('forStocks')}</Text>
         <Pressable accessibilityRole="button" onPress={() => openDialog('forStocks')}>

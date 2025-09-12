@@ -1,5 +1,5 @@
 import SearchIcon from '@/assets/svg/search.svg';
-import RealEstateList from '@/components/Market/RealEstateList';
+import RealEstateList from '@/components/business/Market/RealEstateList';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import { BaseInput } from '@/components/common/Input/BaseInput';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';

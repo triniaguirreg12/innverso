@@ -5,7 +5,7 @@ import { router } from 'expo-router';
 import React from 'react';
 import { View } from 'react-native';
 
-import Divider from '../common/Divider';
+import Divider from '../../common/Divider';
 import RealEstateItem from './RealEstateItem';
 
 export default function RealEstateList({ properties }: RealEstateProps) {
