@@ -6,7 +6,7 @@ import PieChartIcon from '@/assets/svg/pie-chart.svg';
 import SpaceIcon from '@/assets/svg/space.svg';
 import ToiletIcon from '@/assets/svg/toilet.svg';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { PropertyAmenitiesListProps, RealEstateItemProps } from '@/lib/types/realEstate';
+import { PropertyAmenitiesListProps } from '@/lib/types/realEstate';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';

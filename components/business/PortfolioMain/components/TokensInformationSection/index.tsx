@@ -1,0 +1,17 @@
+import CircleExclamation from '@/assets/svg/circle-exclamation.svg';
+import { dSizeX1_25 } from '@/constants/dimensions';
+import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { useTranslation } from 'react-i18next';
+import { Text, View } from 'react-native';
+
+export default function TokensInformationSection() {
+  const { t: tPortfolio } = useTranslation(TRANSLATIONS_NAMESPACES.PORTFOLIO);
+  return (
+    <View className="w-full flex-row items-start justify-start gap-2 pr-6">
+      <CircleExclamation width={dSizeX1_25} height={dSizeX1_25}></CircleExclamation>
+      <Text className="text-md whitespace-pre-wrap font-normal leading-5">
+        {tPortfolio('tokensInformation')}
+      </Text>
+    </View>
+  );
+}

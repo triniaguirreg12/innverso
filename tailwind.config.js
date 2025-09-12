@@ -10,7 +10,14 @@ module.exports = {
         'main-background': '#F1F1F1',
         'menu-item-active': '#FFFFFF',
         'menu-item-inactive': '#FFFFFF80',
-        'input-placeholder': '#3C3C4399'
+        'input-placeholder': '#3C3C4399',
+        separator: '#C0C0C080',
+        'pie-chart-color-1': '#646464',
+        'pie-chart-color-2': '#414141',
+        'pie-chart-color-3': '#343434',
+        'pie-chart-color-4': '#7B7B7B',
+        'pie-chart-color-5': '#E9E9E9',
+        'pie-chart-color-6': '#D7D7D7'
       }
     }
   },

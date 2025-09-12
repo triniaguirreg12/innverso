@@ -1,4 +1,4 @@
-import PropertyAmenitiesList from '@/components/Market/PropertyAmenitiesList';
+import PropertyAmenitiesList from '@/components/business/Market/PropertyAmenitiesList';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { ComponentColors } from '@/constants/Colors';

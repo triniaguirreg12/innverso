@@ -1,6 +1,5 @@
 import BankIcon from '@/assets/svg/bank-icon.svg';
-import { InvestmentOptions } from '@/components/Market/InvestmentOptions';
-import RealEstateList from '@/components/Market/RealEstateList';
+import { InvestmentOptions } from '@/components/business/Market/InvestmentOptions';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { TAB_BAR_HEIGHT } from '@/constants/dimensions';
