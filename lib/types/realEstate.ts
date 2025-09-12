@@ -3,6 +3,7 @@ import { SvgProps } from 'react-native-svg';
 
 export interface GetRealEstate {
   data: {
+    id: string;
     name: string;
     builderName: string;
     builderYearsOfExperience: number;
@@ -41,6 +42,7 @@ export interface RealEstateItemProps {
 }
 
 export interface RealEstateItemPropsData {
+  id: string;
   name: string;
   builderName: string;
   builderYearsOfExperience: number;
@@ -77,3 +79,17 @@ export type PropertyDetails = {
   translationKey: string;
   getParams: (data: RealEstateItemPropsData) => Record<string, any> | null;
 };
+
+export interface TokenInformationLineConfig {
+  label: string;
+  value: string;
+  valueColor: string;
+  getParams: (data: RealEstateItemPropsData & Partial<TokenTransactionProps>) => Record<string, any> | null;
+}
+
+export interface TokenTransactionProps extends RealEstateItemPropsData {
+  quantity: number;
+  totalValue: number;
+  transactionFee: number;
+  total: number;
+}

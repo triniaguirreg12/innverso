@@ -9,7 +9,10 @@ export const ComponentColors = {
   inputPlaceholder: '#3C3C4399',
   progressBar: '#4B4B4B',
   progressBarUnfilled: '#E5E5E5',
-  backgroundGrey: '#F0F0F0'
+  backgroundGrey: '#F0F0F0',
+  disabledButtonGrey: '#E5E5E5',
+  enabledButtonGrey: '#343434',
+  blueBayoux: '#4B5F6F'
 } as const;
 
 export type ComponentColor = keyof typeof ComponentColors;
