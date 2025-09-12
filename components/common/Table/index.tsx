@@ -52,6 +52,7 @@ export default function Table<TData>({
               <View className="mb-2 w-full flex-1 flex-row">
                 {rowKeys.map(rowKey => {
                   const column = columns.find(column => column.accessorKey === rowKey);
+                  const cellClassName = 'text-base font-medium';
 
                   return (
                     <View
@@ -59,9 +60,9 @@ export default function Table<TData>({
                       key={`${rowKey}-${index}`}
                     >
                       {typeof column?.cell === 'function' ? (
-                        column.cell(row)
+                        column.cell(row, cellClassName)
                       ) : (
-                        <Text className="text-base font-medium">{row[rowKey as keyof TData] as string}</Text>
+                        <Text className={cellClassName}>{row[rowKey as keyof TData] as string}</Text>
                       )}
                     </View>
                   );

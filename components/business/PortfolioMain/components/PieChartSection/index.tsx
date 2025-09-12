@@ -1,14 +1,15 @@
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
-import { PORTFOLIO_REAL_ESTATE_MOCKED_PIE_CHART_DATA } from '../../constants';
+import { PortfolioData } from '../../constants';
 import ChartLabelsSection from './components/ChartLabelsSection';
 import CustomPieChart from './components/CustomPieChart';
 
 export interface PieChartSectionProps {
-  data: typeof PORTFOLIO_REAL_ESTATE_MOCKED_PIE_CHART_DATA;
+  data: PortfolioData['data'];
+  percentageYielded: number;
 }
 
-export default function PieChartSection({ data }: PieChartSectionProps) {
+export default function PieChartSection({ data, percentageYielded }: PieChartSectionProps) {
   return (
     <View className="mb-6 flex-1 items-center justify-center rounded-xl bg-menu-item-active px-5 py-4">
       <CustomPieChart
@@ -16,7 +17,7 @@ export default function PieChartSection({ data }: PieChartSectionProps) {
           value: item.totalInvested
         }))}
         usdValue={data.reduce((acc, item) => acc + item.totalInvested, 0)}
-        percentageValue={70}
+        percentageValue={percentageYielded}
       />
       <ChartLabelsSection data={data} />
     </View>
