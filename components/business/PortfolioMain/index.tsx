@@ -31,7 +31,7 @@ export default function PortfolioMain() {
       <PortfolioTabs activeTab={activeTab} onTabChange={setTab} />
       <PieChartSection data={currentData.data} percentageYielded={currentData.percentageYielded} />
       <PortfolioSummarySection data={currentData.data} columns={columns} />
-      <TokensInformationSection />
+      <TokensInformationSection show={currentData.type === PortfolioInfoTab.REAL_ESTATE} />
     </View>
   );
 }
