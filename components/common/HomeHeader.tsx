@@ -11,7 +11,7 @@ export default function HomeHeader() {
   return (
     <View className="flex-row items-center justify-between">
       <View className="flex-row items-center gap-x-3">
-        <View className="bg-main-background h-9 w-9 items-center justify-center rounded-full">
+        <View className="h-9 w-9 items-center justify-center rounded-full bg-main-background">
           <Text className="text-xs font-semibold text-neutral-700">
             {tDashboard('userInitials', {
               initials: 'DS'

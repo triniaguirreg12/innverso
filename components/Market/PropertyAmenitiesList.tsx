@@ -19,7 +19,7 @@ export default function PropertyAmenitiesList({ property }: PropertyAmenitiesLis
   const amenities = [
     {
       icon: CurrencyIcon,
-      value: tMarket('fullProyectPrice', { investingAmount: property.investingAmount.toLocaleString() })
+      value: tMarket('amountUsd', { amount: property.investingAmount.toLocaleString() })
     },
     {
       icon: SpaceIcon,
