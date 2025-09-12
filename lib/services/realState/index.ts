@@ -1,10 +1,10 @@
 import api from '@/config/api';
-import { GetRealStateRequestVariables, GetRealStateResponse } from '@/lib/types/realState';
+import { GetRealEstateRequestVariables, GetRealEstateResponse } from '@/lib/types/realEstate';
 
-export const getRealState = async (variables: GetRealStateRequestVariables = {}) => {
+export const getRealEstate = async (variables: GetRealEstateRequestVariables = {}) => {
   const { limit = 10, offset = 0, search = '', orderBy = '', sort = '' } = variables;
 
-  return api.get<GetRealStateResponse>('/realState', {
+  return api.get<GetRealEstateResponse>('/realestate', {
     limit,
     offset,
     search,

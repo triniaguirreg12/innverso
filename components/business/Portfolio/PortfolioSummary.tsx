@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 
 import Button from '../../common/Button';
+import ProfitTag from '../../common/ProfitTag';
 
 export default function PortfolioSummary() {
   const { t: tDashboard } = useTranslation(TRANSLATIONS_NAMESPACES.DASHBOARD);
@@ -20,10 +21,7 @@ export default function PortfolioSummary() {
           value: '150,00'
         })}
       </Text>
-      <View className="rounded-full border border-green-200 bg-green-50 px-3 py-1.5">
-        <Text className="text-xs text-green-600">▲ 20,4%</Text>
-      </View>
-
+      <ProfitTag profit={20.4} />
       <View className="flex-row gap-x-3">
         <Button intent="primary" title={tDashboard('viewDetail')} onPress={() => {}} />
       </View>

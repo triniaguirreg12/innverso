@@ -6,6 +6,7 @@ module.exports = {
     extend: {
       colors: {
         'primary-gray': '#343434',
+        'secondary-gray': '#7676801F',
         'main-background': '#F1F1F1',
         'menu-item-active': '#FFFFFF',
         'menu-item-inactive': '#FFFFFF80',

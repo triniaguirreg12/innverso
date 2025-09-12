@@ -2,7 +2,7 @@ export interface TransactionListItem {
   title: string;
   ticker: string;
   amount: string;
-  change: string;
+  change: number;
   up: boolean;
 }
 
