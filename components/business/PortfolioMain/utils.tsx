@@ -3,39 +3,13 @@ import Tick from '@/assets/svg/tick.svg';
 import UpAndDownSorting from '@/assets/svg/up-and-down-sorting.svg';
 import { ColumnDef } from '@/components/common/Table/types';
 import { dSize } from '@/constants/dimensions';
+import { formatPercentageValue, formatUsdValue } from '@/utils/format';
 import cn from 'classnames';
 import { TFunction } from 'i18next';
 import { Text, View } from 'react-native';
 
 import { PortfolioInfoTab } from './components/PortfolioTabs/components/PortfolioTab';
 import { ActionsData, PropertyStatus, RealEstateData } from './constants';
-
-const CURRENCY_FORMATTER = new Intl.NumberFormat('en-US', {
-  currency: 'USD',
-  style: 'currency'
-});
-
-const PERCENTAGE_FORMATTER = new Intl.NumberFormat('en-US', {
-  style: 'percent',
-  minimumFractionDigits: 2
-});
-
-export const formatPercentageValue = (value: number) => {
-  return PERCENTAGE_FORMATTER.format(value / 100);
-};
-
-export const formatUsdValue = (value: number, digits: number = 2) => {
-  if (digits !== 2) {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      minimumFractionDigits: digits,
-      maximumFractionDigits: digits
-    }).format(value);
-  }
-
-  return CURRENCY_FORMATTER.format(value);
-};
 
 const getStatusIcon = (status: PropertyStatus) => {
   switch (status) {
