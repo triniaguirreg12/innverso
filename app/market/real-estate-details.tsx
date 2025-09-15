@@ -1,12 +1,15 @@
 import PropertyAmenitiesList from '@/components/business/Market/PropertyAmenitiesList';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
+import Button from '@/components/common/Button';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { ComponentColors } from '@/constants/Colors';
 import { dSizeX0_75, dSizeX0_375, dSizeX12_5 } from '@/constants/dimensions';
+import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useSelectedRealEstate } from '@/lib/api/realState/useSelectedRealEstate';
 import { Image } from 'expo-image';
-import React from 'react';
+import { router } from 'expo-router';
+import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import * as Progress from 'react-native-progress';
@@ -15,6 +18,18 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 export default function RealEstateDetailsScreen() {
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
   const { data: realEstateItem } = useSelectedRealEstate();
+
+  const handleBuyTokensOnPress = useCallback(() => {
+    router.push({
+      pathname: Screens.BUY_REAL_ESTATE_TOKENS,
+      params: {
+        realEstateItem: JSON.stringify(realEstateItem),
+        propertyId: realEstateItem?.id,
+        propertyName: realEstateItem?.name,
+        fractionValue: realEstateItem?.fractionValue
+      }
+    });
+  }, [realEstateItem]);
 
   if (!realEstateItem) {
     return (
@@ -82,6 +97,9 @@ export default function RealEstateDetailsScreen() {
           </View>
         </View>
       </SafeAreaScrollView>
+      <View className="my-4 items-center justify-center">
+        <Button title={tMarket('buyTokens')} onPress={handleBuyTokensOnPress} />
+      </View>
     </SafeAreaView>
   );
 }

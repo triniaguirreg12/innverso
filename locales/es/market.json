@@ -11,7 +11,7 @@
   "searchPlaceholder": "Buscar propiedad",
   "proyectFrom": "Proyecto de {{builderName}}",
   "builderYearsOfExperience": "{{yearsOfExperience}} años de exp.",
-  "fullProyectPrice": "{{investingAmount}} USD",
+  "amountUsd": "{{amount}} USD",
   "proyectSize": "{{proyectSize}} m²",
   "fractions": "{{fractions}} fracciones",
   "investFrom": "Desde: ${{fractionValue}}",
@@ -23,5 +23,17 @@
   "propertyDetails": "Detalles de la propiedad",
   "years": "{{years}} años",
   "collectedAmount": "Monto recaudado: ${{collectedAmount}}",
-  "investedPercentageProgress": "{{investedPercentage}}%"
+  "investedPercentageProgress": "{{investedPercentage}}%",
+  "buyTokens": "Comprar Tokens",
+  "buyTokensDescription": "Cuántos Tokens querés comprar?",
+  "currentBalance": "Balance actual: {{balance}} USD",
+  "estimatedValuePerFraction": "Valor estimado por fracción",
+  "totalEstimatedValue": "Valor estimado total",
+  "calculateFee": "Calcular Tarifa",
+  "confirmPurchase": "Confirmar Compra",
+  "tokens": "Tokens",
+  "tokenQuantity": "{{quantity}}",
+  "transactionFee": "Fee",
+  "total": "Total",
+  "tokenWarningDisclaimer": "Tus tokens quedarán en holding de forma segura hasta que se recaude el total del monto."
 }
