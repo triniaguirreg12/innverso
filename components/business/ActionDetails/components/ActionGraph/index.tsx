@@ -2,16 +2,21 @@ import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { LineChart } from 'react-native-gifted-charts';
 
+import { TimePeriodType } from '../../constants';
 import { HistoricalData, HistoricalDataValue } from '../../types';
+import { MAX_VALUE_OFFSET_MULTIPLIER } from './constants';
+import { pointerLabelComponent } from './utils';
 
 export default function ActionGraph({
   setHistoricalSelectedDataValue,
   historicalPrices,
-  setScrollable
+  setScrollable,
+  selectedPeriod
 }: {
   setHistoricalSelectedDataValue: (data: HistoricalDataValue | null) => void;
   historicalPrices: HistoricalData | undefined;
   setScrollable: (scrollable: boolean) => void;
+  selectedPeriod: TimePeriodType;
 }) {
   const [width, setWidth] = useState(0);
   const [spacing, setSpacing] = useState(0);
@@ -20,18 +25,30 @@ export default function ActionGraph({
     if (historicalPrices?.values.length) {
       setSpacing(width / historicalPrices?.values.length);
     }
-  }, [width, historicalPrices]);
+  }, [historicalPrices, width]);
 
   return (
-    <View className="w-full" onLayout={event => setWidth(event.nativeEvent.layout.width)}>
+    <View
+      className="w-full pt-12"
+      onLayout={event => {
+        if (width !== event.nativeEvent.layout.width) {
+          setWidth(event.nativeEvent.layout.width);
+        }
+      }}
+    >
       <LineChart
         animateOnDataChange
         hideDataPoints
         hideAxesAndRules
-        initialSpacing={0}
-        spacing={spacing}
         disableScroll
+        initialSpacing={0}
+        endSpacing={0}
+        width={width}
+        spacing={spacing}
         hideYAxisText
+        maxValue={
+          historicalPrices?.maxPrice ? historicalPrices.maxPrice * MAX_VALUE_OFFSET_MULTIPLIER : undefined
+        }
         animationDuration={1000}
         onDataChangeAnimationDuration={300}
         hideRules
@@ -40,19 +57,23 @@ export default function ActionGraph({
         endFillColor="#000000"
         startOpacity={0.2}
         endOpacity={0.01}
-        data={historicalPrices?.values.map((value, index) => ({
+        data={historicalPrices?.values.map(value => ({
           value: value.price,
-          date: new Date(value.timestamp * 1000).toLocaleDateString()
+          date: new Date(value.timestamp * 1000)
         }))}
         pointerConfig={{
           pointerColor: '#000000',
           activatePointersInstantlyOnTouch: true,
+          pointerLabelWidth: 100,
           onTouchStart: () => {
             setScrollable(false);
           },
           onTouchEnd: () => {
             setScrollable(true);
-          }
+          },
+          pointerLabelComponent: pointerLabelComponent(selectedPeriod),
+          shiftPointerLabelY: 45,
+          shiftPointerLabelX: -40
         }}
         getPointerProps={(value: { pointerIndex: number; pointerX: number; pointerY: number }) => {
           if (value.pointerX === 0) {

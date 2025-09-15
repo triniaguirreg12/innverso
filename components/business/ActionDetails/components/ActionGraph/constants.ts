@@ -1,0 +1,1 @@
+export const MAX_VALUE_OFFSET_MULTIPLIER = 1.35;

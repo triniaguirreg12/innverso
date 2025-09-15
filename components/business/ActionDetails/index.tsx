@@ -49,6 +49,7 @@ export default function ActionDetails({
       <ActionGraph
         setHistoricalSelectedDataValue={setHistoricalSelectedDataValue}
         historicalPrices={historicalPrices}
+        selectedPeriod={selectedPeriod}
         setScrollable={setScrollable}
       />
       <GraphTimePeriods
