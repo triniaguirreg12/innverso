@@ -42,13 +42,13 @@ export default function BuyRealEstateTokensScreen() {
     router.push({
       pathname: Screens.BUY_REAL_ESTATE_TOKENS_CONFIRMATION,
       params: {
-        realEstateItem: JSON.stringify(realEstateItem),
+        realEstateItem: realEstateItem,
         quantity: quantity,
         totalValue: totalValue,
         id: propertyId
       }
     });
-  }, [quantity, totalValue, propertyId]);
+  }, [quantity, totalValue, propertyId, realEstateItem]);
 
   const tokenInformationLines = useMemo(() => {
     return getTokenInformationLines(parsedRealEstateItem, tMarket, TOKEN_INFORMATION_LINES, totalValue);

@@ -1,12 +1,14 @@
+import WarningIcon from '@/assets/svg/warning.svg';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import Button from '@/components/common/Button';
 import InformationList from '@/components/common/InformationLine/InformationList';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import WarningDisclaimer from '@/components/common/WarningDisclaimer';
+import { Screens } from '@/constants/screens';
 import { TOKEN_CONFIRMATION_INFORMATION_LINES } from '@/constants/tokens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { getTokenInformationLines } from '@/utils/realEstate';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -16,13 +18,15 @@ export default function BuyRealEstateTokensConfirmationScreen() {
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
   const { realEstateItem, quantity, totalValue } = useLocalSearchParams();
 
-  const handleBuyTokensOnPress = useCallback(() => {
-    console.log('buyTokens');
-  }, []);
-
   const parsedRealEstateItem = useMemo(() => {
     try {
-      return realEstateItem ? JSON.parse(realEstateItem as string) : null;
+      if (typeof realEstateItem === 'string') {
+        return JSON.parse(realEstateItem);
+      } else if (typeof realEstateItem === 'object' && realEstateItem !== null) {
+        return realEstateItem;
+      } else {
+        return null;
+      }
     } catch (error) {
       return null;
     }
@@ -57,12 +61,29 @@ export default function BuyRealEstateTokensConfirmationScreen() {
     );
   }, [parsedRealEstateItem, tMarket, parsedTotalValue, parsedQuantity, transactionFee, total]);
 
+  const confirmationTitleText = useMemo(() => {
+    return tMarket('purchaseConfirmationDescription', {
+      amount: total.toLocaleString(),
+      propertyName: parsedRealEstateItem?.name
+    });
+  }, [tMarket, total, parsedRealEstateItem]);
+
+  const handleBuyTokensOnPress = useCallback(() => {
+    router.push({
+      pathname: Screens.PURCHASE_CONFIRMATIONS,
+      params: {
+        confirmationTitleText: confirmationTitleText,
+        confirmationDescriptionText: tMarket('tokenWarningDisclaimer')
+      }
+    });
+  }, [confirmationTitleText]);
+
   return (
     <SafeAreaView className="flex-1 bg-main-background">
       <PrimaryAppBar title={tMarket('buyTokens')} />
       <SafeAreaScrollView contentContainerClassName="gap-y-8" className="flex-1 flex-col px-7 pt-4">
         <InformationList lines={tokenInformationLines} />
-        <WarningDisclaimer message={tMarket('tokenWarningDisclaimer')} />
+        <WarningDisclaimer Icon={WarningIcon} message={tMarket('tokenWarningDisclaimer')} />
       </SafeAreaScrollView>
       <View className="flex-1 justify-end px-7 pb-4">
         <Button className="py-5" title={tMarket('confirmPurchase')} onPress={handleBuyTokensOnPress} />
