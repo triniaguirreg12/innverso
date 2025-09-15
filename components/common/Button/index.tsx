@@ -54,9 +54,9 @@ export default function Button({
         </View>
       )}
       <Text
-        className={cx('text-center text-sm font-semibold', {
-          'text-white': intent === 'primary' || intent === 'primarySquare',
-          'text-neutral-900': intent === 'secondary' || intent === 'secondarySquare'
+        className={cx('text-center text-base font-medium', {
+          'text-neutral-900': intent === 'primary' || intent === 'primarySquare',
+          'text-white': intent === 'secondary' || intent === 'secondarySquare'
         })}
       >
         {loading ? loadingText || tCommon('loading') : title}

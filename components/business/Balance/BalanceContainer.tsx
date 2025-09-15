@@ -26,44 +26,49 @@ export default function BalanceContainer() {
   const isOpen = (key: DialogKey) => activeDialog === key;
 
   return (
-    <View className="rounded-2xl border border-main-background bg-white p-4">
-      <Text className="mb-3 text-lg font-semibold text-neutral-900">{tDashboard('availableBalances')}</Text>
-      <View className="h-px w-full bg-main-background" />
-      <View className="mt-4 flex-row items-center justify-between">
-        <Text className="text-xs text-neutral-500">{tDashboard('current')}</Text>
-        <Pressable accessibilityRole="button" onPress={() => openDialog('current')}>
-          <InfoIcon height={dSize} width={dSize} color={ComponentColors.makoGrey} />
-        </Pressable>
+    <View className="rounded-2xl border border-white bg-black">
+      <View className="px-5 pt-4">
+        <Text className="mb-3 text-xl font-medium text-white">{tDashboard('availableBalances')}</Text>
       </View>
-      <Text className="mb-3 text-2xl font-bold text-neutral-900">
-        {tDashboard('usdValue', {
-          value: '25,00'
-        })}
-      </Text>
-
-      <View className="flex-row gap-x-3">
-        <View className="flex-1">
-          <Button title={tDashboard('deposit')} onPress={() => {}} />
+      <View className="h-px w-full bg-main-background" />
+      <View className="px-5">
+        <View className="mt-4 flex-row items-center justify-between">
+          <Text className="text-sm font-normal text-white">{tDashboard('current')}</Text>
+          <Pressable accessibilityRole="button" onPress={() => openDialog('current')}>
+            <InfoIcon height={dSize} width={dSize} color={ComponentColors.white} />
+          </Pressable>
         </View>
-        <View className="flex-1">
-          <Button title={tDashboard('withdraw')} onPress={() => {}} />
+        <Text className="mb-3 text-2xl font-bold text-white">
+          {tDashboard('usdValue', {
+            value: '25,00'
+          })}
+        </Text>
+        <View className="flex-row gap-x-3">
+          <View className="flex-1">
+            <Button title={tDashboard('deposit')} intent="secondary" onPress={() => {}} />
+          </View>
+          <View className="flex-1">
+            <Button title={tDashboard('withdraw')} onPress={() => {}} />
+          </View>
         </View>
       </View>
       <View className="my-4 h-px w-full bg-main-background" />
-      <View className="flex-row items-center justify-between">
-        <Text className="text-xs text-neutral-500">{tDashboard('forStocks')}</Text>
-        <Pressable accessibilityRole="button" onPress={() => openDialog('forStocks')}>
-          <InfoIcon height={dSize} width={dSize} color={ComponentColors.makoGrey} />
-        </Pressable>
-      </View>
-      <Text className="mb-3 text-2xl font-bold text-neutral-900">30,00 USD</Text>
-
-      <View className="flex-row gap-x-3">
-        <View className="flex-1">
-          <Button title={tDashboard('exchange')} onPress={() => {}} />
+      <View className="px-5 pb-4">
+        <View className="flex-row items-center justify-between">
+          <Text className="text-sm font-normal text-white">{tDashboard('forStocks')}</Text>
+          <Pressable accessibilityRole="button" onPress={() => openDialog('forStocks')}>
+            <InfoIcon height={dSize} width={dSize} color={ComponentColors.white} />
+          </Pressable>
         </View>
-        <View className="flex-1">
-          <Button title={tDashboard('buy')} onPress={() => {}} />
+        <Text className="mb-3 text-2xl font-bold text-white">30,00 USD</Text>
+
+        <View className="flex-row gap-x-3">
+          <View className="flex-1">
+            <Button title={tDashboard('exchange')} intent="secondary" onPress={() => {}} />
+          </View>
+          <View className="flex-1">
+            <Button title={tDashboard('buy')} onPress={() => {}} />
+          </View>
         </View>
       </View>
       <Modal

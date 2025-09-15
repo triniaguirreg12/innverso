@@ -8,9 +8,9 @@ export const buttonStyles = cva(
     variants: {
       intent: {
         primary:
-          'rounded-full bg-primary-gray border-primary-gray text-white focus:ring-neutral-300 hover:opacity-90 disabled:opacity-50',
+          'rounded-full bg-secondary-500 border-secondary-500 text-primary-900 focus:ring-neutral-300 hover:opacity-90 disabled:opacity-50',
         secondary:
-          'rounded-full bg-transparent border-neutral-300 text-neutral-900 focus:ring-neutral-300 hover:bg-neutral-100 disabled:text-neutral-300',
+          'rounded-full bg-transparent border-secondary-500 text-white focus:ring-neutral-300 hover:bg-neutral-100 disabled:text-neutral-300',
         primarySquare:
           'rounded-xl bg-primary-gray border-primary-gray text-white focus:ring-neutral-300 hover:opacity-90 disabled:opacity-50',
         secondarySquare:
