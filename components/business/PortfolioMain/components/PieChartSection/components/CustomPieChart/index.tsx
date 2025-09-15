@@ -1,11 +1,11 @@
 import DownArrow from '@/assets/svg/down-arrow.svg';
 import UpArrow from '@/assets/svg/up-arrow.svg';
 import { dSize } from '@/constants/dimensions';
+import { formatUsdValue } from '@/utils/format';
 import { Text, View } from 'react-native';
 import { PieChart } from 'react-native-gifted-charts';
 
 import { PIE_CHART_COLORS } from '../../../../constants';
-import { formatUsdValue } from '../../../../utils';
 
 export interface CustomPieChartProps {
   data: {

@@ -1,4 +1,6 @@
+import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { RelativePathString, router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -9,8 +11,10 @@ import PortfolioTabs from './components/PortfolioTabs';
 import { PortfolioInfoTab } from './components/PortfolioTabs/components/PortfolioTab';
 import TokensInformationSection from './components/TokensInformationSection';
 import {
+  ActionsData,
   PORTFOLIO_ACCIONES_MOCKED_PIE_CHART_DATA,
-  PORTFOLIO_REAL_ESTATE_MOCKED_PIE_CHART_DATA
+  PORTFOLIO_REAL_ESTATE_MOCKED_PIE_CHART_DATA,
+  RealEstateData
 } from './constants';
 import { getColumns } from './utils';
 
@@ -26,11 +30,17 @@ export default function PortfolioMain() {
       : PORTFOLIO_REAL_ESTATE_MOCKED_PIE_CHART_DATA;
   }, [activeTab]);
 
+  const onRowTap = (row: RealEstateData | ActionsData) => {
+    if (activeTab === PortfolioInfoTab.REAL_ESTATE) return;
+
+    router.push(Screens.ACTIONS_DETAILS.replace(':id', row.id.toString()) as RelativePathString);
+  };
+
   return (
     <View className="flex-1 bg-main-background pb-10">
       <PortfolioTabs activeTab={activeTab} onTabChange={setTab} />
       <PieChartSection data={currentData.data} percentageYielded={currentData.percentageYielded} />
-      <PortfolioSummarySection data={currentData.data} columns={columns} />
+      <PortfolioSummarySection data={currentData.data} columns={columns} onRowTap={onRowTap} />
       <TokensInformationSection show={currentData.type === PortfolioInfoTab.REAL_ESTATE} />
     </View>
   );

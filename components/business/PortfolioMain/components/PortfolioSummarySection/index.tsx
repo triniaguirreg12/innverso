@@ -6,8 +6,9 @@ import { ActionsData, PortfolioData, RealEstateData } from '../../constants';
 export interface PortfolioSummarySectionProps {
   data: PortfolioData['data'];
   columns: ColumnDef<RealEstateData | ActionsData>[];
+  onRowTap?: (row: RealEstateData | ActionsData) => void;
 }
 
-export default function PortfolioSummarySection({ data, columns }: PortfolioSummarySectionProps) {
-  return <Table tableClassName="mb-6" data={data} columns={columns} />;
+export default function PortfolioSummarySection({ data, columns, onRowTap }: PortfolioSummarySectionProps) {
+  return <Table tableClassName="mb-6" data={data} columns={columns} onRowTap={onRowTap} />;
 }

@@ -1,6 +1,6 @@
 import Separator from '@/components/common/Separator';
 import cn from 'classnames';
-import { Text, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 
 import { ColumnDef } from './types';
 
@@ -11,6 +11,7 @@ export type TableProps<TData> = {
   columnsContainerClassName?: string;
   rowsContainerClassName?: string;
   rowContainerClassName?: string;
+  onRowTap?: (row: TData) => void;
 };
 
 export default function Table<TData>({
@@ -19,7 +20,8 @@ export default function Table<TData>({
   tableClassName,
   columnsContainerClassName,
   rowsContainerClassName,
-  rowContainerClassName
+  rowContainerClassName,
+  onRowTap
 }: TableProps<TData>) {
   return (
     <View className={cn('w-full flex-col items-center justify-start', tableClassName)}>
@@ -44,10 +46,12 @@ export default function Table<TData>({
             columns.some(column => column.accessorKey === key)
           );
 
+          const Container = onRowTap ? TouchableOpacity : View;
           return (
-            <View
+            <Container
               className={cn('mb-2 min-h-[55px] w-full flex-col', rowContainerClassName)}
               key={`${index}-${rowKeys.join('-')}`}
+              onPress={onRowTap ? () => onRowTap(row) : undefined}
             >
               <View className="mb-2 w-full flex-1 flex-row">
                 {rowKeys.map(rowKey => {
@@ -69,7 +73,7 @@ export default function Table<TData>({
                 })}
               </View>
               <Separator />
-            </View>
+            </Container>
           );
         })}
       </View>

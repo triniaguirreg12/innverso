@@ -3,5 +3,6 @@ export const TRANSLATIONS_NAMESPACES = {
   DASHBOARD: 'dashboard',
   PORTFOLIO: 'portfolio',
   MARKET: 'market',
-  SETTINGS: 'settings'
+  SETTINGS: 'settings',
+  ACTIONS: 'actions'
 };
