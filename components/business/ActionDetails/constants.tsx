@@ -54,19 +54,23 @@ const getIntervalByType = (type: TimePeriodType) => {
   }
 };
 
-const createRandomHistoricalPrices = () =>
-  Object.values(TimePeriodType).map(type => ({
-    type,
-    maxPrice: 100 + Math.random() * 100,
-    minPrice: Math.random() * 100,
-    volumeInPeriod: (Math.random() * 100).toFixed(0),
-    openPrice: Math.random() * 100,
-    closePrice: Math.random() * 100,
-    values: Array.from({ length: getLengthByType(type) }).map((_, index) => ({
+const createRandomHistoricalPrices = (lastPrice: number) =>
+  Object.values(TimePeriodType).map(type => {
+    const length = getLengthByType(type);
+    const values = Array.from({ length }).map((_, index) => ({
       timestamp: STARTING_TIMESTAMP + index * getIntervalByType(type),
-      price: Math.random() * 100
-    }))
-  }));
+      price: index === length - 1 ? lastPrice : Math.random() * 100
+    }));
+    return {
+      type: type as string,
+      maxPrice: Math.max(...values.map(value => value.price)),
+      minPrice: Math.min(...values.map(value => value.price)),
+      volumeInPeriod: Number((Math.random() * 100).toFixed(0)),
+      openPrice: values[0].price,
+      closePrice: values[values.length - 1].price,
+      values
+    };
+  });
 
 export const ACTIONS: Action[] = [
   {
@@ -77,7 +81,7 @@ export const ACTIONS: Action[] = [
     subSection: 'Consumer Electronics',
     lastPrice: 30,
     lastYieldPercentage: 20.2,
-    historicalPrices: createRandomHistoricalPrices()
+    historicalPrices: createRandomHistoricalPrices(30)
   },
   {
     id: '2',
@@ -87,7 +91,7 @@ export const ACTIONS: Action[] = [
     subSection: 'Software',
     lastPrice: 10,
     lastYieldPercentage: 5.2,
-    historicalPrices: createRandomHistoricalPrices()
+    historicalPrices: createRandomHistoricalPrices(10)
   },
   {
     id: '3',
@@ -97,6 +101,6 @@ export const ACTIONS: Action[] = [
     subSection: 'Automotive',
     lastPrice: 20,
     lastYieldPercentage: 10.2,
-    historicalPrices: createRandomHistoricalPrices()
+    historicalPrices: createRandomHistoricalPrices(20)
   }
 ];
