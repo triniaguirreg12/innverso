@@ -35,5 +35,10 @@
   "tokenQuantity": "{{quantity}}",
   "transactionFee": "Fee",
   "total": "Total",
-  "tokenWarningDisclaimer": "Tus tokens quedarán en holding de forma segura hasta que se recaude el total del monto."
+  "tokenWarningDisclaimer": "Tus tokens quedarán en holding de forma segura hasta que se recaude el total del monto.",
+  "purchaseConfirmation": "Confirmación de compra",
+  "purchaseConfirmationDescription": "Invertiste exitosamente {{amount}} USD en {{propertyName}}",
+  "acquiredTokens": "Tokens adquiridos:",
+  "totalValue": "Valor total invertido:",
+  "backToHomeScreen": "Volver a la pantalla de inicio"
 }

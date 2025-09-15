@@ -8,5 +8,7 @@ export const Screens = {
   MARKET_REAL_ESTATE_DETAILS: '/market/real-estate-details',
   ACTIONS_DETAILS: '/actions/:id',
   BUY_REAL_ESTATE_TOKENS: '/market/buy-real-estate-tokens',
-  BUY_REAL_ESTATE_TOKENS_CONFIRMATION: '/market/buy-real-estate-tokens-confirmation'
+  BUY_REAL_ESTATE_TOKENS_CONFIRMATION: '/market/buy-real-estate-tokens-confirmation',
+  PURCHASE_CONFIRMATIONS: '/market/purchase-confirmation',
+  DASHBOARD: '/(tabs)'
 } as const satisfies Record<string, Href>;

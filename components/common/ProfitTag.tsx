@@ -6,7 +6,7 @@ export default function ProfitTag({
   className,
   profit,
   outlined = false,
-  rounded = false,
+  rounded = true,
   label
 }: ProfitTagProps) {
   const isProfit = profit > 0;

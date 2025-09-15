@@ -3,13 +3,13 @@ import { ComponentColors } from '@/constants/Colors';
 import { dSizeX1_5 } from '@/constants/dimensions';
 import { Text, View } from 'react-native';
 
-export default function WarningDisclaimer({ message }: { message: string }) {
+export default function WarningDisclaimer({ Icon, message }: { Icon: React.FC<any>; message: string }) {
   return (
     <View
       className="flex-row items-start justify-between rounded-md bg-white p-4"
       style={{ borderLeftWidth: 3, borderLeftColor: '#CBD5E1' }}
     >
-      <WarningIcon
+      <Icon
         width={dSizeX1_5}
         height={dSizeX1_5}
         color={ComponentColors.blueBayoux}

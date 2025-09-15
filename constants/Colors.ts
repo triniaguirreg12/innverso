@@ -3,6 +3,7 @@ export const ComponentColors = {
   black: '#000000',
   darkGrey: '#6b7280',
   red: '#ef4444',
+  green: '#10b981',
   makoGrey: '#3E464F',
   menuItemActive: '#FFFFFF',
   menuItemInactive: '#FFFFFF80',

@@ -5,6 +5,7 @@ import { createQuery } from 'react-query-kit';
 const MOCK_REAL_STATE: GetRealEstateResponse = {
   data: [
     {
+      id: '1',
       image:
         'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?crop=entropy&cs=tinysrgb&w=600&h=400',
       name: 'Ridgeview Residences',
@@ -25,6 +26,7 @@ const MOCK_REAL_STATE: GetRealEstateResponse = {
         'Ridgeview Residences es un proyecto de viviendas ubicado en la ciudad de Medellín, Colombia. Este proyecto ofrece una excelente ubicación, diseño moderno y una excelente calidad de vida.'
     },
     {
+      id: '2',
       image:
         'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?crop=entropy&cs=tinysrgb&w=600&h=400',
       name: 'Seaside Villas',
@@ -33,7 +35,7 @@ const MOCK_REAL_STATE: GetRealEstateResponse = {
       proyectSize: 1200,
       investingAmount: 500000,
       fractions: 50,
-      fractionValue: 10000,
+      fractionValue: 20000,
       investedPercentage: 0.3,
       expectedYearlyRate: 9.2,
       expectedTimeToFinish: 12,
@@ -45,6 +47,7 @@ const MOCK_REAL_STATE: GetRealEstateResponse = {
         'Urban Heights Apartments es un proyecto de viviendas ubicado en la ciudad de Medellín, Colombia. Este proyecto ofrece una excelente ubicación, diseño moderno y una excelente calidad de vida.'
     },
     {
+      id: '3',
       image:
         'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?crop=entropy&cs=tinysrgb&w=600&h=400',
       name: 'Urban Heights Apartments',
@@ -53,7 +56,7 @@ const MOCK_REAL_STATE: GetRealEstateResponse = {
       proyectSize: 600,
       investingAmount: 150000,
       fractions: 15,
-      fractionValue: 10000,
+      fractionValue: 30000,
       investedPercentage: 0.65,
       expectedYearlyRate: 10,
       expectedTimeToFinish: 12,
@@ -65,6 +68,7 @@ const MOCK_REAL_STATE: GetRealEstateResponse = {
         'GreenField Estates es un proyecto de viviendas ubicado en la ciudad de Medellín, Colombia. Este proyecto ofrece una excelente ubicación, diseño moderno y una excelente calidad de vida.'
     },
     {
+      id: '4',
       image:
         'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?crop=entropy&cs=tinysrgb&w=600&h=400',
       name: 'GreenField Estates',
@@ -73,7 +77,7 @@ const MOCK_REAL_STATE: GetRealEstateResponse = {
       proyectSize: 1000,
       investingAmount: 300000,
       fractions: 30,
-      fractionValue: 10000,
+      fractionValue: 40000,
       investedPercentage: 0.5,
       expectedYearlyRate: 8,
       expectedTimeToFinish: 12,
@@ -85,6 +89,7 @@ const MOCK_REAL_STATE: GetRealEstateResponse = {
         'Lakeside Meadows es un proyecto de viviendas ubicado en la ciudad de Medellín, Colombia. Este proyecto ofrece una excelente ubicación, diseño moderno y una excelente calidad de vida.'
     },
     {
+      id: '5',
       image:
         'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?crop=entropy&cs=tinysrgb&w=600&h=400',
       name: 'Lakeside Meadows',
@@ -93,7 +98,7 @@ const MOCK_REAL_STATE: GetRealEstateResponse = {
       proyectSize: 700,
       investingAmount: 180000,
       fractions: 18,
-      fractionValue: 10000,
+      fractionValue: 50000,
       investedPercentage: 0.25,
       expectedYearlyRate: 9.5,
       expectedTimeToFinish: 12,
