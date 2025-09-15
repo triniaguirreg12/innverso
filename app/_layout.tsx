@@ -2,9 +2,12 @@ import '@/lib/i18n';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
+import * as NavigationBar from 'expo-navigation-bar';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { Platform } from 'react-native';
 import 'react-native-reanimated';
 
 import '../global.css';
@@ -23,6 +26,12 @@ export default function RootLayout() {
     ...FontAwesome.font
   });
   const queryClient = new QueryClient();
+
+  useEffect(() => {
+    if (Platform.OS === 'android') {
+      NavigationBar.setStyle('dark');
+    }
+  }, []);
 
   useEffect(() => {
     if (error) throw error;
@@ -47,8 +56,11 @@ export default function RootLayout() {
 
 function RootLayoutNav() {
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-    </Stack>
+    <>
+      <StatusBar style="dark" />
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      </Stack>
+    </>
   );
 }
