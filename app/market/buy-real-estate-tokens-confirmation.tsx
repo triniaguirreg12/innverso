@@ -20,7 +20,13 @@ export default function BuyRealEstateTokensConfirmationScreen() {
 
   const parsedRealEstateItem = useMemo(() => {
     try {
-      return realEstateItem ? JSON.parse(realEstateItem as string) : null;
+      if (typeof realEstateItem === 'string') {
+        return JSON.parse(realEstateItem);
+      } else if (typeof realEstateItem === 'object' && realEstateItem !== null) {
+        return realEstateItem;
+      } else {
+        return null;
+      }
     } catch (error) {
       return null;
     }
@@ -55,15 +61,22 @@ export default function BuyRealEstateTokensConfirmationScreen() {
     );
   }, [parsedRealEstateItem, tMarket, parsedTotalValue, parsedQuantity, transactionFee, total]);
 
+  const confirmationTitleText = useMemo(() => {
+    return tMarket('purchaseConfirmationDescription', {
+      amount: total.toLocaleString(),
+      propertyName: parsedRealEstateItem?.name
+    });
+  }, [tMarket, total, parsedRealEstateItem]);
+
   const handleBuyTokensOnPress = useCallback(() => {
     router.push({
       pathname: Screens.PURCHASE_CONFIRMATIONS,
       params: {
-        realEstateItem: parsedRealEstateItem,
-        totalValue: total
+        confirmationTitleText: confirmationTitleText,
+        confirmationDescriptionText: tMarket('tokenWarningDisclaimer')
       }
     });
-  }, [total]);
+  }, [confirmationTitleText]);
 
   return (
     <SafeAreaView className="flex-1 bg-main-background">
