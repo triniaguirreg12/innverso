@@ -17,13 +17,13 @@ export default function PortfolioTab({ onTabChange, activeTab, tabName, tPortfol
   return (
     <TouchableOpacity
       onPress={() => onTabChange(tabName)}
-      className={cn('rounded-full border bg-primary-500/20 p-4', {
+      className={cn('rounded-full border bg-primary-500/20 px-3 py-2', {
         'border-white': activeTab === tabName,
         'border-primary-500/20': activeTab !== tabName
       })}
       activeOpacity={1}
     >
-      <Text className={cn('leading-0 text-center text-sm font-normal text-white')}>
+      <Text className={cn('leading-0 text-md text-center font-normal text-white')}>
         {tPortfolio(`${tabName}Name`)}
       </Text>
     </TouchableOpacity>
