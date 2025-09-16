@@ -13,7 +13,8 @@ export const ComponentColors = {
   backgroundGrey: '#F0F0F0',
   disabledButtonGrey: '#E5E5E5',
   enabledButtonGrey: '#343434',
-  blueBayoux: '#4B5F6F'
+  blueBayoux: '#4B5F6F',
+  primary50: '#EDEFF1'
 } as const;
 
 export type ComponentColor = keyof typeof ComponentColors;

@@ -1,4 +1,5 @@
 import ChevronLeft from '@/assets/svg/chevron-left.svg';
+import { ComponentColors } from '@/constants/Colors';
 import { PrimaryAppBarProps } from '@/lib/types/navigation';
 import { useRouter } from 'expo-router';
 import React from 'react';
@@ -31,13 +32,13 @@ export function PrimaryAppBar({
       <View className="absolute left-5 flex-row items-center">
         {buildDefaultLeading ? (
           <Pressable accessibilityRole="button" onPress={handleBack} hitSlop={10} className="p-2">
-            <ChevronLeft height={leadingSize} width={leadingSize} />
+            <ChevronLeft height={leadingSize} width={leadingSize} color={ComponentColors.primary50} />
           </Pressable>
         ) : null}
         {Leading}
       </View>
       <View className="px-10">
-        <Text className="text-center text-lg font-bold text-neutral-900">{title}</Text>
+        <Text className="text-primary-50 text-center text-lg font-bold">{title}</Text>
         {subtitle ? <Text className="mt-0.5 text-center text-sm text-neutral-500">{subtitle}</Text> : null}
       </View>
       <View className="absolute right-5 top-1/2 -translate-y-1/2">{Trailing}</View>
