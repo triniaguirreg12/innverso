@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 interface SafeAreaScrollViewProps extends ScrollViewProps {
   contentContainerClassName?: string;
   scrollable?: boolean;
+  showsVerticalScrollIndicator?: boolean;
 }
 
 export function SafeAreaScrollView({
@@ -14,6 +15,7 @@ export function SafeAreaScrollView({
   contentContainerStyle,
   contentContainerClassName,
   scrollable,
+  showsVerticalScrollIndicator = false,
   ...rest
 }: SafeAreaScrollViewProps) {
   const insets = useSafeAreaInsets();
@@ -33,6 +35,7 @@ export function SafeAreaScrollView({
     <ScrollView
       {...rest}
       scrollEnabled={scrollable}
+      showsVerticalScrollIndicator={showsVerticalScrollIndicator}
       contentContainerStyle={[{ paddingBottom }, contentContainerStyle]}
       contentContainerClassName={contentContainerClassName}
     >
