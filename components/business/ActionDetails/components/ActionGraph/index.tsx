@@ -1,3 +1,4 @@
+import { ComponentColors } from '@/constants/Colors';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { LineChart } from 'react-native-gifted-charts';
@@ -29,7 +30,7 @@ export default function ActionGraph({
 
   return (
     <View
-      className="w-full pt-12"
+      className="w-full"
       onLayout={event => {
         if (width !== event.nativeEvent.layout.width) {
           setWidth(event.nativeEvent.layout.width);
@@ -53,8 +54,9 @@ export default function ActionGraph({
         onDataChangeAnimationDuration={300}
         hideRules
         areaChart
-        startFillColor="#000000"
-        endFillColor="#000000"
+        color={ComponentColors.secondary['500']}
+        startFillColor={ComponentColors.secondary['300']}
+        endFillColor={ComponentColors.secondary['300']}
         startOpacity={0.2}
         endOpacity={0.01}
         data={historicalPrices?.values.map(value => ({
@@ -62,7 +64,8 @@ export default function ActionGraph({
           date: new Date(value.timestamp * 1000)
         }))}
         pointerConfig={{
-          pointerColor: '#000000',
+          pointerColor: ComponentColors.secondary['300'],
+          pointerStripColor: ComponentColors.secondary['300'],
           activatePointersInstantlyOnTouch: true,
           pointerLabelWidth: 100,
           onTouchStart: () => {

@@ -1,6 +1,6 @@
 import ChevronRight from '@/assets/svg/chevron-right.svg';
 import { ComponentColors, cardShadow, translucentShadowColor } from '@/constants/Colors';
-import { dSizeX0_75, dSizeX0_375, dSizeX1_25 } from '@/constants/dimensions';
+import { dSizeX0_75, dSizeX0_375, dSizeX1_25, dSizeX12_5 } from '@/constants/dimensions';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { RealEstateItemProps } from '@/lib/types/realEstate';
 import { getPropertyDetails } from '@/utils/realEstate';
@@ -39,12 +39,12 @@ export default function RealEstateItem({ data, onPress }: RealEstateItemProps) {
 
       <View className="flex-1 flex-col gap-y-1" onLayout={e => setDetailsHeight(e.nativeEvent.layout.height)}>
         <View className="flex-row items-center justify-between pb-2">
-          <Text className="text-primary-50 text-base font-medium">{data.name}</Text>
+          <Text className="text-base font-medium text-primary-50">{data.name}</Text>
           <ChevronRight width={dSizeX1_25} height={dSizeX1_25} color={ComponentColors.primary[50]} />
         </View>
 
         {propertyDetails.map((detail, idx) => (
-          <Text key={idx} className="text-primary-50 pb-1 text-xs font-medium">
+          <Text key={idx} className="pb-1 text-xs font-medium text-primary-50">
             {detail}
           </Text>
         ))}
@@ -57,13 +57,18 @@ export default function RealEstateItem({ data, onPress }: RealEstateItemProps) {
             color={ComponentColors.secondary[500]}
             unfilledColor={ComponentColors.secondary[50]}
             borderWidth={0}
+            width={dSizeX12_5}
           />
-          <Text className="text-primary-50 text-xs font-medium">
+          <Text className="text-xs font-medium text-primary-50">
             {tMarket('investedPercentageProgress', { investedPercentage: data.investedPercentage * 100 })}
           </Text>
         </View>
 
-        <ProfitTag className="self-start" profit={data.expectedYearlyRate} label={tMarket('annual')} />
+        <ProfitTag
+          className="p self-start py-1 pr-3"
+          profit={data.expectedYearlyRate}
+          label={tMarket('annual')}
+        />
       </View>
     </Pressable>
   );

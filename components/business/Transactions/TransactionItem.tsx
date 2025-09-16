@@ -14,15 +14,19 @@ export default function TransactionItem({
   };
 }) {
   return (
-    <View className="flex-row items-center gap-x-3 py-3">
-      <View className="h-7 w-7 rounded-full bg-neutral-300" />
-      <View className="flex-1">
-        <Text className="text-base font-semibold text-neutral-900">{transaction.title}</Text>
-        <Text className="text-xs text-neutral-500">{transaction.ticker}</Text>
+    <View className="flex-row items-center justify-center gap-x-3 py-3">
+      <View className="ml-1 flex-col">
+        <View className="h-7 w-7 rounded-full bg-neutral-100" />
       </View>
-      <View className="items-center justify-center">
-        <Text className="text-base font-semibold text-neutral-900">{transaction.amount}</Text>
-        <ProfitTag profit={transaction.change} outlined={true} />
+      <View className="flex-1 flex-col">
+        <View className="mb-1 flex-row items-center justify-between">
+          <Text className="text-base font-medium text-white">{transaction.title}</Text>
+          <Text className="mr-1 text-base font-semibold text-white">{transaction.amount}</Text>
+        </View>
+        <View className="flex-row items-center justify-between">
+          <Text className="text-xs text-neutral-300">{transaction.ticker}</Text>
+          <ProfitTag profit={transaction.change} outlined={true} className="pr-0" />
+        </View>
       </View>
     </View>
   );

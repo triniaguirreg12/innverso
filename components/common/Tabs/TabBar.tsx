@@ -6,8 +6,8 @@ import { SvgProps } from 'react-native-svg';
 
 export default function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   return (
-    <View className="absolute bottom-0 left-0 right-0 bg-transparent">
-      <View className="mx-5 mb-4 flex-row items-center justify-between rounded-full bg-primary-gray py-4">
+    <View className="absolute bottom-5 left-0 right-0 bg-transparent">
+      <View className="mx-5 mb-4 flex-row items-center justify-between rounded-full bg-primary-800 py-4">
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key];
           const computedTitle = options.title !== undefined ? options.title : route.name;
