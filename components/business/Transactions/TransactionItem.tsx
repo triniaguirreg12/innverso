@@ -1,6 +1,7 @@
 import { Text, View } from 'react-native';
 
 import ProfitTag from '../../common/ProfitTag';
+import { ACTIONS } from '../ActionDetails/constants';
 
 export default function TransactionItem({
   transaction
@@ -13,11 +14,11 @@ export default function TransactionItem({
     up: boolean;
   };
 }) {
+  // TODO: get the icon from the transaction
+  const Icon = ACTIONS.find(action => action.ticker === transaction.ticker)?.icon;
   return (
     <View className="flex-row items-center justify-center gap-x-3 py-3">
-      <View className="ml-1 flex-col">
-        <View className="h-7 w-7 rounded-full bg-neutral-100" />
-      </View>
+      <View className="ml-1 flex-col">{Icon ? <Icon height={24} width={24} /> : null}</View>
       <View className="flex-1 flex-col">
         <View className="mb-1 flex-row items-center justify-between">
           <Text className="text-base font-medium text-white">{transaction.title}</Text>

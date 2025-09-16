@@ -6,22 +6,22 @@ const MOCK_TRANSACTIONS: GetTransactionsResponse = {
     {
       title: 'Compra – APPLE',
       ticker: 'AAPL',
-      amount: '$1,200',
-      change: 5.8,
+      amount: '$1200',
+      change: 4.2,
       up: true
     },
     {
       title: 'Compra – Tesla',
       ticker: 'TSLA',
-      amount: '$1,200',
+      amount: '$1200',
       change: -5.8,
       up: false
     },
     {
-      title: 'Compra – Tesla',
-      ticker: 'TSLA',
-      amount: '$1,200',
-      change: 5.8,
+      title: 'Compra – Microsoft',
+      ticker: 'MSFT',
+      amount: '$1000',
+      change: 3.5,
       up: true
     }
   ]
