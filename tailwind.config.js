@@ -78,6 +78,10 @@ module.exports = {
           50: '#F0F9F2',
           500: '#65C17F',
           800: '#386A46'
+        },
+        tag: {
+          green: '#ECFDF3',
+          red: '#FEF2F2'
         }
       }
     }

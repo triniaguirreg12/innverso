@@ -21,7 +21,7 @@ export default function PortfolioSummary() {
           value: '150,00'
         })}
       </Text>
-      <ProfitTag profit={20.4} />
+      <ProfitTag profit={20.4} className="h-8" />
       <View className="flex-row gap-x-3">
         <Button intent="primary" title={tDashboard('viewDetail')} className="w-52" onPress={() => {}} />
       </View>

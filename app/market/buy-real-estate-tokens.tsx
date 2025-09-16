@@ -1,4 +1,4 @@
-import homeBackground from '@/assets/images/background-4.png';
+import background from '@/assets/images/background-3.png';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import Button from '@/components/common/Button';
 import InformationList from '@/components/common/InformationLine/InformationList';
@@ -59,7 +59,7 @@ export default function BuyRealEstateTokensScreen() {
   return (
     <View className="flex-1">
       <ImageBackground
-        source={homeBackground}
+        source={background}
         className="absolute inset-0"
         resizeMode="cover"
         style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
@@ -67,7 +67,7 @@ export default function BuyRealEstateTokensScreen() {
       <SafeAreaView className="flex-1 bg-transparent">
         <PrimaryAppBar title={tMarket('buyTokens')} />
         <SafeAreaScrollView contentContainerClassName="gap-y-5" className="flex-1 flex-col px-7 pt-4">
-          <Text className="text-primary-50 text-center text-xl font-medium">
+          <Text className="text-center text-xl font-medium text-primary-50">
             {tMarket('buyTokensDescription')}
           </Text>
           <View className="items-center">
@@ -80,7 +80,7 @@ export default function BuyRealEstateTokensScreen() {
             <InformationList lines={tokenInformationLines} />
           </View>
           <View className="mb-4 items-center justify-center space-y-4">
-            <Text className="text-primary-50 text-base font-normal">
+            <Text className="text-base font-normal text-primary-50">
               {tMarket('currentBalance', { balance: Number(1000).toLocaleString() })}
             </Text>
           </View>

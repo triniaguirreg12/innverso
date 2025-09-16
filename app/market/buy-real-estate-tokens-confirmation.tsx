@@ -1,4 +1,4 @@
-import homeBackground from '@/assets/images/background-4.png';
+import background from '@/assets/images/background-3.png';
 import WarningIcon from '@/assets/svg/warning.svg';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import Button from '@/components/common/Button';
@@ -83,7 +83,7 @@ export default function BuyRealEstateTokensConfirmationScreen() {
   return (
     <View className="flex-1">
       <ImageBackground
-        source={homeBackground}
+        source={background}
         className="absolute inset-0"
         resizeMode="cover"
         style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}

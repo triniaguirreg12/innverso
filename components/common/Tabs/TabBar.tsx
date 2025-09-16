@@ -15,7 +15,7 @@ export default function TabBar({ state, descriptors, navigation }: BottomTabBarP
             if (typeof options.tabBarLabel === 'function') {
               return options.tabBarLabel({
                 focused: state.index === index,
-                color: state.index === index ? ComponentColors.white : ComponentColors.menuItemInactive,
+                color: state.index === index ? ComponentColors.white : ComponentColors.whiteWithOpacity,
                 position: 'below-icon',
                 children: String(computedTitle)
               });
@@ -46,18 +46,17 @@ export default function TabBar({ state, descriptors, navigation }: BottomTabBarP
               accessibilityState={isFocused ? { selected: true } : {}}
               accessibilityLabel={options.tabBarAccessibilityLabel}
               onPress={onPress}
-              className="flex-1 items-center justify-center gap-x-1"
+              activeOpacity={1}
+              className={`flex-1 items-center justify-center gap-x-1`}
             >
               {IconComp && (
                 <IconComp
                   width={dSizeX1_25}
                   height={dSizeX1_25}
-                  color={isFocused ? ComponentColors.white : ComponentColors.menuItemInactive}
+                  color={isFocused ? ComponentColors.white : ComponentColors.whiteWithOpacity}
                 />
               )}
-              <Text className={`text-sm ${isFocused ? 'text-white' : 'text-menu-item-inactive'}`}>
-                {labelContent}
-              </Text>
+              <Text className={`text-sm ${isFocused ? 'text-white' : 'text-white/50'}`}>{labelContent}</Text>
             </TouchableOpacity>
           );
         })}

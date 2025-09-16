@@ -2,12 +2,11 @@ import { Platform } from 'react-native';
 
 export const ComponentColors = {
   white: '#FAFAF5',
+  whiteWithOpacity: '#FAFAF580',
   black: '#000000',
   darkGrey: '#6b7280',
   red: '#ef4444',
   makoGrey: '#3E464F',
-  menuItemActive: '#FAFAF5',
-  menuItemInactive: '#FAFAF580',
   inputPlaceholder: '#A0A0A0',
   inputIcon: '#7D7D7D',
   progressBar: '#4B4B4B',
