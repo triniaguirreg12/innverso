@@ -30,8 +30,6 @@ export default function PortfolioMain() {
       : PORTFOLIO_REAL_ESTATE_MOCKED_PIE_CHART_DATA;
   }, [activeTab]);
 
-  console.log('currentData', currentData);
-
   const onRowTap = (row: RealEstateData | ActionsData) => {
     if (activeTab === PortfolioInfoTab.REAL_ESTATE) return;
 

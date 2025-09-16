@@ -54,9 +54,9 @@ export default function ActionGraph({
         onDataChangeAnimationDuration={300}
         hideRules
         areaChart
-        color={ComponentColors.secondary500}
-        startFillColor={ComponentColors.secondary300}
-        endFillColor={ComponentColors.secondary300}
+        color={ComponentColors.secondary['500']}
+        startFillColor={ComponentColors.secondary['300']}
+        endFillColor={ComponentColors.secondary['300']}
         startOpacity={0.2}
         endOpacity={0.01}
         data={historicalPrices?.values.map(value => ({
@@ -64,8 +64,8 @@ export default function ActionGraph({
           date: new Date(value.timestamp * 1000)
         }))}
         pointerConfig={{
-          pointerColor: ComponentColors.secondary300,
-          pointerStripColor: ComponentColors.secondary300,
+          pointerColor: ComponentColors.secondary['300'],
+          pointerStripColor: ComponentColors.secondary['300'],
           activatePointersInstantlyOnTouch: true,
           pointerLabelWidth: 100,
           onTouchStart: () => {

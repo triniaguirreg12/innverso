@@ -3,7 +3,6 @@ export const ComponentColors = {
   black: '#000000',
   darkGrey: '#6b7280',
   red: '#ef4444',
-  green: '#10b981',
   makoGrey: '#3E464F',
   menuItemActive: '#FAFAF5',
   menuItemInactive: '#FAFAF580',
@@ -15,11 +14,61 @@ export const ComponentColors = {
   enabledButtonGrey: '#343434',
   blueBayoux: '#4B5F6F',
   shark: '#25292D',
-  primary50: '#EDEFF1',
-  green500: '#65C17F',
-  yellow500: '#F79009',
-  secondary300: '#E2C978',
-  secondary500: '#D4AF36'
+  primary: {
+    50: '#EDEFF1',
+    100: '#C7CDD2',
+    200: '#ACB5BD',
+    300: '#86949F',
+    400: '#6F7F8C',
+    500: '#4B5F6F',
+    600: '#445665',
+    700: '#35434F',
+    800: '#35434F',
+    900: '#20282F'
+  },
+  green: {
+    50: '#F0F9F2',
+    500: '#65C17F',
+    800: '#386A46'
+  },
+  yellow: {
+    25: '#FFFCF5',
+    50: '#FFFAEB',
+    100: '#FEF0C7',
+    200: '#FEDF89',
+    300: '#FEC84B',
+    400: '#FDB022',
+    500: '#F79009',
+    600: '#DC6803',
+    700: '#B54708',
+    800: '#93370D',
+    900: '#7A2E0E',
+    950: '#432A01'
+  },
+  secondary: {
+    50: '#20282F',
+    100: '#F2E6C1',
+    200: '#EBDAA3',
+    300: '#E2C978',
+    400: '#DDBF5E',
+    500: '#D4AF36',
+    600: '#D4AF36',
+    700: '#977C26',
+    800: '#75601E',
+    900: '#594A17'
+  },
+  tertiary: {
+    50: '#E8E8E8',
+    100: '#B8B8B8',
+    200: '#969696',
+    300: '#666666',
+    400: '#484848',
+    500: '#1A1A1A',
+    600: '#181818',
+    700: '#121212',
+    800: '#0E0E0E',
+    900: '#0E0E0E'
+  }
 } as const;
 
 export type ComponentColor = keyof typeof ComponentColors;
