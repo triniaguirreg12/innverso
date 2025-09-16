@@ -45,10 +45,10 @@ export default function RealEstateScreen() {
         style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
       />
       <SafeAreaView className="flex-1 bg-transparent">
-        <PrimaryAppBar title={tMarket('realEstateTitle')} />
+        <PrimaryAppBar title={tMarket('title')} />
         <View className="flex-1 px-5 pt-4">
           <View className="mb-4 space-y-4">
-            <Text className="text-primary-50 text-base">{tMarket('realEstateTitle')}</Text>
+            <Text className="mb-4 text-base text-primary-50">{tMarket('realEstateTitle')}</Text>
             <BaseInput
               className="py-2"
               value={searchQuery}

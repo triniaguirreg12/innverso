@@ -32,7 +32,7 @@ module.exports = {
           900: '#20282F'
         },
         secondary: {
-          50: '#20282F',
+          50: '#FBF7EB',
           100: '#F2E6C1',
           200: '#EBDAA3',
           300: '#E2C978',
