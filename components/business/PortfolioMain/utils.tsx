@@ -2,6 +2,7 @@ import Hourglass from '@/assets/svg/hourglass.svg';
 import Tick from '@/assets/svg/tick.svg';
 import UpAndDownSorting from '@/assets/svg/up-and-down-sorting.svg';
 import { ColumnDef } from '@/components/common/Table/types';
+import { ComponentColors } from '@/constants/Colors';
 import { dSize } from '@/constants/dimensions';
 import { formatPercentageValue, formatUsdValue } from '@/utils/format';
 import cn from 'classnames';
@@ -14,9 +15,9 @@ import { ActionsData, PropertyStatus, RealEstateData } from './constants';
 const getStatusIcon = (status: PropertyStatus) => {
   switch (status) {
     case PropertyStatus.HOLDING:
-      return <Hourglass width={dSize} height={dSize} />;
+      return <Hourglass width={dSize} height={dSize} stroke={ComponentColors.yellow500} />;
     case PropertyStatus.FINANCED:
-      return <Tick width={dSize} height={dSize} />;
+      return <Tick width={dSize} height={dSize} stroke={ComponentColors.green500} />;
   }
 };
 
@@ -24,67 +25,91 @@ export const getColumns = (
   activeTab: PortfolioInfoTab,
   tPortfolio: TFunction
 ): ColumnDef<RealEstateData | ActionsData>[] => {
-  const headerClassName = 'text-sm font-medium';
+  const headerClassName = 'text-md font-medium text-white';
   return activeTab === PortfolioInfoTab.ACTIONS
     ? [
         {
           accessorKey: 'name',
-          header: () => <Text className={cn('text-start', headerClassName)}>{tPortfolio('asset')}</Text>,
+          header: () => (
+            <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('asset')}</Text>
+          ),
           columnClassName: 'items-start justify-center'
         },
         {
           accessorKey: 'quantity',
-          header: tPortfolio('quantity')
-        },
-        {
-          accessorKey: 'yieldPercentage',
-          header: tPortfolio('yieldPercentage'),
-          cell: (row: RealEstateData | ActionsData, cellClassName: string) => (
-            <Text className={cellClassName}>
-              {formatPercentageValue((row as ActionsData).yieldPercentage)}
-            </Text>
+          header: () => (
+            <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('quantity')}</Text>
           )
         },
         {
           accessorKey: 'yieldValue',
-          header: tPortfolio('yieldValue'),
+          header: () => (
+            <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('yieldValue')}</Text>
+          ),
           cell: (row: RealEstateData | ActionsData, cellClassName: string) => (
             <Text className={cellClassName}>{formatUsdValue((row as ActionsData).yieldValue, 0)}</Text>
           )
+        },
+        {
+          accessorKey: 'yieldPercentage',
+          header: () => (
+            <Text className={cn(headerClassName, 'text-center text-xl')}>
+              {tPortfolio('yieldPercentage')}
+            </Text>
+          ),
+          cell: (row: RealEstateData | ActionsData, cellClassName: string) => (
+            <Text className={cellClassName}>
+              {formatPercentageValue((row as ActionsData).yieldPercentage)}
+            </Text>
+          ),
+          columnClassName: 'items-end justify-center'
         }
       ]
     : [
         {
           accessorKey: 'name',
           header: () => (
-            <Text className={cn('text-start', headerClassName)}>{tPortfolio('realEstateName')}</Text>
+            <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('realEstateName')}</Text>
           ),
           columnClassName: 'items-start justify-center'
         },
         {
           accessorKey: 'fractions',
-          header: tPortfolio('quantity')
+          header: () => (
+            <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('quantity')}</Text>
+          )
         },
         {
           accessorKey: 'expectedReturn',
-          header: tPortfolio('expectedReturn')
+          header: () => (
+            <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('expectedReturn')}</Text>
+          )
         },
         {
           accessorKey: 'status',
           header: () => (
             <View className="flex-row items-center gap-2">
-              <Text className={cn('text-center', headerClassName)}>{tPortfolio('status')}</Text>
-              <UpAndDownSorting />
+              <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('status')}</Text>
+              <UpAndDownSorting stroke={ComponentColors.white} />
             </View>
           ),
-          cell: (row: RealEstateData | ActionsData) => (
-            <View className="flex-row items-center justify-center gap-2">
-              <View className="h-4 w-4 justify-center">{getStatusIcon((row as RealEstateData).status)}</View>
-              <Text className={cn('text-center', headerClassName)}>
-                {tPortfolio(`${(row as RealEstateData).status}Title`)}
-              </Text>
-            </View>
-          )
+          cell: (row: RealEstateData | ActionsData) => {
+            const status = (row as RealEstateData).status;
+            return (
+              <View className="flex-row items-center justify-end gap-2">
+                <View className="h-4 w-4 justify-center">{getStatusIcon(status)}</View>
+                <Text
+                  className={cn('text-md text-center', {
+                    'text-green-500': status === PropertyStatus.FINANCED,
+                    'text-yellow-500': status === PropertyStatus.HOLDING
+                  })}
+                >
+                  {tPortfolio(`${status}Title`)}
+                </Text>
+              </View>
+            );
+          },
+          columnClassName: 'items-end justify-center'
         }
       ];
 };

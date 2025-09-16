@@ -13,10 +13,10 @@ module.exports = {
         'input-placeholder': '#3C3C4399',
         separator: '#C0C0C080',
         'pie-chart-color-1': '#646464',
-        'pie-chart-color-2': '#414141',
-        'pie-chart-color-3': '#343434',
-        'pie-chart-color-4': '#7B7B7B',
-        'pie-chart-color-5': '#E9E9E9',
+        'pie-chart-color-2': '#DDBF5E',
+        'pie-chart-color-3': '#F97066',
+        'pie-chart-color-4': '#6CE9A6',
+        'pie-chart-color-5': '#A4BCFD',
         'pie-chart-color-6': '#D7D7D7',
         primary: {
           '50': '#EDEFF1',
@@ -55,7 +55,26 @@ module.exports = {
           '900': '#0E0E0E'
         },
         white: '#FAFAF5',
-        black: '#1A1A1A'
+        black: '#1A1A1A',
+        yellow: {
+          25: '#FFFCF5',
+          50: '#FFFAEB',
+          100: '#FEF0C7',
+          200: '#FEDF89',
+          300: '#FEC84B',
+          400: '#FDB022',
+          500: '#F79009',
+          600: '#DC6803',
+          700: '#B54708',
+          800: '#93370D',
+          900: '#7A2E0E',
+          950: '#432A01'
+        },
+        green: {
+          50: '#F0F9F2',
+          500: '#65C17F',
+          800: '#386A46'
+        }
       }
     }
   },

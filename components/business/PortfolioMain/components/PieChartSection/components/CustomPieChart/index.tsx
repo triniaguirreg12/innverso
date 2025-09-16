@@ -1,5 +1,6 @@
 import DownArrow from '@/assets/svg/down-arrow.svg';
 import UpArrow from '@/assets/svg/up-arrow.svg';
+import { ComponentColors } from '@/constants/Colors';
 import { dSize } from '@/constants/dimensions';
 import { formatUsdValue } from '@/utils/format';
 import { Text, View } from 'react-native';
@@ -25,11 +26,14 @@ export default function CustomPieChart({ data, usdValue, percentageValue }: Cust
         color: PIE_CHART_COLORS[index % PIE_CHART_COLORS.length]
       }))}
       strokeWidth={10}
-      strokeColor="#ffffff"
+      strokeColor="transparent"
+      backgroundColor="transparent"
+      innerCircleBorderColor={ComponentColors.shark}
+      innerCircleColor={ComponentColors.shark}
       centerLabelComponent={() => {
         return (
-          <View className="flex-1 items-center justify-center">
-            <Text className="mb-2 text-xl font-bold">{`${formatUsdValue(usdValue)} USD`}</Text>
+          <View className="flex-1 items-center justify-center rounded-full">
+            <Text className="mb-2 text-xl font-bold text-white">{`${formatUsdValue(usdValue)} USD`}</Text>
             <View className="flex-row items-center justify-center">
               <View className="mb-2 mr-2">
                 {percentageValue > 0 ? (

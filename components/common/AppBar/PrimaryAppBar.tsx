@@ -38,7 +38,7 @@ export function PrimaryAppBar({
         {Leading}
       </View>
       <View className="px-10">
-        <Text className="text-primary-50 text-center text-lg font-bold">{title}</Text>
+        <Text className="text-center text-lg font-bold text-primary-50">{title}</Text>
         {subtitle ? <Text className="mt-0.5 text-center text-sm text-neutral-500">{subtitle}</Text> : null}
       </View>
       <View className="absolute right-5 top-1/2 -translate-y-1/2">{Trailing}</View>

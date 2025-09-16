@@ -5,8 +5,9 @@ import TransactionsContainer from '@/components/business/Transactions/Transactio
 import HomeHeader from '@/components/common/HomeHeader';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { TAB_BAR_HEIGHT } from '@/constants/dimensions';
+import { ImageBackground } from 'expo-image';
 import React from 'react';
-import { ImageBackground, View } from 'react-native';
+import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function HomeScreen() {
@@ -15,7 +16,6 @@ export default function HomeScreen() {
       <ImageBackground
         source={homeBackground}
         className="absolute inset-0"
-        resizeMode="cover"
         style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
       />
       <SafeAreaView className="flex-1 bg-transparent">

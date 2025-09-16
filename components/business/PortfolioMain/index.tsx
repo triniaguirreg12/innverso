@@ -30,6 +30,8 @@ export default function PortfolioMain() {
       : PORTFOLIO_REAL_ESTATE_MOCKED_PIE_CHART_DATA;
   }, [activeTab]);
 
+  console.log('currentData', currentData);
+
   const onRowTap = (row: RealEstateData | ActionsData) => {
     if (activeTab === PortfolioInfoTab.REAL_ESTATE) return;
 
@@ -37,7 +39,7 @@ export default function PortfolioMain() {
   };
 
   return (
-    <View className="flex-1 bg-main-background pb-10">
+    <View className="flex-1 pb-10">
       <PortfolioTabs activeTab={activeTab} onTabChange={setTab} />
       <PieChartSection data={currentData.data} percentageYielded={currentData.percentageYielded} />
       <PortfolioSummarySection data={currentData.data} columns={columns} onRowTap={onRowTap} />
