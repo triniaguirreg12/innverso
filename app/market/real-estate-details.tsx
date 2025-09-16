@@ -1,3 +1,4 @@
+import homeBackground from '@/assets/images/background-1.png';
 import PropertyAmenitiesList from '@/components/business/Market/PropertyAmenitiesList';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import Button from '@/components/common/Button';
@@ -11,7 +12,7 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { ImageBackground, Text, View } from 'react-native';
 import * as Progress from 'react-native-progress';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -19,87 +20,86 @@ export default function RealEstateDetailsScreen() {
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
   const { data: realEstateItem } = useSelectedRealEstate();
 
+  const realEstate = realEstateItem!;
+
   const handleBuyTokensOnPress = useCallback(() => {
     router.push({
       pathname: Screens.BUY_REAL_ESTATE_TOKENS,
       params: {
-        realEstateItem: JSON.stringify(realEstateItem),
-        propertyId: realEstateItem?.id,
-        propertyName: realEstateItem?.name,
-        fractionValue: realEstateItem?.fractionValue
+        realEstateItem: JSON.stringify(realEstate),
+        propertyId: realEstate.id,
+        propertyName: realEstate.name,
+        fractionValue: realEstate.fractionValue
       }
     });
-  }, [realEstateItem]);
-
-  if (!realEstateItem) {
-    return (
-      <SafeAreaView className="flex-1 bg-main-background">
-        <PrimaryAppBar title={tMarket('realEstateDetails')} />
-        <View className="flex-1 items-center justify-center">
-          <Text className="text-lg text-neutral-500">{tMarket('noPropertyDataAvailable')}</Text>
-        </View>
-      </SafeAreaView>
-    );
-  }
+  }, [realEstate]);
 
   return (
-    <SafeAreaView className="flex-1 bg-main-background">
-      <PrimaryAppBar title={tMarket('realEstateDetails')} />
-      <SafeAreaScrollView contentContainerClassName="px-5 pt-4">
-        <View className="space-y-6">
-          <View className="h-64 w-full overflow-hidden rounded-2xl">
-            <Image
-              source={{ uri: realEstateItem.image }}
-              style={{
-                height: '100%',
-                width: '100%',
-                backgroundColor: ComponentColors.backgroundGrey
-              }}
-              contentFit="cover"
-            />
-          </View>
-
-          <View className="mt-4 flex-col justify-between gap-y-4">
-            <Text className="text-base font-semibold text-neutral-900">{realEstateItem.name}</Text>
-            <PropertyAmenitiesList property={realEstateItem} />
-            <View className="flex-row flex-wrap gap-x-4">
-              <Text className="text-base text-neutral-600">
-                {tMarket('proyectFrom', { builderName: realEstateItem.builderName })}
-              </Text>
-              <Text className="text-base text-neutral-600">
-                {tMarket('builderYearsOfExperience', {
-                  yearsOfExperience: realEstateItem.builderYearsOfExperience
-                })}
-              </Text>
-            </View>
-            <Text className="text-base text-neutral-600">{realEstateItem.description}</Text>
-            <Text className="text-base text-neutral-600">
-              {tMarket('collectedAmount', {
-                collectedAmount: realEstateItem.collectedAmount.toLocaleString()
-              })}
-            </Text>
-            <View className="w-full flex-1 flex-row items-center gap-x-3">
-              <Progress.Bar
-                progress={realEstateItem.investedPercentage}
-                height={dSizeX0_75}
-                borderRadius={dSizeX0_375}
-                color={ComponentColors.progressBar}
-                unfilledColor={ComponentColors.progressBarUnfilled}
-                borderWidth={0}
-                width={dSizeX12_5}
+    <View className="flex-1">
+      <ImageBackground
+        source={homeBackground}
+        className="absolute inset-0"
+        resizeMode="cover"
+        style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
+      />
+      <SafeAreaView className="flex-1 bg-transparent">
+        <PrimaryAppBar title={tMarket('realEstateDetails')} />
+        <SafeAreaScrollView contentContainerClassName="px-10 pt-4">
+          <View className="space-y-6">
+            <View className="h-64 overflow-hidden">
+              <Image
+                source={{ uri: realEstate.image }}
+                style={{
+                  height: '100%',
+                  width: '100%',
+                  backgroundColor: ComponentColors.backgroundGrey
+                }}
+                contentFit="cover"
               />
-              <Text className="text-base text-neutral-600">
-                {tMarket('investedPercentageProgress', {
-                  investedPercentage: realEstateItem.investedPercentage * 100
+            </View>
+
+            <View className="mt-4 flex-col justify-between gap-y-4">
+              <Text className="text-primary-50 text-base font-medium">{realEstate.name}</Text>
+              <PropertyAmenitiesList property={realEstate} />
+              <View className="flex-row flex-wrap gap-x-4">
+                <Text className="text-primary-50 text-sm font-medium">
+                  {tMarket('proyectFrom', { builderName: realEstate.builderName })}
+                </Text>
+                <Text className="text-primary-50 text-sm font-medium">
+                  {tMarket('builderYearsOfExperience', {
+                    yearsOfExperience: realEstate.builderYearsOfExperience
+                  })}
+                </Text>
+              </View>
+              <Text className="text-primary-50 text-sm font-medium">{realEstate.description}</Text>
+              <Text className="text-primary-50 text-sm font-medium">
+                {tMarket('collectedAmount', {
+                  collectedAmount: realEstate.collectedAmount.toLocaleString()
                 })}
               </Text>
+              <View className="w-full flex-1 flex-row items-center gap-x-3">
+                <Progress.Bar
+                  progress={realEstate.investedPercentage}
+                  height={dSizeX0_75}
+                  borderRadius={dSizeX0_375}
+                  color={ComponentColors.secondary[500]}
+                  unfilledColor={ComponentColors.secondary[50]}
+                  borderWidth={0}
+                  width={dSizeX12_5}
+                />
+                <Text className="text-primary-50 text-sm font-medium">
+                  {tMarket('investedPercentageProgress', {
+                    investedPercentage: realEstate.investedPercentage * 100
+                  })}
+                </Text>
+              </View>
             </View>
           </View>
+        </SafeAreaScrollView>
+        <View className="px-7 pb-4">
+          <Button className="py-5" title={tMarket('buyTokens')} onPress={handleBuyTokensOnPress} />
         </View>
-      </SafeAreaScrollView>
-      <View className="my-4 items-center justify-center">
-        <Button title={tMarket('buyTokens')} onPress={handleBuyTokensOnPress} />
-      </View>
-    </SafeAreaView>
+      </SafeAreaView>
+    </View>
   );
 }
