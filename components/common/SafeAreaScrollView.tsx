@@ -1,16 +1,19 @@
+import { dSize } from '@/constants/dimensions';
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import React from 'react';
 import { ScrollView, ScrollViewProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
-import { dSize } from '@/constants/dimensions';
+
 interface SafeAreaScrollViewProps extends ScrollViewProps {
   contentContainerClassName?: string;
+  scrollable?: boolean;
 }
 
 export function SafeAreaScrollView({
   children,
   contentContainerStyle,
   contentContainerClassName,
+  scrollable,
   ...rest
 }: SafeAreaScrollViewProps) {
   const insets = useSafeAreaInsets();
@@ -29,6 +32,7 @@ export function SafeAreaScrollView({
   return (
     <ScrollView
       {...rest}
+      scrollEnabled={scrollable}
       contentContainerStyle={[{ paddingBottom }, contentContainerStyle]}
       contentContainerClassName={contentContainerClassName}
     >

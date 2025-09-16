@@ -9,7 +9,7 @@ export default function ProfitTag({
   rounded = true,
   label
 }: ProfitTagProps) {
-  const isProfit = profit > 0;
+  const isProfit = profit >= 0;
   const containerClassName = cn('px-3', className, {
     'rounded-full': rounded,
     'rounded-md': !rounded,

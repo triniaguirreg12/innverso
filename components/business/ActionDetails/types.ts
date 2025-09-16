@@ -1,3 +1,18 @@
+export type HistoricalDataValue = {
+  timestamp: number;
+  price: number;
+};
+
+export type HistoricalData = {
+  type: string;
+  maxPrice: number;
+  minPrice: number;
+  volumeInPeriod: number;
+  openPrice: number;
+  closePrice: number;
+  values: HistoricalDataValue[];
+};
+
 export type Action = {
   id: string;
   ticker: string;
@@ -6,16 +21,5 @@ export type Action = {
   lastYieldPercentage: number;
   section: string;
   subSection: string;
-  historicalPrices: {
-    type: string;
-    maxPrice: number;
-    minPrice: number;
-    volumeInPeriod: number;
-    openPrice: number;
-    closePrice: number;
-    values: {
-      timestamp: number;
-      price: number;
-    }[];
-  }[];
+  historicalPrices: HistoricalData[];
 };

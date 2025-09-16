@@ -27,11 +27,11 @@ const getLengthByType = (type: TimePeriodType) => {
     case TimePeriodType.LAST_3_DAYS:
       return 24 * 3;
     case TimePeriodType.LAST_WEEK:
-      return 7;
+      return 24 * 7;
     case TimePeriodType.LAST_MONTH:
       return 30;
     case TimePeriodType.LAST_6_MONTHS:
-      return 15 * 6;
+      return 30 * 6;
     case TimePeriodType.LAST_YEAR:
       return 12;
   }
@@ -40,33 +40,36 @@ const getLengthByType = (type: TimePeriodType) => {
 const getIntervalByType = (type: TimePeriodType) => {
   switch (type) {
     case TimePeriodType.LAST_DAY:
-      return 3600;
     case TimePeriodType.LAST_3_DAYS:
-      return 3600 * 24 * 3;
+      return 3600;
     case TimePeriodType.LAST_WEEK:
-      return 3600 * 24 * 7;
+      return 3600 * 3;
     case TimePeriodType.LAST_MONTH:
-      return 3600 * 24 * 30;
+      return 3600 * 24;
     case TimePeriodType.LAST_6_MONTHS:
-      return 3600 * 24 * 30 * 6;
+      return 3600 * 24;
     case TimePeriodType.LAST_YEAR:
-      return 3600 * 24 * 365;
+      return 3600 * 24 * 30;
   }
 };
 
-const createRandomHistoricalPrices = () =>
-  Object.values(TimePeriodType).map(type => ({
-    type,
-    maxPrice: 100 + Math.random() * 100,
-    minPrice: Math.random() * 100,
-    volumeInPeriod: (Math.random() * 100).toFixed(0),
-    openPrice: Math.random() * 100,
-    closePrice: Math.random() * 100,
-    values: Array.from({ length: getLengthByType(type) }).map((_, index) => ({
+const createRandomHistoricalPrices = (lastPrice: number) =>
+  Object.values(TimePeriodType).map(type => {
+    const length = getLengthByType(type);
+    const values = Array.from({ length }).map((_, index) => ({
       timestamp: STARTING_TIMESTAMP + index * getIntervalByType(type),
-      price: Math.random() * 100
-    }))
-  }));
+      price: index === length - 1 ? lastPrice : Math.random() * 100
+    }));
+    return {
+      type: type as string,
+      maxPrice: Math.max(...values.map(value => value.price)),
+      minPrice: Math.min(...values.map(value => value.price)),
+      volumeInPeriod: Number((Math.random() * 100).toFixed(0)),
+      openPrice: values[0].price,
+      closePrice: values[values.length - 1].price,
+      values
+    };
+  });
 
 export const ACTIONS: Action[] = [
   {
@@ -77,7 +80,7 @@ export const ACTIONS: Action[] = [
     subSection: 'Consumer Electronics',
     lastPrice: 30,
     lastYieldPercentage: 20.2,
-    historicalPrices: createRandomHistoricalPrices()
+    historicalPrices: createRandomHistoricalPrices(30)
   },
   {
     id: '2',
@@ -87,7 +90,7 @@ export const ACTIONS: Action[] = [
     subSection: 'Software',
     lastPrice: 10,
     lastYieldPercentage: 5.2,
-    historicalPrices: createRandomHistoricalPrices()
+    historicalPrices: createRandomHistoricalPrices(10)
   },
   {
     id: '3',
@@ -97,6 +100,6 @@ export const ACTIONS: Action[] = [
     subSection: 'Automotive',
     lastPrice: 20,
     lastYieldPercentage: 10.2,
-    historicalPrices: createRandomHistoricalPrices()
+    historicalPrices: createRandomHistoricalPrices(20)
   }
 ];
