@@ -32,11 +32,7 @@ export function PrimaryAppBar({
       <View className="absolute left-5 flex-row items-center">
         {buildDefaultLeading ? (
           <Pressable accessibilityRole="button" onPress={handleBack} hitSlop={10} className="p-2">
-<<<<<<< HEAD
             <ChevronLeft height={leadingSize} width={leadingSize} color={ComponentColors.primary['50']} />
-=======
-            <ChevronLeft height={leadingSize} width={leadingSize} color={ComponentColors.primary[50]} />
->>>>>>> 10e054641fefc7d3d750d43c1a816daf5c35e1bf
           </Pressable>
         ) : null}
         {Leading}
