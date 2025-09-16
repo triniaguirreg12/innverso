@@ -10,14 +10,14 @@ export default function ProfitTag({
   label
 }: ProfitTagProps) {
   const isProfit = profit >= 0;
-  const containerClassName = cn('px-3', className, {
+  const containerClassName = cn('pl-3 pr-1 flex-row items-center justify-center', className, {
     'rounded-full': rounded,
     'rounded-md': !rounded,
-    'border border-green-200 bg-green-50': isProfit && !outlined,
-    'border border-red-200 bg-red-50': !isProfit && !outlined
+    'border border-green-500 bg-tag-green/5': isProfit && !outlined,
+    'border border-red-500 bg-tag-red/5': !isProfit && !outlined
   });
 
-  const textClassName = ['text-xs', isProfit ? 'text-green-600' : 'text-red-600'].join(' ');
+  const textClassName = ['text-sm', isProfit ? 'text-green-500' : 'text-red-500'].join(' ');
 
   return (
     <View className={containerClassName}>

@@ -40,10 +40,9 @@ export function Modal({
 
   return (
     <RNModal transparent animationType="fade" visible={visible} onRequestClose={handleClose}>
-      <View className="flex-1 items-center justify-center bg-black/50 px-4">
+      <View className="flex-1 items-center justify-center bg-black/90 px-4">
         <Pressable accessibilityRole="button" onPress={handleClose} className="absolute inset-0" />
-
-        <View className="border-main-background w-[90%] max-w-[400px] rounded-2xl border bg-white p-6 shadow-lg shadow-black/10">
+        <View className="w-[90%] max-w-[400px] gap-y-3 rounded-2xl bg-primary-900 px-6 py-8 shadow-lg shadow-black/10">
           {showCloseIcon && !onlyShowCross ? (
             <Pressable
               accessibilityLabel="Close"
@@ -52,12 +51,11 @@ export function Modal({
               onPress={handleClose}
               className="absolute right-3 top-3 h-8 w-8 items-center justify-center"
             >
-              <Text className="text-2xl leading-none text-neutral-900">×</Text>
+              <Text className="text-4xl font-semibold leading-none text-white">×</Text>
             </Pressable>
           ) : null}
 
           <View className="mt-1 flex-row items-center justify-center">
-            <EffectiveIcon height={dSizeX3_75} width={dSizeX3_75} />
             {onlyShowCross ? (
               <Pressable
                 accessibilityLabel="Close"
@@ -72,24 +70,23 @@ export function Modal({
           </View>
 
           <View className="mt-4 items-center">
-            <Text className="text-center text-base font-semibold text-neutral-900">{title}</Text>
+            <Text className="text-center text-xl font-bold text-white">{title}</Text>
           </View>
 
           {content ? (
             <View className="mt-2 items-center">
-              <Text className="text-center text-sm text-neutral-500">{content}</Text>
+              <Text className="text-md text-center font-normal text-white">{content}</Text>
             </View>
           ) : null}
 
           {!onlyShowCross ? (
-            <View className="mt-6 flex-row gap-x-3">
+            <View className="mt-6 h-28 flex-col gap-y-3">
               {showCancelButton ? (
                 <Button
                   title={cancelLabel || 'Depositar'}
                   onPress={onCancel || handleClose}
-                  intent="primarySquare"
+                  intent="secondary"
                   width="full"
-                  className="border-black bg-black"
                 />
               ) : null}
 
@@ -97,9 +94,8 @@ export function Modal({
                 <Button
                   title={acceptLabel || 'Retirar'}
                   onPress={onAccept || handleClose}
-                  intent="secondarySquare"
+                  intent="primary"
                   width="full"
-                  className="border-black text-black"
                 />
               ) : null}
             </View>

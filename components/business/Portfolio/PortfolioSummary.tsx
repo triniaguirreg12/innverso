@@ -11,19 +11,19 @@ import ProfitTag from '../../common/ProfitTag';
 export default function PortfolioSummary() {
   const { t: tDashboard } = useTranslation(TRANSLATIONS_NAMESPACES.DASHBOARD);
   return (
-    <View className="items-center gap-y-3 rounded-2xl bg-neutral-100 p-5">
+    <View className="items-center gap-y-5 rounded-2xl pb-5 pt-3">
       <View className="flex-row items-center gap-x-2">
-        <Text className="text-base text-neutral-900">{tDashboard('portfolio')}</Text>
-        <EyeIcon height={dSize} width={dSize} color={ComponentColors.makoGrey} />
+        <Text className="text-2xl font-medium text-white">{tDashboard('portfolio')}</Text>
+        <EyeIcon height={dSize} width={dSize} color={ComponentColors.white} />
       </View>
-      <Text className="text-5xl font-extrabold tracking-tight text-neutral-900">
+      <Text className="text-5xl font-bold tracking-tight text-white">
         {tDashboard('usdValue', {
           value: '150,00'
         })}
       </Text>
-      <ProfitTag profit={20.4} />
+      <ProfitTag profit={20.4} className="h-8" />
       <View className="flex-row gap-x-3">
-        <Button intent="primary" title={tDashboard('viewDetail')} onPress={() => {}} />
+        <Button intent="primary" title={tDashboard('viewDetail')} className="w-52" onPress={() => {}} />
       </View>
     </View>
   );

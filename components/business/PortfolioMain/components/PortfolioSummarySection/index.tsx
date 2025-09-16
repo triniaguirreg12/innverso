@@ -10,5 +10,5 @@ export interface PortfolioSummarySectionProps {
 }
 
 export default function PortfolioSummarySection({ data, columns, onRowTap }: PortfolioSummarySectionProps) {
-  return <Table tableClassName="mb-6" data={data} columns={columns} onRowTap={onRowTap} />;
+  return <Table tableClassName="mb-4" data={data} columns={columns} onRowTap={onRowTap} />;
 }

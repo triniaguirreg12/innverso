@@ -56,7 +56,7 @@ export default function Table<TData>({
               <View className="mb-2 w-full flex-1 flex-row">
                 {rowKeys.map(rowKey => {
                   const column = columns.find(column => column.accessorKey === rowKey);
-                  const cellClassName = 'text-base font-medium';
+                  const cellClassName = 'text-base font-medium text-white';
 
                   return (
                     <View
@@ -72,7 +72,6 @@ export default function Table<TData>({
                   );
                 })}
               </View>
-              <Separator />
             </Container>
           );
         })}

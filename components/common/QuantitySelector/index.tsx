@@ -26,19 +26,19 @@ export default function QuantitySelector({
     onValueChange(newValue);
   };
 
-  const isDecrementDisabled = disabled || value <= min;
-  const isIncrementDisabled = disabled || value >= max;
+  const isDecrementDisabled = false; // TODO: add disabled state
+  const isIncrementDisabled = false; // TODO: add disabled state
 
   return (
-    <View className="flex-row items-center justify-center rounded-full bg-white p-1">
+    <View className="bg-secondary-500 flex-row items-center justify-center rounded-full p-1">
       <MinusIcon
         onPress={handleDecrement}
         height={dSizeX2_5}
         width={dSizeX2_5}
         color={isDecrementDisabled ? ComponentColors.disabledButtonGrey : ComponentColors.enabledButtonGrey}
       />
-      <View className="mx-4 min-w-8 items-center">
-        <Text className="text-lg font-medium text-neutral-600">{value}</Text>
+      <View className="mx-6 items-center">
+        <Text className="text-xl font-medium text-primary-gray">{value}</Text>
       </View>
       <PlusIcon
         onPress={handleIncrement}

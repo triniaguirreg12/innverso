@@ -11,7 +11,7 @@ export interface PieChartSectionProps {
 
 export default function PieChartSection({ data, percentageYielded }: PieChartSectionProps) {
   return (
-    <View className="mb-6 flex-1 items-center justify-center rounded-xl bg-menu-item-active px-5 py-4">
+    <View className="mb-6 w-full flex-col items-center justify-center rounded-xl bg-primary-500/20 px-5 py-4">
       <CustomPieChart
         data={data.map(item => ({
           value: item.totalInvested

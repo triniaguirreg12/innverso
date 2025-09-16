@@ -89,8 +89,8 @@ export const PORTFOLIO_ACCIONES_MOCKED_PIE_CHART_DATA = {
       id: 1,
       name: 'Apple Inc.',
       quantity: 10,
-      yieldPercentage: 8.5,
       yieldValue: 50000,
+      yieldPercentage: 8.5,
       totalInvested: 50000,
       className: 'bg-pie-chart-color-1'
     },
@@ -98,8 +98,8 @@ export const PORTFOLIO_ACCIONES_MOCKED_PIE_CHART_DATA = {
       id: 2,
       name: 'Microsoft Corp.',
       quantity: 5,
-      yieldPercentage: 12.3,
       yieldValue: 75000,
+      yieldPercentage: 12.3,
       totalInvested: 75000,
       className: 'bg-pie-chart-color-2'
     },
@@ -107,12 +107,12 @@ export const PORTFOLIO_ACCIONES_MOCKED_PIE_CHART_DATA = {
       id: 3,
       name: 'Tesla Inc.',
       quantity: 8,
-      yieldPercentage: 15.7,
       yieldValue: 40000,
+      yieldPercentage: 15.7,
       totalInvested: 40000,
       className: 'bg-pie-chart-color-3'
     }
   ]
 };
 
-export const PIE_CHART_COLORS = ['#646464', '#414141', '#343434', '#7B7B7B', '#E9E9E9', '#D7D7D7'];
+export const PIE_CHART_COLORS = ['#646464', '#DDBF5E', '#F97066', '#6CE9A6', '#A4BCFD', '#D7D7D7'];

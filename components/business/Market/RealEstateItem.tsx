@@ -1,6 +1,6 @@
 import ChevronRight from '@/assets/svg/chevron-right.svg';
-import { ComponentColors } from '@/constants/Colors';
-import { dSizeX0_75, dSizeX0_375, dSizeX1_25 } from '@/constants/dimensions';
+import { ComponentColors, cardShadow, translucentShadowColor } from '@/constants/Colors';
+import { dSizeX0_75, dSizeX0_375, dSizeX1_25, dSizeX12_5 } from '@/constants/dimensions';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { RealEstateItemProps } from '@/lib/types/realEstate';
 import { getPropertyDetails } from '@/utils/realEstate';
@@ -19,7 +19,12 @@ export default function RealEstateItem({ data, onPress }: RealEstateItemProps) {
   const propertyDetails = getPropertyDetails(data, tMarket);
 
   return (
-    <Pressable onPress={onPress} className="relative mb-2 w-full flex-row rounded-2xl bg-main-background p-1">
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      className="mb-2 w-full flex-row rounded-2xl p-3"
+      style={[{ backgroundColor: translucentShadowColor }, cardShadow]}
+    >
       <View className="mr-2 h-36 w-32 overflow-hidden" style={{ height: imageHeight }}>
         <Image
           source={{ uri: data.image }}
@@ -33,32 +38,37 @@ export default function RealEstateItem({ data, onPress }: RealEstateItemProps) {
       </View>
 
       <View className="flex-1 flex-col gap-y-1" onLayout={e => setDetailsHeight(e.nativeEvent.layout.height)}>
-        <View className="flex-row items-center justify-between">
-          <Text className="text-base font-semibold text-neutral-900">{data.name}</Text>
-          <ChevronRight width={dSizeX1_25} height={dSizeX1_25} />
+        <View className="flex-row items-center justify-between pb-2">
+          <Text className="text-base font-medium text-primary-50">{data.name}</Text>
+          <ChevronRight width={dSizeX1_25} height={dSizeX1_25} color={ComponentColors.primary[50]} />
         </View>
 
         {propertyDetails.map((detail, idx) => (
-          <Text key={idx} className="text-sm text-neutral-500">
+          <Text key={idx} className="pb-1 text-xs font-medium text-primary-50">
             {detail}
           </Text>
         ))}
 
-        <View className="w-full flex-row items-center gap-x-3">
+        <View className="w-full flex-row items-center gap-x-3 py-3">
           <Progress.Bar
             progress={data.investedPercentage}
             height={dSizeX0_75}
             borderRadius={dSizeX0_375}
-            color={ComponentColors.progressBar}
-            unfilledColor={ComponentColors.progressBarUnfilled}
+            color={ComponentColors.secondary[500]}
+            unfilledColor={ComponentColors.secondary[50]}
             borderWidth={0}
+            width={dSizeX12_5}
           />
-          <Text className="text-base text-neutral-600">
+          <Text className="text-xs font-medium text-primary-50">
             {tMarket('investedPercentageProgress', { investedPercentage: data.investedPercentage * 100 })}
           </Text>
         </View>
 
-        <ProfitTag className="self-start" profit={data.expectedYearlyRate} label={tMarket('annual')} />
+        <ProfitTag
+          className="p self-start py-1 pr-3"
+          profit={data.expectedYearlyRate}
+          label={tMarket('annual')}
+        />
       </View>
     </Pressable>
   );

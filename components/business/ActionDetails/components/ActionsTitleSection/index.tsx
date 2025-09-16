@@ -17,11 +17,11 @@ export default function ActionsTitleSection({
 }) {
   return (
     <View className="mb-4 flex-col items-start justify-between">
-      <Text className="mb-2 text-2xl font-medium text-neutral-900">
+      <Text className="mb-2 text-2xl font-medium text-white">
         {action.name} - {action.ticker}
       </Text>
       <View className="flex-row items-center justify-start">
-        <Text className="text-md font-medium">
+        <Text className="mr-2 text-xl font-medium text-white">
           {historicalSelectedDataValue !== null
             ? formatUsdValue(historicalSelectedDataValue.price)
             : formatUsdValue(action.lastPrice)}

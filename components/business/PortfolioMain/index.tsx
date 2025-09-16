@@ -37,7 +37,7 @@ export default function PortfolioMain() {
   };
 
   return (
-    <View className="flex-1 bg-main-background pb-10">
+    <View className="flex-1 pb-10">
       <PortfolioTabs activeTab={activeTab} onTabChange={setTab} />
       <PieChartSection data={currentData.data} percentageYielded={currentData.percentageYielded} />
       <PortfolioSummarySection data={currentData.data} columns={columns} onRowTap={onRowTap} />

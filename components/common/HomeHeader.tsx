@@ -11,14 +11,14 @@ export default function HomeHeader() {
   return (
     <View className="flex-row items-center justify-between">
       <View className="flex-row items-center gap-x-3">
-        <View className="h-9 w-9 items-center justify-center rounded-full bg-main-background">
-          <Text className="text-xs font-semibold text-neutral-700">
+        <View className="h-9 w-9 items-center justify-center rounded-full bg-white">
+          <Text className="text-md font-semibold text-neutral-700">
             {tDashboard('userInitials', {
               initials: 'DS'
             })}
           </Text>
         </View>
-        <Text className="text-base font-medium text-neutral-900">
+        <Text className="text-xl font-medium text-primary-50">
           {tDashboard('welcomeMessage', {
             name: 'David'
           })}
@@ -29,13 +29,13 @@ export default function HomeHeader() {
           onPress={() => console.log('bell')}
           height={dSizeX1_25}
           width={dSizeX1_25}
-          color={ComponentColors.black}
+          color={ComponentColors.white}
         />
         <SettingsIcon
           onPress={() => console.log('settings')}
           height={dSizeX1_25}
           width={dSizeX1_25}
-          color={ComponentColors.black}
+          color={ComponentColors.white}
         />
       </View>
     </View>

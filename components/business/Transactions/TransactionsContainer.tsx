@@ -11,17 +11,16 @@ export default function TransactionsContainer() {
   const { data } = useTransactions();
 
   return (
-    <View className="border-main-background rounded-2xl border bg-white p-4">
-      <Text className="text-lg font-semibold text-neutral-900">{tDashboard('transactions')}</Text>
-      <Text className="mt-2 text-xs text-neutral-500">
-        {tDashboard('date', {
-          date: '2025-01-01'
-        })}
-      </Text>
-
-      {(data?.data ?? []).map((transaction: TransactionListItem, i: number) => (
-        <TransactionItem transaction={transaction} key={i} />
-      ))}
+    <View className="rounded-3xl border border-white bg-black">
+      <View className="px-5 py-4">
+        <Text className="text-lg font-semibold text-white">{tDashboard('transactions')}</Text>
+      </View>
+      <View className="h-px w-full bg-separator" />
+      <View className="px-5 py-2">
+        {(data?.data ?? []).map((transaction: TransactionListItem, i: number) => (
+          <TransactionItem transaction={transaction} key={i} />
+        ))}
+      </View>
     </View>
   );
 }
