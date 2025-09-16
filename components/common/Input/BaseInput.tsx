@@ -19,15 +19,9 @@ export function BaseInput({
   prefixIcon,
   onSuffixIconPressed,
   onPrefixIconPressed,
-  withTypingIndicator = false,
-  withEditIndicator = false,
-  onTypingIconPressed,
-  onEditIconPressed,
   debounceAction,
   debounceDelay = DEFAULT_DEBOUNCE_DELAY,
   debounceOnEmpty = false,
-  eyeButtonSize = 24,
-  eyeIconSize = 16,
   validator,
   containerClassName = '',
   value,
@@ -39,15 +33,12 @@ export function BaseInput({
   const [internalText, setInternalText] = useState(value || '');
   const [isFocused, setIsFocused] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [isTyping, setIsTyping] = useState(false);
 
   const debounceRef = useRef<number | null>(null);
   const textInputRef = useRef<TextInput>(null);
 
   const currentText = internalText;
   const currentError = error;
-  const currentIsFocused = isFocused;
-  const currentIsTyping = isTyping;
 
   const handleTextChange = useCallback(
     (text: string) => {
@@ -61,8 +52,6 @@ export function BaseInput({
         setError(null);
       }
 
-      setIsTyping(true);
-
       if (debounceAction) {
         if (debounceRef.current) {
           clearTimeout(debounceRef.current);
@@ -72,7 +61,6 @@ export function BaseInput({
           if (text.length > 0 || debounceOnEmpty) {
             debounceAction?.(text);
           }
-          setIsTyping(false);
         }, debounceDelay);
       }
     },
@@ -112,25 +100,6 @@ export function BaseInput({
     textInputRef.current?.focus();
   }, []);
 
-  const handleTypingIconPress = useCallback(() => {
-    if (onTypingIconPressed) {
-      onTypingIconPressed();
-    } else {
-      setInternalText('');
-      if (onChangeText) {
-        onChangeText('');
-      }
-    }
-  }, [onTypingIconPressed, onChangeText]);
-
-  const handleEditIconPress = useCallback(() => {
-    setIsTyping(true);
-    handleFocusPress();
-    if (onEditIconPressed) {
-      onEditIconPressed();
-    }
-  }, [onEditIconPressed, handleFocusPress]);
-
   useEffect(() => {
     return () => {
       if (debounceRef.current) {
@@ -148,16 +117,16 @@ export function BaseInput({
 
   const getTextClassName = () => {
     if (!enabled) {
-      return `text-neutral-500 text-base font-normal`;
+      return `text-primary-50 text-base font-normal`;
     }
 
     switch (inputStyle) {
       case InputStyle.normal:
-        return `text-neutral-900 text-base font-normal`;
+        return `text-primary-50 text-base font-normal`;
       case InputStyle.disabled:
-        return `text-neutral-500 text-4xl font-semibold`;
+        return `text-primary-50 text-4xl font-semibold`;
       default:
-        return `text-neutral-900 text-base font-normal`;
+        return `text-primary-50 text-base font-normal`;
     }
   };
 
@@ -166,7 +135,7 @@ export function BaseInput({
       <TouchableOpacity
         activeOpacity={1}
         onPress={handleFocusPress}
-        className={`bg-secondary-gray mt-2 flex-row items-center rounded-2xl px-3 py-1`}
+        className={`mt-2 flex-row items-center rounded-full bg-secondary-gray px-3 py-1`}
       >
         {prefixIcon && (
           <TouchableOpacity
@@ -188,6 +157,7 @@ export function BaseInput({
             placeholder={hint}
             placeholderTextColor={ComponentColors.inputPlaceholder}
             className={`flex-1 ${getTextClassName()}`}
+            style={{ color: ComponentColors.primary[50] }}
             editable={enabled}
             maxLength={maxLength}
             numberOfLines={1}
@@ -195,24 +165,6 @@ export function BaseInput({
             {...textInputProps}
           />
         </View>
-
-        {withTypingIndicator && currentText.length > 0 && currentIsTyping && (
-          <TouchableOpacity
-            onPress={handleTypingIconPress}
-            className="ml-2 h-6 w-6 items-center justify-center"
-          >
-            <Text className="text-base text-neutral-500">×</Text>
-          </TouchableOpacity>
-        )}
-
-        {withEditIndicator && !currentIsTyping && (
-          <TouchableOpacity
-            onPress={handleEditIconPress}
-            className="ml-2 h-6 w-6 items-center justify-center"
-          >
-            <Text className="text-base text-neutral-500">✏️</Text>
-          </TouchableOpacity>
-        )}
 
         {suffixIcon && (
           <TouchableOpacity
