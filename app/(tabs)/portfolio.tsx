@@ -1,4 +1,4 @@
-import homeBackground from '@/assets/images/background-2.png';
+import background from '@/assets/images/background-2.png';
 import PortfolioMain from '@/components/business/PortfolioMain';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
@@ -15,7 +15,7 @@ export default function PortfolioScreen() {
   return (
     <View className="flex-1">
       <ImageBackground
-        source={homeBackground}
+        source={background}
         className="absolute inset-0"
         style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
       />

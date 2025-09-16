@@ -17,7 +17,9 @@ export const ComponentColors = {
   shark: '#25292D',
   primary50: '#EDEFF1',
   green500: '#65C17F',
-  yellow500: '#F79009'
+  yellow500: '#F79009',
+  secondary300: '#E2C978',
+  secondary500: '#D4AF36'
 } as const;
 
 export type ComponentColor = keyof typeof ComponentColors;
