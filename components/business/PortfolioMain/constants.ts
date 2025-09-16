@@ -83,7 +83,7 @@ export const PORTFOLIO_REAL_ESTATE_MOCKED_PIE_CHART_DATA: PortfolioData = {
 // Mock data for Acciones (Stocks) portfolio
 export const PORTFOLIO_ACCIONES_MOCKED_PIE_CHART_DATA = {
   type: PortfolioInfoTab.ACTIONS,
-  percentageYielded: -5,
+  percentageYielded: 12.35,
   data: [
     {
       id: 1,

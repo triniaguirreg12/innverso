@@ -1,5 +1,6 @@
 import DownArrow from '@/assets/svg/down-arrow.svg';
 import UpArrow from '@/assets/svg/up-arrow.svg';
+import ProfitTag from '@/components/common/ProfitTag';
 import { ComponentColors } from '@/constants/Colors';
 import { dSize } from '@/constants/dimensions';
 import { formatUsdValue } from '@/utils/format';
@@ -35,14 +36,7 @@ export default function CustomPieChart({ data, usdValue, percentageValue }: Cust
           <View className="flex-1 items-center justify-center rounded-full">
             <Text className="mb-2 text-xl font-bold text-white">{`${formatUsdValue(usdValue)} USD`}</Text>
             <View className="flex-row items-center justify-center">
-              <View className="mb-2 mr-2">
-                {percentageValue > 0 ? (
-                  <UpArrow height={dSize} width={dSize} />
-                ) : (
-                  <DownArrow height={dSize} width={dSize} />
-                )}
-              </View>
-              <Text className="mb-2 text-lg">{`${Math.abs(percentageValue)}%`}</Text>
+              <ProfitTag profit={percentageValue} className="mt-2 py-1" rounded />
             </View>
           </View>
         );
