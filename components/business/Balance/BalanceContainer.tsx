@@ -30,7 +30,7 @@ export default function BalanceContainer() {
       <View className="px-5 pt-4">
         <Text className="mb-3 text-xl font-medium text-white">{tDashboard('availableBalances')}</Text>
       </View>
-      <View className="h-px w-full bg-main-background" />
+      <View className="h-px w-full bg-separator" />
       <View className="px-5">
         <View className="mt-4 flex-row items-center justify-between">
           <Text className="text-sm font-normal text-white">{tDashboard('current')}</Text>
@@ -52,7 +52,7 @@ export default function BalanceContainer() {
           </View>
         </View>
       </View>
-      <View className="my-4 h-px w-full bg-main-background" />
+      <View className="my-4 h-px w-full bg-separator" />
       <View className="px-5 pb-4">
         <View className="flex-row items-center justify-between">
           <Text className="text-sm font-normal text-white">{tDashboard('forStocks')}</Text>
