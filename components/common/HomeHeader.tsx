@@ -18,7 +18,7 @@ export default function HomeHeader() {
             })}
           </Text>
         </View>
-        <Text className="text-base font-medium text-neutral-900">
+        <Text className="text-base font-medium text-primary-50">
           {tDashboard('welcomeMessage', {
             name: 'David'
           })}

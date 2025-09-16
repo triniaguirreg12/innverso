@@ -19,7 +19,7 @@ module.exports = {
         'pie-chart-color-5': '#E9E9E9',
         'pie-chart-color-6': '#D7D7D7',
         primary: {
-          '50': '#594A17',
+          '50': '#EDEFF1',
           '100': '#C7CDD2',
           '200': '#ACB5BD',
           '300': '#86949F',
