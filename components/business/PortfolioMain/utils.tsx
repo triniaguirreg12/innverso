@@ -15,9 +15,9 @@ import { ActionsData, PropertyStatus, RealEstateData } from './constants';
 const getStatusIcon = (status: PropertyStatus) => {
   switch (status) {
     case PropertyStatus.HOLDING:
-      return <Hourglass width={dSize} height={dSize} stroke={ComponentColors.yellow500} />;
+      return <Hourglass width={dSize} height={dSize} stroke={ComponentColors.yellow['500']} />;
     case PropertyStatus.FINANCED:
-      return <Tick width={dSize} height={dSize} stroke={ComponentColors.green500} />;
+      return <Tick width={dSize} height={dSize} stroke={ComponentColors.green['500']} />;
   }
 };
 
