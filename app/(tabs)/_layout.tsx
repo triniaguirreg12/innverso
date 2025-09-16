@@ -1,11 +1,11 @@
+import HomeIcon from '@/assets/svg/home.svg';
+import MarketIcon from '@/assets/svg/market.svg';
+import PortfolioIcon from '@/assets/svg/portfolio.svg';
+import TabBar from '@/components/common/Tabs/TabBar';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { Tabs } from 'expo-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import HomeIcon from '@/assets/svg/home.svg';
-import PortfolioIcon from '@/assets/svg/portfolio.svg';
-import MarketIcon from '@/assets/svg/market.svg';
-import TabBar from '@/components/common/Tabs/TabBar';
 
 export default function TabLayout() {
   const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
