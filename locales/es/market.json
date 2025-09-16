@@ -1,13 +1,13 @@
 {
   "title": "Mercado",
   "equitiesTitle": "Acciones",
-  "equitiesSubtitle": "Lorem ipsum dolor sit amet consectetur adipiscing elit phasellus",
+  "equitiesSubtitle": "Lorem ipsum dolor sit amet consectetur adipiscing elit phasellus, sodales turpis pharetra vivamus fermentum nisi sed felis facilisis, consequat ligula tristique ante ultricies habitant dictumst.",
   "realEstateTitle": "Real Estate",
-  "realEstateSubtitle": "Lorem ipsum dolor sit amet consectetur adipiscing elit phasellus",
+  "realEstateSubtitle": "Lorem ipsum dolor sit amet consectetur adipiscing elit phasellus, sodales turpis pharetra vivamus fermentum nisi sed felis facilisis, consequat ligula tristique ante ultricies habitant dictumst.",
   "cryptoTitle": "Crypto",
-  "cryptoSubtitle": "Lorem ipsum dolor sit amet consectetur adipiscing elit phasellus",
+  "cryptoSubtitle": "Lorem ipsum dolor sit amet consectetur adipiscing elit phasellus, sodales turpis pharetra vivamus fermentum nisi sed felis facilisis, consequat ligula tristique ante ultricies habitant dictumst.",
   "p2pTitle": "P2P",
-  "p2pSubtitle": "Lorem ipsum dolor sit amet consectetur adipiscing elit phasellus",
+  "p2pSubtitle": "Lorem ipsum dolor sit amet consectetur adipiscing elit phasellus, sodales turpis pharetra vivamus fermentum nisi sed felis facilisis, consequat ligula tristique ante ultricies habitant dictumst.",
   "searchPlaceholder": "Buscar propiedad",
   "proyectFrom": "Proyecto de {{builderName}}",
   "builderYearsOfExperience": "{{yearsOfExperience}} años de exp.",
@@ -24,11 +24,10 @@
   "years": "{{years}} años",
   "collectedAmount": "Monto recaudado: ${{collectedAmount}}",
   "investedPercentageProgress": "{{investedPercentage}}%",
-  "buyTokens": "Comprar Tokens",
+  "buyTokens": "Compra de Tokens",
   "buyTokensDescription": "Cuántos Tokens querés comprar?",
   "currentBalance": "Balance actual: {{balance}} USD",
-  "estimatedValuePerFraction": "Valor estimado por fracción",
-  "totalEstimatedValue": "Valor estimado total",
+  "totalEstimatedValue": "Valor Estimado",
   "calculateFee": "Calcular Tarifa",
   "confirmPurchase": "Confirmar Compra",
   "tokens": "Tokens",
@@ -40,5 +39,5 @@
   "purchaseConfirmationDescription": "Invertiste exitosamente {{amount}} USD en {{propertyName}}",
   "acquiredTokens": "Tokens adquiridos:",
   "totalValue": "Valor total invertido:",
-  "backToHomeScreen": "Volver a la pantalla de inicio"
+  "backToHomeScreen": "Volver a la Home"
 }

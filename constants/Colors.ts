@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 export const ComponentColors = {
   white: '#FAFAF5',
   black: '#000000',
@@ -6,7 +8,8 @@ export const ComponentColors = {
   makoGrey: '#3E464F',
   menuItemActive: '#FAFAF5',
   menuItemInactive: '#FAFAF580',
-  inputPlaceholder: '#3C3C4399',
+  inputPlaceholder: '#A0A0A0',
+  inputIcon: '#7D7D7D',
   progressBar: '#4B4B4B',
   progressBarUnfilled: '#E5E5E5',
   backgroundGrey: '#F0F0F0',
@@ -52,7 +55,7 @@ export const ComponentColors = {
     300: '#E2C978',
     400: '#DDBF5E',
     500: '#D4AF36',
-    600: '#D4AF36',
+    600: '#C19F31',
     700: '#977C26',
     800: '#75601E',
     900: '#594A17'
@@ -72,3 +75,14 @@ export const ComponentColors = {
 } as const;
 
 export type ComponentColor = keyof typeof ComponentColors;
+export const translucentShadowColor = 'rgba(255,255,255,0.05)';
+
+export const cardShadow = Platform.select({
+  ios: {
+    shadowColor: '#000',
+    shadowOpacity: 0.2,
+    shadowRadius: 24,
+    shadowOffset: { width: 0, height: 4 }
+  },
+  android: { elevation: 8 }
+});

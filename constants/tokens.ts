@@ -2,12 +2,6 @@ import { TokenInformationLineConfig } from '@/lib/types/realEstate';
 
 export const TOKEN_INFORMATION_LINES: TokenInformationLineConfig[] = [
   {
-    label: 'estimatedValuePerFraction',
-    value: 'amountUsd',
-    valueColor: 'neutral-900',
-    getParams: data => (data.fractionValue ? { amount: data.fractionValue.toLocaleString() } : null)
-  },
-  {
     label: 'totalEstimatedValue',
     value: 'amountUsd',
     valueColor: 'neutral-900',
