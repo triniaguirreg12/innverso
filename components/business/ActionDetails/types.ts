@@ -1,3 +1,5 @@
+import { SvgProps } from 'react-native-svg';
+
 export type HistoricalDataValue = {
   timestamp: number;
   price: number;
@@ -22,4 +24,5 @@ export type Action = {
   section: string;
   subSection: string;
   historicalPrices: HistoricalData[];
+  icon: React.FC<SvgProps>;
 };

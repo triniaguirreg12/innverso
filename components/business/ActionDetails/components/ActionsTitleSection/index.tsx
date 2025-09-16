@@ -15,11 +15,16 @@ export default function ActionsTitleSection({
   percentage: number;
   difference: number;
 }) {
+  const Icon = action.icon;
   return (
     <View className="mb-4 flex-col items-start justify-between">
-      <Text className="mb-2 text-2xl font-medium text-white">
-        {action.name} - {action.ticker}
-      </Text>
+      <View className="mb-2 flex-row items-center justify-center">
+        <Icon height={24} width={24} />
+        <Text className="ml-2 text-2xl font-medium text-white">
+          {action.name} - {action.ticker}
+        </Text>
+      </View>
+
       <View className="flex-row items-center justify-start">
         <Text className="mr-2 text-xl font-medium text-white">
           {historicalSelectedDataValue !== null

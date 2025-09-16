@@ -1,3 +1,7 @@
+import AppleIcon from '@/assets/svg/equities/apple.svg';
+import MicrosoftIcon from '@/assets/svg/equities/microsoft.svg';
+import TeslaIcon from '@/assets/svg/equities/tesla.svg';
+
 import { Action } from './types';
 
 export enum TimePeriodType {
@@ -80,7 +84,8 @@ export const ACTIONS: Action[] = [
     subSection: 'Consumer Electronics',
     lastPrice: 30,
     lastYieldPercentage: 20.2,
-    historicalPrices: createRandomHistoricalPrices(30)
+    historicalPrices: createRandomHistoricalPrices(30),
+    icon: AppleIcon
   },
   {
     id: '2',
@@ -90,7 +95,8 @@ export const ACTIONS: Action[] = [
     subSection: 'Software',
     lastPrice: 10,
     lastYieldPercentage: 5.2,
-    historicalPrices: createRandomHistoricalPrices(10)
+    historicalPrices: createRandomHistoricalPrices(10),
+    icon: MicrosoftIcon
   },
   {
     id: '3',
@@ -100,6 +106,7 @@ export const ACTIONS: Action[] = [
     subSection: 'Automotive',
     lastPrice: 20,
     lastYieldPercentage: 10.2,
-    historicalPrices: createRandomHistoricalPrices(20)
+    historicalPrices: createRandomHistoricalPrices(20),
+    icon: TeslaIcon
   }
 ];

@@ -48,7 +48,7 @@ export default function RealEstateScreen() {
         <PrimaryAppBar title={tMarket('title')} />
         <View className="flex-1 px-5 pt-4">
           <View className="mb-4 space-y-4">
-            <Text className="mb-4 text-base text-primary-50">{tMarket('realEstateTitle')}</Text>
+            <Text className="mb-4 text-xl font-medium text-primary-50">{tMarket('realEstateTitle')}</Text>
             <BaseInput
               className="py-2"
               value={searchQuery}

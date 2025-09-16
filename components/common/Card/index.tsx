@@ -12,7 +12,7 @@ interface BaseCardProps {
   onPress?: () => void;
 }
 
-export function BaseCard({ title, subtitle, Icon, iconSize = 32, showArrow = true, onPress }: BaseCardProps) {
+export function BaseCard({ title, subtitle, Icon, iconSize = 32, onPress }: BaseCardProps) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -26,10 +26,10 @@ export function BaseCard({ title, subtitle, Icon, iconSize = 32, showArrow = tru
         </View>
         <View className="flex-1">
           <View className="flex-row items-start justify-between">
-            <Text className="text-primary-50 text-base font-medium">{title}</Text>
+            <Text className="text-lg font-medium text-primary-50">{title}</Text>
           </View>
           {subtitle ? (
-            <Text className="text-primary-50 mt-1 text-sm font-normal leading-5">{subtitle}</Text>
+            <Text className="mt-1 text-sm font-normal leading-5 text-primary-50">{subtitle}</Text>
           ) : null}
         </View>
       </View>

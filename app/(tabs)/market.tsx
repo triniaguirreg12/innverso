@@ -62,7 +62,7 @@ export default function MarketScreen() {
         style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
       />
       <SafeAreaView className="flex-1 bg-transparent">
-        <PrimaryAppBar title={tMarket('title')} />
+        <PrimaryAppBar title={tMarket('title')} buildDefaultLeading={false} />
         <SafeAreaScrollView
           contentContainerClassName="pb-6"
           contentContainerStyle={{ paddingBottom: TAB_BAR_HEIGHT }}
