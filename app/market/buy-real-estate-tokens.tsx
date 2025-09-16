@@ -57,7 +57,7 @@ export default function BuyRealEstateTokensScreen() {
   }, [parsedRealEstateItem, tMarket, totalValue]);
 
   return (
-    <View className="flex-1">
+    <View className="bg-cod-gray flex-1">
       <ImageBackground
         source={background}
         className="absolute inset-0"

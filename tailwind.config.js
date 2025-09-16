@@ -82,7 +82,8 @@ module.exports = {
         tag: {
           green: '#ECFDF3',
           red: '#FEF2F2'
-        }
+        },
+        'cod-gray': '#1C1C1C'
       }
     }
   },

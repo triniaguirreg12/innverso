@@ -21,7 +21,7 @@ export default function PurchaseConfirmationScreen() {
   }, []);
 
   return (
-    <View className="flex-1">
+    <View className="bg-cod-gray flex-1">
       <ImageBackground
         source={homeBackground}
         className="absolute inset-0"
@@ -31,8 +31,8 @@ export default function PurchaseConfirmationScreen() {
       <SafeAreaView className="flex-1 bg-transparent">
         <View className="flex-1 items-center justify-center gap-y-6 px-7">
           <DoubleCheckIcon color={ComponentColors.secondary[500]} />
-          <Text className="text-primary-50 text-center text-2xl font-medium">{confirmationTitleText}</Text>
-          <Text className="text-primary-50 text-center text-lg font-normal">
+          <Text className="text-center text-2xl font-medium text-primary-50">{confirmationTitleText}</Text>
+          <Text className="text-center text-lg font-normal text-primary-50">
             {confirmationDescriptionText}
           </Text>
         </View>

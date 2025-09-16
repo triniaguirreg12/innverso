@@ -35,7 +35,7 @@ export default function RealEstateDetailsScreen() {
   }, [realEstate]);
 
   return (
-    <View className="flex-1">
+    <View className="bg-cod-gray flex-1">
       <ImageBackground
         source={homeBackground}
         className="absolute inset-0"
@@ -59,20 +59,20 @@ export default function RealEstateDetailsScreen() {
             </View>
 
             <View className="mt-4 flex-col justify-between gap-y-4">
-              <Text className="text-primary-50 text-base font-medium">{realEstate.name}</Text>
+              <Text className="text-base font-medium text-primary-50">{realEstate.name}</Text>
               <PropertyAmenitiesList property={realEstate} />
               <View className="flex-row flex-wrap gap-x-4">
-                <Text className="text-primary-50 text-sm font-medium">
+                <Text className="text-sm font-medium text-primary-50">
                   {tMarket('proyectFrom', { builderName: realEstate.builderName })}
                 </Text>
-                <Text className="text-primary-50 text-sm font-medium">
+                <Text className="text-sm font-medium text-primary-50">
                   {tMarket('builderYearsOfExperience', {
                     yearsOfExperience: realEstate.builderYearsOfExperience
                   })}
                 </Text>
               </View>
-              <Text className="text-primary-50 text-sm font-medium">{realEstate.description}</Text>
-              <Text className="text-primary-50 text-sm font-medium">
+              <Text className="text-sm font-medium text-primary-50">{realEstate.description}</Text>
+              <Text className="text-sm font-medium text-primary-50">
                 {tMarket('collectedAmount', {
                   collectedAmount: realEstate.collectedAmount.toLocaleString()
                 })}
@@ -87,7 +87,7 @@ export default function RealEstateDetailsScreen() {
                   borderWidth={0}
                   width={dSizeX12_5}
                 />
-                <Text className="text-primary-50 text-sm font-medium">
+                <Text className="text-sm font-medium text-primary-50">
                   {tMarket('investedPercentageProgress', {
                     investedPercentage: realEstate.investedPercentage * 100
                   })}

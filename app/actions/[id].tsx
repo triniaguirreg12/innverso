@@ -16,7 +16,7 @@ export default function ActionsDetailScreen() {
   const { id } = useLocalSearchParams();
   const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
   return (
-    <View className="flex-1">
+    <View className="bg-cod-gray flex-1">
       <ImageBackground
         source={background}
         className="absolute inset-0"

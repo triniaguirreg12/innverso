@@ -12,7 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function HomeScreen() {
   return (
-    <View className="flex-1">
+    <View className="bg-cod-gray flex-1">
       <ImageBackground
         source={homeBackground}
         className="absolute inset-0"
