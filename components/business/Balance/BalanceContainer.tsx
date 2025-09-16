@@ -26,7 +26,7 @@ export default function BalanceContainer() {
   const isOpen = (key: DialogKey) => activeDialog === key;
 
   return (
-    <View className="rounded-2xl border border-white bg-black">
+    <View className="rounded-3xl border border-white bg-black">
       <View className="px-5 pt-4">
         <Text className="mb-3 text-xl font-medium text-white">{tDashboard('availableBalances')}</Text>
       </View>

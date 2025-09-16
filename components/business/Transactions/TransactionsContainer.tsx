@@ -11,7 +11,7 @@ export default function TransactionsContainer() {
   const { data } = useTransactions();
 
   return (
-    <View className="rounded-2xl border border-white bg-black">
+    <View className="rounded-3xl border border-white bg-black">
       <View className="px-5 py-4">
         <Text className="text-lg font-semibold text-white">{tDashboard('transactions')}</Text>
       </View>
