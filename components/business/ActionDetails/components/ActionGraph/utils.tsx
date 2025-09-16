@@ -26,9 +26,9 @@ export const pointerLabelComponent =
     const dateToUse = getDateToUse(selectedPeriod, items);
 
     return (
-      <View className="w-full justify-center bg-main-background p-2">
-        {dateToUse.date && <Text className="text-center text-black">{dateToUse.date}</Text>}
-        {dateToUse.hours && <Text className="text-center text-black">{dateToUse.hours}</Text>}
+      <View className="w-full justify-center rounded-md border border-secondary-500 bg-tertiary-500 p-2">
+        {dateToUse.date && <Text className="text-center text-white">{dateToUse.date}</Text>}
+        {dateToUse.hours && <Text className="text-center text-white">{dateToUse.hours}</Text>}
       </View>
     );
   };
