@@ -11,15 +11,19 @@
     "splash": {
       "image": "./assets/images/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#20282F"
     },
     "ios": {
-      "supportsTablet": true
+      "bundleIdentifier": "com.innverso.app",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#20282F"
       },
       "edgeToEdgeEnabled": true,
       "package": "com.innverso.app"
