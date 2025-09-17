@@ -3,6 +3,7 @@ import InfoIcon from '@/assets/svg/info.svg';
 import { ComponentColors } from '@/constants/Colors';
 import { dSize } from '@/constants/dimensions';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { useCurrentBalance, useStocksBalance } from '@/lib/store';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
@@ -15,6 +16,9 @@ type DialogKey = 'current' | 'forStocks';
 export default function BalanceContainer() {
   const { t: tDashboard } = useTranslation(TRANSLATIONS_NAMESPACES.DASHBOARD);
   const [activeDialog, setActiveDialog] = useState<DialogKey | null>(null);
+
+  const currentBalance = useCurrentBalance();
+  const stocksBalance = useStocksBalance();
 
   const openDialog = useCallback((key: DialogKey) => {
     setActiveDialog(key);
@@ -40,7 +44,7 @@ export default function BalanceContainer() {
         </View>
         <Text className="mb-3 text-2xl font-bold text-white">
           {tDashboard('usdValue', {
-            value: '25,00'
+            value: currentBalance.toFixed(2)
           })}
         </Text>
         <View className="flex-row gap-x-3">
@@ -60,7 +64,7 @@ export default function BalanceContainer() {
             <InfoIcon height={dSize} width={dSize} color={ComponentColors.white} />
           </Pressable>
         </View>
-        <Text className="mb-3 text-2xl font-bold text-white">30,00 USD</Text>
+        <Text className="mb-3 text-2xl font-bold text-white">{stocksBalance.toFixed(2)} USD</Text>
 
         <View className="flex-row gap-x-3">
           <View className="flex-1">

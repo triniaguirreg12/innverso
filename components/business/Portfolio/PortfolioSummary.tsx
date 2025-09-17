@@ -2,6 +2,7 @@ import EyeIcon from '@/assets/svg/eye.svg';
 import { ComponentColors } from '@/constants/Colors';
 import { dSize } from '@/constants/dimensions';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { usePortfolioProfitPercentage, usePortfolioTotal } from '@/lib/store';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 
@@ -10,6 +11,10 @@ import ProfitTag from '../../common/ProfitTag';
 
 export default function PortfolioSummary() {
   const { t: tDashboard } = useTranslation(TRANSLATIONS_NAMESPACES.DASHBOARD);
+
+  const portfolioTotal = usePortfolioTotal();
+  const profitPercentage = usePortfolioProfitPercentage();
+
   return (
     <View className="items-center gap-y-5 rounded-2xl pb-5 pt-3">
       <View className="flex-row items-center gap-x-2">
@@ -18,10 +23,10 @@ export default function PortfolioSummary() {
       </View>
       <Text className="text-5xl font-bold tracking-tight text-white">
         {tDashboard('usdValue', {
-          value: '150,00'
+          value: portfolioTotal.toFixed(2)
         })}
       </Text>
-      <ProfitTag profit={20.4} className="h-8" />
+      <ProfitTag profit={profitPercentage} className="h-8" />
       <View className="flex-row gap-x-3">
         <Button intent="primary" title={tDashboard('viewDetail')} className="w-52" onPress={() => {}} />
       </View>
