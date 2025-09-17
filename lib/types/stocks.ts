@@ -1,3 +1,4 @@
+import { HistoricalData } from '@/components/business/ActionDetails/types';
 import { PaginationOptions } from '@/lib/types/pagination';
 import { FC } from 'react';
 import { SvgProps } from 'react-native-svg';
@@ -5,13 +6,17 @@ import { SvgProps } from 'react-native-svg';
 export interface GetStock {
   data: {
     id: string;
-    companyName: string;
-    stockName: string;
+    ticker: string;
+    name: string;
+    lastPrice: number;
+    lastYieldPercentage: number;
+    section: string;
+    subSection: string;
+    historicalPrices: HistoricalData[];
+    icon: React.FC<SvgProps>;
     activity: string;
     marketCap: number;
-    lastPrice: number;
     intradayVariation: number;
-    icon: React.FC<SvgProps>;
   }[];
 }
 
@@ -35,8 +40,8 @@ export interface StockItemProps {
 
 export interface StockItemPropsData {
   id: string;
-  companyName: string;
-  stockName: string;
+  ticker: string;
+  name: string;
   activity: string;
   marketCap: number;
   lastPrice: number;

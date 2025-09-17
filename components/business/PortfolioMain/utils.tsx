@@ -144,7 +144,7 @@ export const getColumnsForMarketEquities = (tPortfolio: TFunction): ColumnDef<St
     {
       accessorKey: 'marketCap',
       header: () => (
-        <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('volume')}</Text>
+        <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('marketCapTitle')}</Text>
       ),
       cell: (row: StockMarketData, cellClassName: string) => (
         <Text className={cellClassName}>

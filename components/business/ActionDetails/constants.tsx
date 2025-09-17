@@ -82,10 +82,13 @@ export const ACTIONS: Action[] = [
     name: 'Apple Inc.',
     section: 'Technology',
     subSection: 'Consumer Electronics',
-    lastPrice: 30,
+    lastPrice: 238.15,
     lastYieldPercentage: 20.2,
     historicalPrices: createRandomHistoricalPrices(30),
-    icon: AppleIcon
+    icon: AppleIcon,
+    activity: 'Tecnología',
+    marketCap: 3.53,
+    intradayVariation: 0.6
   },
   {
     id: '2',
@@ -93,10 +96,13 @@ export const ACTIONS: Action[] = [
     name: 'Microsoft Corp.',
     section: 'Technology',
     subSection: 'Software',
-    lastPrice: 10,
+    lastPrice: 509.04,
     lastYieldPercentage: 5.2,
     historicalPrices: createRandomHistoricalPrices(10),
-    icon: MicrosoftIcon
+    activity: 'Tecnología',
+    icon: MicrosoftIcon,
+    marketCap: 3.78,
+    intradayVariation: -1.2
   },
   {
     id: '3',
@@ -104,9 +110,12 @@ export const ACTIONS: Action[] = [
     name: 'Tesla inc.',
     section: 'Technology',
     subSection: 'Automotive',
-    lastPrice: 20,
+    lastPrice: 421.62,
     lastYieldPercentage: 10.2,
     historicalPrices: createRandomHistoricalPrices(20),
-    icon: TeslaIcon
+    icon: TeslaIcon,
+    activity: 'Consumo Cíclico',
+    marketCap: 1.4,
+    intradayVariation: 2.8
   }
 ];

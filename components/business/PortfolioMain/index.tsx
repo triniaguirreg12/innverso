@@ -1,5 +1,6 @@
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { useStocks } from '@/lib/api/stocks/useStocks';
 import { RelativePathString, router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

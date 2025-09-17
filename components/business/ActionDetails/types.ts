@@ -25,4 +25,7 @@ export type Action = {
   subSection: string;
   historicalPrices: HistoricalData[];
   icon: React.FC<SvgProps>;
+  activity: string;
+  marketCap: number;
+  intradayVariation: number;
 };

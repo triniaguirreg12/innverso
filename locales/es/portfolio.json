@@ -16,7 +16,7 @@
   "symbol": "Símbolo",
   "usdPrice": "Precio en USD",
   "variation": "Variación",
-  "volume": "Volumen (Q)",
+  "marketCapTitle": "Market Cap.",
   "marketCap": "{{marketCap}} BUS$",
   "searchPlaceholder": "Buscar por título o empresa"
 }

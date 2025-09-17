@@ -6,8 +6,7 @@ const STOCK_DETAILS: StockDetails[] = [
   {
     key: 'title',
     translationKey: 'companyDetails',
-    getParams: data =>
-      data.companyName && data.stockName ? { companyName: data.companyName, stockName: data.stockName } : null
+    getParams: data => (data.name && data.ticker ? { companyName: data.name, stockName: data.ticker } : null)
   },
   {
     key: 'marketCap',
@@ -32,7 +31,7 @@ export function transformStocksToActionsData(stocks: StockItemPropsData[]): Stoc
   return stocks.map(stock => {
     return {
       id: stock.id,
-      displayName: `${stock.companyName} \n(${stock.stockName})`,
+      displayName: `${stock.name} \n(${stock.ticker})`,
       lastPrice: stock.lastPrice,
       intradayVariation: stock.intradayVariation,
       marketCap: stock.marketCap
