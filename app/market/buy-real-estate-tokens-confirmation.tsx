@@ -9,6 +9,7 @@ import { cardShadow, translucentShadowColor } from '@/constants/Colors';
 import { Screens } from '@/constants/screens';
 import { TOKEN_CONFIRMATION_INFORMATION_LINES } from '@/constants/tokens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { balanceActions, useBalance } from '@/lib/store';
 import { getTokenInformationLines } from '@/utils/realEstate';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useMemo } from 'react';
@@ -19,6 +20,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 export default function BuyRealEstateTokensConfirmationScreen() {
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
   const { realEstateItem, quantity, totalValue } = useLocalSearchParams();
+  const { subtractFromCurrentBalance, addToPortfolioBalance } = useBalance();
 
   const parsedRealEstateItem = useMemo(() => {
     try {
@@ -42,7 +44,7 @@ export default function BuyRealEstateTokensConfirmationScreen() {
     return totalValue ? Number(totalValue) : 0;
   }, [totalValue]);
 
-  //   MOCK DATA
+  // MOCK DATA
   const transactionFee = useMemo(() => {
     return parsedTotalValue * 0.025;
   }, [parsedTotalValue]);
@@ -71,6 +73,8 @@ export default function BuyRealEstateTokensConfirmationScreen() {
   }, [tMarket, total, parsedRealEstateItem]);
 
   const handleBuyTokensOnPress = useCallback(() => {
+    subtractFromCurrentBalance(total);
+    addToPortfolioBalance(parsedTotalValue);
     router.push({
       pathname: Screens.PURCHASE_CONFIRMATIONS,
       params: {
@@ -78,7 +82,7 @@ export default function BuyRealEstateTokensConfirmationScreen() {
         confirmationDescriptionText: tMarket('tokenWarningDisclaimer')
       }
     });
-  }, [confirmationTitleText]);
+  }, [confirmationTitleText, total]);
 
   return (
     <View className="bg-cod-gray flex-1">
