@@ -7,38 +7,29 @@ import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import WarningDisclaimer from '@/components/common/WarningDisclaimer';
 import { cardShadow, translucentShadowColor } from '@/constants/Colors';
 import { Screens } from '@/constants/screens';
-import { TOKEN_CONFIRMATION_INFORMATION_LINES } from '@/constants/tokens';
+import { STOCK_CONFIRMATION_INFORMATION_LINES } from '@/constants/stocks';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { balanceActions, useBalance } from '@/lib/store';
-import { getTokenInformationLines } from '@/utils/realEstate';
+import { useBalance } from '@/lib/store';
+import { formatUsdValue } from '@/utils/format';
+import { getInformationLines } from '@/utils/market';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ImageBackground, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-export default function BuyRealEstateTokensConfirmationScreen() {
+export default function BuyStockTokensConfirmationScreen() {
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
-  const { realEstateItem, quantity, totalValue } = useLocalSearchParams();
-  const { subtractFromCurrentBalance, addToPortfolioBalance } = useBalance();
-
-  const parsedRealEstateItem = useMemo(() => {
-    try {
-      if (typeof realEstateItem === 'string') {
-        return JSON.parse(realEstateItem);
-      } else if (typeof realEstateItem === 'object' && realEstateItem !== null) {
-        return realEstateItem;
-      } else {
-        return null;
-      }
-    } catch (error) {
-      return null;
-    }
-  }, [realEstateItem]);
+  const { id, name, ticker, lastPrice, quantity, totalValue } = useLocalSearchParams();
+  const { subtractFromStocksBalance, addToPortfolioBalance } = useBalance();
 
   const parsedQuantity = useMemo(() => {
     return quantity ? Number(quantity) : 0;
   }, [quantity]);
+
+  const parsedLastPrice = useMemo(() => {
+    return lastPrice ? Number(lastPrice) : 0;
+  }, [lastPrice]);
 
   const parsedTotalValue = useMemo(() => {
     return totalValue ? Number(totalValue) : 0;
@@ -46,7 +37,7 @@ export default function BuyRealEstateTokensConfirmationScreen() {
 
   // MOCK DATA
   const transactionFee = useMemo(() => {
-    return parsedTotalValue * 0.025;
+    return parsedTotalValue * 0.02;
   }, [parsedTotalValue]);
 
   const total = useMemo(() => {
@@ -54,38 +45,41 @@ export default function BuyRealEstateTokensConfirmationScreen() {
   }, [parsedTotalValue, transactionFee]);
 
   const tokenInformationLines = useMemo(() => {
-    return getTokenInformationLines(
-      parsedRealEstateItem,
+    return getInformationLines(
+      id as string,
+      name as string,
+      ticker as string,
+      parsedLastPrice,
       tMarket,
-      TOKEN_CONFIRMATION_INFORMATION_LINES,
+      STOCK_CONFIRMATION_INFORMATION_LINES,
       parsedTotalValue,
       parsedQuantity,
       transactionFee,
       total
     );
-  }, [parsedRealEstateItem, tMarket, parsedTotalValue, parsedQuantity, transactionFee, total]);
+  }, [id, name, ticker, parsedLastPrice, tMarket, parsedTotalValue, parsedQuantity, transactionFee, total]);
 
   const confirmationTitleText = useMemo(() => {
     return tMarket('purchaseConfirmationDescription', {
-      amount: total.toLocaleString(),
-      propertyName: parsedRealEstateItem?.name
+      amount: formatUsdValue(parsedTotalValue),
+      active: `${name} (${ticker})`
     });
-  }, [tMarket, total, parsedRealEstateItem]);
+  }, [tMarket, total, name]);
 
   const handleBuyTokensOnPress = useCallback(() => {
-    subtractFromCurrentBalance(total);
+    subtractFromStocksBalance(total);
     addToPortfolioBalance(parsedTotalValue);
     router.push({
       pathname: Screens.PURCHASE_CONFIRMATIONS,
       params: {
         confirmationTitleText: confirmationTitleText,
-        confirmationDescriptionText: tMarket('tokenWarningDisclaimer')
+        confirmationDescriptionText: tMarket('stockWarningDisclaimerDescription')
       }
     });
   }, [confirmationTitleText, total]);
 
   return (
-    <View className="bg-cod-gray flex-1">
+    <View className="flex-1 bg-cod-gray">
       <ImageBackground
         source={background}
         className="absolute inset-0"
@@ -93,7 +87,7 @@ export default function BuyRealEstateTokensConfirmationScreen() {
         style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
       />
       <SafeAreaView className="flex-1 bg-transparent">
-        <PrimaryAppBar title={tMarket('buyTokens')} />
+        <PrimaryAppBar title={tMarket('buyStock')} />
         <SafeAreaScrollView contentContainerClassName="gap-y-8" className="flex-1 flex-col px-7 pt-4">
           <View
             className="mb-2 w-full flex-col space-y-5 rounded-2xl p-3"
@@ -101,7 +95,7 @@ export default function BuyRealEstateTokensConfirmationScreen() {
           >
             <InformationList lines={tokenInformationLines} />
           </View>
-          <WarningDisclaimer Icon={WarningIcon} message={tMarket('tokenWarningDisclaimer')} />
+          <WarningDisclaimer Icon={WarningIcon} message={tMarket('stockWarningDisclaimer')} />
         </SafeAreaScrollView>
         <View className="flex-1 justify-end px-7 pb-4">
           <Button className="py-5" title={tMarket('confirmPurchase')} onPress={handleBuyTokensOnPress} />

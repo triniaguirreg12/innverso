@@ -6,9 +6,11 @@ import QuantitySelector from '@/components/common/QuantitySelector';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { cardShadow, translucentShadowColor } from '@/constants/Colors';
 import { Screens } from '@/constants/screens';
+import { STOCK_INFORMATION_LINES } from '@/constants/stocks';
 import { TOKEN_INFORMATION_LINES } from '@/constants/tokens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { useCurrentBalance } from '@/lib/store';
+import { useCurrentBalance, useStocksBalance } from '@/lib/store';
+import { getInformationLines } from '@/utils/market';
 import { getTokenInformationLines } from '@/utils/realEstate';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useMemo, useState } from 'react';
@@ -16,51 +18,52 @@ import { useTranslation } from 'react-i18next';
 import { ImageBackground, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-export default function BuyRealEstateTokensScreen() {
+export default function BuyStockActionsScreen() {
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
-  const { realEstateItem, propertyId, fractionValue } = useLocalSearchParams();
+  const { id, name, ticker, lastPrice } = useLocalSearchParams();
   const [quantity, setQuantity] = useState(1);
 
-  const parsedRealEstateItem = useMemo(() => {
-    try {
-      return realEstateItem ? JSON.parse(realEstateItem as string) : null;
-    } catch (error) {
-      return null;
-    }
-  }, [realEstateItem]);
-
-  const parsedFractionValue = useMemo(() => {
-    return fractionValue ? Number(fractionValue) : 0;
-  }, [fractionValue]);
-
-  const totalValue = useMemo(() => {
-    return parsedFractionValue * quantity;
-  }, [parsedFractionValue, quantity]);
+  const parsedLastPrice = useMemo(() => {
+    return lastPrice ? Number(lastPrice) : 0;
+  }, [lastPrice]);
 
   const handleQuantityChange = useCallback((newQuantity: number) => {
     setQuantity(newQuantity);
   }, []);
 
+  const totalValue = useMemo(() => {
+    return parsedLastPrice * quantity;
+  }, [parsedLastPrice, quantity]);
+
   const handleCalculateFeeOnPress = useCallback(() => {
     router.push({
-      pathname: Screens.BUY_REAL_ESTATE_TOKENS_CONFIRMATION,
+      pathname: Screens.STOCK_CONFIRMATION,
       params: {
-        realEstateItem: realEstateItem,
+        id: id,
+        name: name,
+        ticker: ticker,
         quantity: quantity,
-        totalValue: totalValue,
-        id: propertyId
+        totalValue: totalValue
       }
     });
-  }, [quantity, totalValue, propertyId, realEstateItem]);
+  }, [quantity, totalValue]);
 
   const tokenInformationLines = useMemo(() => {
-    return getTokenInformationLines(parsedRealEstateItem, tMarket, TOKEN_INFORMATION_LINES, totalValue);
-  }, [parsedRealEstateItem, tMarket, totalValue]);
+    return getInformationLines(
+      id as string,
+      name as string,
+      ticker as string,
+      parsedLastPrice,
+      tMarket,
+      STOCK_INFORMATION_LINES,
+      totalValue
+    );
+  }, [id, name, ticker, parsedLastPrice, tMarket, totalValue]);
 
-  const currentBalance = useCurrentBalance();
+  const currentBalance = useStocksBalance();
 
   return (
-    <View className="bg-cod-gray flex-1">
+    <View className="flex-1 bg-cod-gray">
       <ImageBackground
         source={background}
         className="absolute inset-0"
@@ -68,10 +71,10 @@ export default function BuyRealEstateTokensScreen() {
         style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
       />
       <SafeAreaView className="flex-1 bg-transparent">
-        <PrimaryAppBar title={tMarket('buyTokens')} />
+        <PrimaryAppBar title={tMarket('buyStock')} />
         <SafeAreaScrollView contentContainerClassName="gap-y-5" className="flex-1 flex-col px-7 pt-4">
           <Text className="text-center text-xl font-medium text-primary-50">
-            {tMarket('buyTokensDescription')}
+            {tMarket('buyTicker', { ticker: ticker })}
           </Text>
           <View className="items-center">
             <QuantitySelector value={quantity} onValueChange={handleQuantityChange} min={1} max={999} />

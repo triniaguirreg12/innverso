@@ -38,6 +38,7 @@ export const useBalance = () => {
     updateStocksBalance: balanceActions.updateStocksBalance,
     clearBalances: balanceActions.clearBalances,
     subtractFromCurrentBalance: balanceActions.subtractFromCurrentBalance,
+    subtractFromStocksBalance: balanceActions.subtractFromStocksBalance,
     addToCurrentBalance: balanceActions.addToCurrentBalance,
     addToPortfolioBalance: balanceActions.addToPortfolioBalance,
     updateBalanceFromApi,

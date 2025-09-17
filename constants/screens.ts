@@ -12,6 +12,5 @@ export const Screens = {
   PURCHASE_CONFIRMATIONS: '/market/purchase-confirmation',
   DASHBOARD: '/(tabs)',
   STOCK_CONFIRMATION: '/market/stocks/buy-stock-confirmation',
-  STOCK_TOKENS: '/market/stocks/buy-stock-tokens',
-  STOCK_DETAILS: '/market/stocks/stock-details'
+  BUY_STOCK_ACTIONS: '/market/stocks/buy-stock-actions'
 } as const satisfies Record<string, Href>;

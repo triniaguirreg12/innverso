@@ -60,7 +60,7 @@ export default function BuyRealEstateTokensScreen() {
   const currentBalance = useCurrentBalance();
 
   return (
-    <View className="bg-cod-gray flex-1">
+    <View className="flex-1 bg-cod-gray">
       <ImageBackground
         source={background}
         className="absolute inset-0"

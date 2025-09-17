@@ -10,6 +10,7 @@ import { Screens } from '@/constants/screens';
 import { TOKEN_CONFIRMATION_INFORMATION_LINES } from '@/constants/tokens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { balanceActions, useBalance } from '@/lib/store';
+import { formatUsdValue } from '@/utils/format';
 import { getTokenInformationLines } from '@/utils/realEstate';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useMemo } from 'react';
@@ -67,10 +68,10 @@ export default function BuyRealEstateTokensConfirmationScreen() {
 
   const confirmationTitleText = useMemo(() => {
     return tMarket('purchaseConfirmationDescription', {
-      amount: total.toLocaleString(),
-      propertyName: parsedRealEstateItem?.name
+      amount: formatUsdValue(parsedTotalValue),
+      active: parsedRealEstateItem?.name
     });
-  }, [tMarket, total, parsedRealEstateItem]);
+  }, [tMarket, parsedTotalValue, parsedRealEstateItem]);
 
   const handleBuyTokensOnPress = useCallback(() => {
     subtractFromCurrentBalance(total);
@@ -85,7 +86,7 @@ export default function BuyRealEstateTokensConfirmationScreen() {
   }, [confirmationTitleText, total]);
 
   return (
-    <View className="bg-cod-gray flex-1">
+    <View className="flex-1 bg-cod-gray">
       <ImageBackground
         source={background}
         className="absolute inset-0"

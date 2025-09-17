@@ -25,7 +25,7 @@
   "collectedAmount": "Monto recaudado: ${{collectedAmount}}",
   "investedPercentageProgress": "{{investedPercentage}}%",
   "buyTokens": "Compra de Tokens",
-  "buyTokensDescription": "Cuántos Tokens querés comprar?",
+  "buyTokensDescription": "¿Cuántos Tokens querés comprar?",
   "currentBalance": "Balance actual: {{balance}} USD",
   "totalEstimatedValue": "Valor Estimado",
   "calculateFee": "Calcular Tarifa",
@@ -36,11 +36,15 @@
   "total": "Total",
   "tokenWarningDisclaimer": "Tus tokens quedarán en holding de forma segura hasta que se recaude el total del monto.",
   "purchaseConfirmation": "Confirmación de compra",
-  "purchaseConfirmationDescription": "Invertiste exitosamente {{amount}} USD en {{propertyName}}",
+  "purchaseConfirmationDescription": "Invertiste exitosamente {{amount}} USD en {{active}}",
   "acquiredTokens": "Tokens adquiridos:",
   "totalValue": "Valor total invertido:",
   "backToHomeScreen": "Volver a la Home",
   "companyDetails": "{{companyName}} - {{stockName}}",
   "marketCap": "{{marketCap}} BUS$",
-  "lastPrice": "{{lastPrice}} USD"
+  "lastPrice": "{{lastPrice}} USD",
+  "buyStock": "Compra de Activo",
+  "buyTicker": "Comprar {{ticker}}",
+  "stockWarningDisclaimer": "La compra puede demorar hasta 24 hs. Si no se ejecuta la compra, se devolverá el dinero.",
+  "stockWarningDisclaimerDescription": "Tus acciones las podrás visualizar en el portafolios."
 }

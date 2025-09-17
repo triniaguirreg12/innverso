@@ -57,7 +57,7 @@ export default function ActionDetails({
         setSelectedPeriod={setSelectedPeriod}
         timePeriods={TIME_PERIODS}
       />
-      <BuySellButtons />
+      <BuySellButtons actionItem={action!} />
       <ActionDetailsSection action={action!} />
     </View>
   );

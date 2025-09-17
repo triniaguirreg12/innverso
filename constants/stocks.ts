@@ -1,0 +1,38 @@
+import { formatUsdValue } from '@/utils/format';
+import { InformationLineConfig } from '@/utils/market';
+
+export const STOCK_INFORMATION_LINES: InformationLineConfig[] = [
+  {
+    label: 'totalEstimatedValue',
+    value: 'amountUsd',
+    valueColor: 'neutral-900',
+    getParams: data => (data.totalValue ? { amount: data.totalValue.toLocaleString() } : null)
+  }
+];
+
+export const STOCK_CONFIRMATION_INFORMATION_LINES: InformationLineConfig[] = [
+  {
+    label: 'tokens',
+    value: 'tokenQuantity',
+    valueColor: 'neutral-900',
+    getParams: data => (data.quantity ? { quantity: data.quantity } : null)
+  },
+  {
+    label: 'totalEstimatedValue',
+    value: 'amountUsd',
+    valueColor: 'neutral-900',
+    getParams: data => (data.totalValue ? { amount: formatUsdValue(data.totalValue) } : null)
+  },
+  {
+    label: 'transactionFee',
+    value: 'amountUsd',
+    valueColor: 'neutral-900',
+    getParams: data => (data.transactionFee ? { amount: formatUsdValue(data.transactionFee) } : null)
+  },
+  {
+    label: 'total',
+    value: 'amountUsd',
+    valueColor: 'neutral-900',
+    getParams: data => (data.total ? { amount: formatUsdValue(data.total) } : null)
+  }
+];

@@ -39,7 +39,13 @@ export const useBalanceStore = create<BalanceState>()(
             current: state.balance.current - amount
           }
         })),
-
+      subtractFromStocksBalance: (amount: number) =>
+        set(state => ({
+          balance: {
+            ...state.balance,
+            forStocks: state.balance.forStocks - amount
+          }
+        })),
       addToCurrentBalance: (amount: number) =>
         set(state => ({
           balance: {
@@ -96,6 +102,7 @@ export const balanceActions = {
   updateStocksBalance: (amount: number) => useBalanceStore.getState().updateStocksBalance(amount),
   subtractFromCurrentBalance: (amount: number) =>
     useBalanceStore.getState().subtractFromCurrentBalance(amount),
+  subtractFromStocksBalance: (amount: number) => useBalanceStore.getState().subtractFromStocksBalance(amount),
   addToCurrentBalance: (amount: number) => useBalanceStore.getState().addToCurrentBalance(amount),
   addToPortfolioBalance: (amount: number) => useBalanceStore.getState().addToPortfolioBalance(amount),
   clearBalances: () => useBalanceStore.getState().clearBalances()

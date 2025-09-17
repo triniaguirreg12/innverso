@@ -1,4 +1,4 @@
-import { HistoricalData } from '@/components/business/ActionDetails/types';
+import { Action, HistoricalData } from '@/components/business/ActionDetails/types';
 import { PaginationOptions } from '@/lib/types/pagination';
 import { FC } from 'react';
 import { SvgProps } from 'react-native-svg';
@@ -66,7 +66,7 @@ export interface StockInformationLineConfig {
   getParams: (data: StockItemPropsData & Partial<StockTransactionProps>) => Record<string, any> | null;
 }
 
-export interface StockTransactionProps extends StockItemPropsData {
+export interface StockTransactionProps extends Action {
   quantity: number;
   totalValue: number;
   transactionFee: number;
