@@ -8,6 +8,7 @@ import { cardShadow, translucentShadowColor } from '@/constants/Colors';
 import { Screens } from '@/constants/screens';
 import { TOKEN_INFORMATION_LINES } from '@/constants/tokens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { useCurrentBalance } from '@/lib/store';
 import { getTokenInformationLines } from '@/utils/realEstate';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useMemo, useState } from 'react';
@@ -56,6 +57,8 @@ export default function BuyRealEstateTokensScreen() {
     return getTokenInformationLines(parsedRealEstateItem, tMarket, TOKEN_INFORMATION_LINES, totalValue);
   }, [parsedRealEstateItem, tMarket, totalValue]);
 
+  const currentBalance = useCurrentBalance();
+
   return (
     <View className="bg-cod-gray flex-1">
       <ImageBackground
@@ -81,7 +84,7 @@ export default function BuyRealEstateTokensScreen() {
           </View>
           <View className="mb-4 items-center justify-center space-y-4">
             <Text className="text-base font-normal text-primary-50">
-              {tMarket('currentBalance', { balance: Number(1000).toLocaleString() })}
+              {tMarket('currentBalance', { balance: Number(currentBalance).toLocaleString() })}
             </Text>
           </View>
         </SafeAreaScrollView>
