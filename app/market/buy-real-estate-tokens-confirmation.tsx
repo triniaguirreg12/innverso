@@ -9,7 +9,7 @@ import { cardShadow, translucentShadowColor } from '@/constants/Colors';
 import { Screens } from '@/constants/screens';
 import { TOKEN_CONFIRMATION_INFORMATION_LINES } from '@/constants/tokens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { balanceActions } from '@/lib/store';
+import { balanceActions, useBalance } from '@/lib/store';
 import { getTokenInformationLines } from '@/utils/realEstate';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useMemo } from 'react';
@@ -20,6 +20,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 export default function BuyRealEstateTokensConfirmationScreen() {
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
   const { realEstateItem, quantity, totalValue } = useLocalSearchParams();
+  const { subtractFromCurrentBalance, addToPortfolioBalance } = useBalance();
 
   const parsedRealEstateItem = useMemo(() => {
     try {
@@ -72,8 +73,8 @@ export default function BuyRealEstateTokensConfirmationScreen() {
   }, [tMarket, total, parsedRealEstateItem]);
 
   const handleBuyTokensOnPress = useCallback(() => {
-    balanceActions.subtractFromCurrentBalance(total);
-    balanceActions.addToPortfolioBalance(parsedTotalValue);
+    subtractFromCurrentBalance(total);
+    addToPortfolioBalance(parsedTotalValue);
     router.push({
       pathname: Screens.PURCHASE_CONFIRMATIONS,
       params: {

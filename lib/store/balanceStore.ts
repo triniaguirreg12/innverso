@@ -32,15 +32,13 @@ export const useBalanceStore = create<BalanceState>()(
           }
         })),
 
-      subtractFromCurrentBalance: (amount: number) => {
-        console.log('subtractFromCurrentBalance', amount);
+      subtractFromCurrentBalance: (amount: number) =>
         set(state => ({
           balance: {
             ...state.balance,
             current: state.balance.current - amount
           }
-        }));
-      },
+        })),
 
       addToCurrentBalance: (amount: number) =>
         set(state => ({
