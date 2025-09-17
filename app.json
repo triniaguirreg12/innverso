@@ -37,15 +37,10 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#20282F",
-          "image": "./assets/images/splash-icon.png",
-          "dark": {
-            "image": "./assets/images/splash-icon.png",
-            "backgroundColor": "#20282F"
-          },
-          "imageWidth": 400
+          "backgroundColor": "#20282F"
         }
-      ]
+      ],
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true
