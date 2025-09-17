@@ -1,5 +1,6 @@
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { useStocks } from '@/lib/api/stocks/useStocks';
 import { RelativePathString, router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -33,7 +34,7 @@ export default function PortfolioMain() {
   const onRowTap = (row: RealEstateData | ActionsData) => {
     if (activeTab === PortfolioInfoTab.REAL_ESTATE) return;
 
-    router.push(Screens.ACTIONS_DETAILS.replace(':id', row.id.toString()) as RelativePathString);
+    router.push(Screens.ACTIONS_DETAILS.replace('[id]', row.id.toString()) as RelativePathString);
   };
 
   return (

@@ -29,6 +29,8 @@ export const dSizeX5_5 = 88;
 export const dSizeX5_75 = 92;
 export const dSizeX6 = 96;
 export const dSizeX6_25 = 100;
+export const dSizeX9 = 144;
+export const dSizeX10 = 160;
 export const dSizeX12_5 = 200;
 
 // TabBar height calculation: py-4 (32px) + icon (20px) + text (~14px) + bottom-4 (16px) = ~82px

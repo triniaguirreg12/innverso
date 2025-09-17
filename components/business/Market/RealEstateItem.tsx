@@ -1,6 +1,6 @@
 import ChevronRight from '@/assets/svg/chevron-right.svg';
 import { ComponentColors, cardShadow, translucentShadowColor } from '@/constants/Colors';
-import { dSizeX0_75, dSizeX0_375, dSizeX1_25, dSizeX12_5 } from '@/constants/dimensions';
+import { dSizeX0_75, dSizeX0_375, dSizeX1_25, dSizeX9 } from '@/constants/dimensions';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { RealEstateItemProps } from '@/lib/types/realEstate';
 import { getPropertyDetails } from '@/utils/realEstate';
@@ -57,7 +57,7 @@ export default function RealEstateItem({ data, onPress }: RealEstateItemProps) {
             color={ComponentColors.secondary[500]}
             unfilledColor={ComponentColors.secondary[50]}
             borderWidth={0}
-            width={dSizeX12_5}
+            width={dSizeX9}
           />
           <Text className="text-xs font-medium text-primary-50">
             {tMarket('investedPercentageProgress', { investedPercentage: data.investedPercentage * 100 })}

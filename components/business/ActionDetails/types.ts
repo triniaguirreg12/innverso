@@ -1,3 +1,4 @@
+import { StockItemPropsData } from '@/lib/types/stocks';
 import { SvgProps } from 'react-native-svg';
 
 export type HistoricalDataValue = {
@@ -15,7 +16,7 @@ export type HistoricalData = {
   values: HistoricalDataValue[];
 };
 
-export type Action = {
+export interface Action {
   id: string;
   ticker: string;
   name: string;
@@ -25,4 +26,7 @@ export type Action = {
   subSection: string;
   historicalPrices: HistoricalData[];
   icon: React.FC<SvgProps>;
-};
+  activity: string;
+  marketCap: number;
+  intradayVariation: number;
+}

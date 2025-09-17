@@ -15,7 +15,7 @@ export default function ActionsTitleSection({
   percentage: number;
   difference: number;
 }) {
-  const Icon = action.icon;
+  const Icon = action?.icon;
   return (
     <View className="mb-4 flex-col items-start justify-between">
       <View className="mb-2 flex-row items-center justify-center">

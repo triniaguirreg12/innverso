@@ -10,5 +10,13 @@
   "status": "Estado",
   "holdingTitle": "Holding",
   "financedTitle": "Comprado",
-  "tokensInformation": "Tus tokens quedarán en holding de forma segura hasta que se recaude el total del monto."
+  "tokensInformation": "Tus tokens quedarán en holding de forma segura hasta que se recaude el total del monto.",
+  "equitiesTitle": "Acciones",
+  "marketTitle": "Mercado",
+  "symbol": "Símbolo",
+  "usdPrice": "Precio en USD",
+  "variation": "Variación",
+  "marketCapTitle": "Market Cap.",
+  "marketCap": "{{marketCap}} BUS$",
+  "searchPlaceholder": "Buscar por título o empresa"
 }
