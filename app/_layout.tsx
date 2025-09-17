@@ -19,6 +19,11 @@ export const unstable_settings = {
   initialRouteName: '(tabs)'
 };
 
+SplashScreen.setOptions({
+  duration: 1000,
+  fade: true
+});
+
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -40,7 +45,7 @@ export default function RootLayout() {
 
   useEffect(() => {
     if (loaded) {
-      SplashScreen.hideAsync();
+      SplashScreen.hide();
     }
   }, [loaded]);
 
