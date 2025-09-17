@@ -1,6 +1,7 @@
 import Hourglass from '@/assets/svg/hourglass.svg';
 import Tick from '@/assets/svg/tick.svg';
 import UpAndDownSorting from '@/assets/svg/up-and-down-sorting.svg';
+import ProfitTag from '@/components/common/ProfitTag';
 import { ColumnDef } from '@/components/common/Table/types';
 import { ComponentColors } from '@/constants/Colors';
 import { dSize } from '@/constants/dimensions';
@@ -10,7 +11,7 @@ import { TFunction } from 'i18next';
 import { Text, View } from 'react-native';
 
 import { PortfolioInfoTab } from './components/PortfolioTabs/components/PortfolioTab';
-import { ActionsData, PropertyStatus, RealEstateData } from './constants';
+import { ActionsData, PropertyStatus, RealEstateData, StockMarketData } from './constants';
 
 const getStatusIcon = (status: PropertyStatus) => {
   switch (status) {
@@ -112,4 +113,45 @@ export const getColumns = (
           columnClassName: 'items-end justify-center'
         }
       ];
+};
+
+export const getColumnsForMarketEquities = (tPortfolio: TFunction): ColumnDef<StockMarketData>[] => {
+  const headerClassName = 'text-md font-medium text-primary-50';
+  return [
+    {
+      accessorKey: 'displayName',
+      header: () => (
+        <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('symbol')}</Text>
+      ),
+      columnClassName: 'items-start justify-center'
+    },
+    {
+      accessorKey: 'lastPrice',
+      header: () => (
+        <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('usdPrice')}</Text>
+      ),
+      cell: (row: StockMarketData, cellClassName: string) => (
+        <Text className={cellClassName}>{formatUsdValue(row.lastPrice, 2)}</Text>
+      )
+    },
+    {
+      accessorKey: 'intradayVariation',
+      header: () => (
+        <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('variation')}</Text>
+      ),
+      cell: (row: StockMarketData) => <ProfitTag profit={row.intradayVariation} outlined />
+    },
+    {
+      accessorKey: 'marketCap',
+      header: () => (
+        <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('volume')}</Text>
+      ),
+      cell: (row: StockMarketData, cellClassName: string) => (
+        <Text className={cellClassName}>
+          {tPortfolio('marketCap', { marketCap: row.marketCap.toLocaleString() })}
+        </Text>
+      ),
+      columnClassName: 'items-end justify-center'
+    }
+  ];
 };

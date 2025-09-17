@@ -39,5 +39,8 @@
   "purchaseConfirmationDescription": "Invertiste exitosamente {{amount}} USD en {{propertyName}}",
   "acquiredTokens": "Tokens adquiridos:",
   "totalValue": "Valor total invertido:",
-  "backToHomeScreen": "Volver a la Home"
+  "backToHomeScreen": "Volver a la Home",
+  "companyDetails": "{{companyName}} - {{stockName}}",
+  "marketCap": "{{marketCap}} BUS$",
+  "lastPrice": "{{lastPrice}} USD"
 }

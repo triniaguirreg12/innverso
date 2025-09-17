@@ -25,6 +25,14 @@ export type ActionsData = {
   className?: string;
 };
 
+export type StockMarketData = {
+  id: string;
+  displayName: string;
+  lastPrice: number;
+  intradayVariation: number;
+  marketCap: number;
+};
+
 export type PortfolioData =
   | {
       type: PortfolioInfoTab.REAL_ESTATE;
