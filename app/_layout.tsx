@@ -1,4 +1,5 @@
 import { SplashVideo } from '@/components/common/SplashVideo';
+import { ComponentColors } from '@/constants/Colors';
 import '@/lib/i18n';
 import { initializeTestBalanceStoreData } from '@/lib/store/utils';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
@@ -8,8 +9,8 @@ import * as NavigationBar from 'expo-navigation-bar';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
-import { Platform } from 'react-native';
-import 'react-native-reanimated';
+import { Platform, View } from 'react-native';
+import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 
 import '../global.css';
 
@@ -54,11 +55,19 @@ function RootLayoutNav() {
   }, []);
 
   return (
-    <>
+    <View className="bg-cod-gray flex-1">
       <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      </Stack>
-    </>
+      <Animated.View
+        style={{
+          flex: 1,
+          backgroundColor: ComponentColors.codGray
+        }}
+        entering={FadeIn.duration(800)}
+      >
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        </Stack>
+      </Animated.View>
+    </View>
   );
 }

@@ -16,6 +16,7 @@ export const ComponentColors = {
   enabledButtonGrey: '#343434',
   blueBayoux: '#4B5F6F',
   shark: '#25292D',
+  codGray: '#1C1C1C',
   primary: {
     50: '#EDEFF1',
     100: '#C7CDD2',
