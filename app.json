@@ -10,6 +10,7 @@
     "newArchEnabled": true,
     "ios": {
       "bundleIdentifier": "com.innverso.app",
+      "simulator": true,
       "supportsTablet": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
@@ -42,7 +43,7 @@
             "image": "./assets/images/splash-icon.png",
             "backgroundColor": "#20282F"
           },
-          "imageWidth": 200
+          "imageWidth": 400
         }
       ]
     ],
