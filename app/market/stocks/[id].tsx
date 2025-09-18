@@ -8,7 +8,6 @@ import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ImageBackground } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function ActionsDetailScreen() {
@@ -18,11 +17,6 @@ export default function ActionsDetailScreen() {
   const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
   return (
     <BackgroundWrapper background={background}>
-      <ImageBackground
-        source={background}
-        className="absolute inset-0"
-        style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
-      />
       <SafeAreaView className="flex-1">
         <PrimaryAppBar title={tCommon('buyStock')} />
         <SafeAreaScrollView

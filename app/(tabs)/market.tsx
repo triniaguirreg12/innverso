@@ -1,10 +1,11 @@
-import homeBackground from '@/assets/images/background-1.png';
+import background from '@/assets/images/background-1.png';
 import CryptoIcon from '@/assets/svg/crypto.svg';
 import P2PIcon from '@/assets/svg/p2p.svg';
 import RealEstateIcon from '@/assets/svg/real-estate.svg';
 import StocksIcon from '@/assets/svg/stocks.svg';
 import { InvestmentOptions } from '@/components/business/Market/InvestmentOptions';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
+import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { TAB_BAR_HEIGHT } from '@/constants/dimensions';
 import { Screens } from '@/constants/screens';
@@ -12,7 +13,6 @@ import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useRouter } from 'expo-router';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ImageBackground } from 'react-native';
 import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -54,13 +54,7 @@ export default function MarketScreen() {
   );
 
   return (
-    <View className="bg-cod-gray flex-1">
-      <ImageBackground
-        source={homeBackground}
-        className="absolute inset-0"
-        resizeMode="cover"
-        style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
-      />
+    <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
         <PrimaryAppBar title={tMarket('title')} buildDefaultLeading={false} />
         <SafeAreaScrollView
@@ -71,6 +65,6 @@ export default function MarketScreen() {
           <InvestmentOptions options={options} />
         </SafeAreaScrollView>
       </SafeAreaView>
-    </View>
+    </BackgroundWrapper>
   );
 }

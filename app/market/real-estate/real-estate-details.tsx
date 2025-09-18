@@ -1,6 +1,7 @@
-import homeBackground from '@/assets/images/background-1.png';
+import background from '@/assets/images/background-1.png';
 import PropertyAmenitiesList from '@/components/business/Market/PropertyAmenitiesList';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
+import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import Button from '@/components/common/Button';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { ComponentColors } from '@/constants/Colors';
@@ -12,7 +13,7 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ImageBackground, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import * as Progress from 'react-native-progress';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -35,13 +36,7 @@ export default function RealEstateDetailsScreen() {
   }, [realEstate]);
 
   return (
-    <View className="bg-cod-gray flex-1">
-      <ImageBackground
-        source={homeBackground}
-        className="absolute inset-0"
-        resizeMode="cover"
-        style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
-      />
+    <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
         <PrimaryAppBar title={tMarket('realEstateDetails')} />
         <SafeAreaScrollView contentContainerClassName="px-10 pt-4">
@@ -100,6 +95,6 @@ export default function RealEstateDetailsScreen() {
           <Button className="py-5" title={tMarket('buyTokens')} onPress={handleBuyTokensOnPress} />
         </View>
       </SafeAreaView>
-    </View>
+    </BackgroundWrapper>
   );
 }

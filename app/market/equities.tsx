@@ -16,7 +16,7 @@ import { transformStocksToActionsData } from '@/utils/stock';
 import { router } from 'expo-router';
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ImageBackground, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function EquitiesScreen() {
