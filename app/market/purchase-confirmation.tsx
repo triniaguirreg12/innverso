@@ -1,13 +1,15 @@
 import background from '@/assets/images/background-1.png';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import Button from '@/components/common/Button';
+import { ConfettiColors } from '@/constants/Colors';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { router, useLocalSearchParams } from 'expo-router';
 import LottieView from 'lottie-react-native';
-import React, { useCallback } from 'react';
+import React, { useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
+import { Confetti, ConfettiMethods } from 'react-native-fast-confetti';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function PurchaseConfirmationScreen() {
@@ -20,8 +22,10 @@ export default function PurchaseConfirmationScreen() {
     });
   }, []);
 
+  const confettiRef = useRef<ConfettiMethods>(null);
   return (
     <BackgroundWrapper background={background}>
+      <Confetti ref={confettiRef} isInfinite={true} colors={ConfettiColors} count={300} />
       <SafeAreaView className="flex-1 bg-transparent">
         <View className="flex-1 items-center justify-center gap-y-6 px-7">
           <LottieView
