@@ -1,38 +1,6 @@
-import { SvgProps } from 'react-native-svg';
-
-import { ActionsData, PropertyStatus, RealEstateData } from '@/lib/types/market';
+import { PortfolioData, PropertyStatus } from '@/lib/types/market';
 
 import { PortfolioInfoTab } from './components/PortfolioTabs/components/PortfolioTab';
-
-export type StockMarketData = {
-  id: string;
-  displayName: string;
-  lastPrice: number;
-  intradayVariation: number;
-  marketCap: number;
-};
-
-export type CryptoMarketData = {
-  id: string;
-  displayName: string;
-  symbol: string;
-  lastPrice: number;
-  intradayVariation: number;
-  marketCap: number;
-  volume24h: number;
-  icon: React.FC<SvgProps>;
-};
-export type PortfolioData =
-  | {
-      type: PortfolioInfoTab.REAL_ESTATE;
-      percentageYielded: number;
-      data: RealEstateData[];
-    }
-  | {
-      type: PortfolioInfoTab.ACTIONS;
-      percentageYielded: number;
-      data: ActionsData[];
-    };
 
 export const PORTFOLIO_REAL_ESTATE_MOCKED_PIE_CHART_DATA: PortfolioData = {
   type: PortfolioInfoTab.REAL_ESTATE,
