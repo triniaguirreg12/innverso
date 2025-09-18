@@ -1,4 +1,4 @@
-import { CryptoMarketData } from '@/components/business/PortfolioMain/constants';
+import { CryptoMarketData } from '@/lib/types/market';
 import { useQueryClient } from '@tanstack/react-query';
 import { createQuery } from 'react-query-kit';
 

@@ -1,7 +1,6 @@
 import Table from '@/components/common/Table';
 import { ColumnDef } from '@/components/common/Table/types';
-
-import { CryptoMarketData } from '../../PortfolioMain/constants';
+import { CryptoMarketData } from '@/lib/types/market';
 
 export interface CryptoSummarySectionProps {
   data: CryptoMarketData[];

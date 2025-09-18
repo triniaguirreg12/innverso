@@ -10,7 +10,7 @@ import TrxIcon from '@/assets/svg/crypto/trx.svg';
 import UsdcIcon from '@/assets/svg/crypto/usdc.svg';
 import UsdtIcon from '@/assets/svg/crypto/usdt.svg';
 import XrpIcon from '@/assets/svg/crypto/xrp.svg';
-import { CryptoMarketData } from '@/components/business/PortfolioMain/constants';
+import { CryptoMarketData } from '@/lib/types/market';
 import type { ApiErrorResponse } from 'apisauce';
 import { createQuery } from 'react-query-kit';
 

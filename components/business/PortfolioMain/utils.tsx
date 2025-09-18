@@ -5,13 +5,19 @@ import ProfitTag from '@/components/common/ProfitTag';
 import { ColumnDef } from '@/components/common/Table/types';
 import { ComponentColors } from '@/constants/Colors';
 import { dSize } from '@/constants/dimensions';
+import {
+  ActionsData,
+  CryptoMarketData,
+  PropertyStatus,
+  RealEstateData,
+  StockMarketData
+} from '@/lib/types/market';
 import { formatPercentageValue, formatUsdValue } from '@/utils/format';
 import cn from 'classnames';
 import { TFunction } from 'i18next';
 import { Text, View } from 'react-native';
 
 import { PortfolioInfoTab } from './components/PortfolioTabs/components/PortfolioTab';
-import { ActionsData, CryptoMarketData, PropertyStatus, RealEstateData, StockMarketData } from './constants';
 
 const getStatusIcon = (status: PropertyStatus) => {
   switch (status) {
