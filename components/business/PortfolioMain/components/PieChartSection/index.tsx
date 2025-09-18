@@ -1,6 +1,6 @@
+import { PortfolioData } from '@/lib/types/market';
 import { View } from 'react-native';
 
-import { PortfolioData } from '../../constants';
 import ChartLabelsSection from './components/ChartLabelsSection';
 import CustomPieChart from './components/CustomPieChart';
 

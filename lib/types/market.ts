@@ -37,6 +37,16 @@ export type ActionsData = {
   className?: string;
 };
 
+export type CryptoData = {
+  id: number;
+  name: string;
+  quantity: number;
+  yieldPercentage: number;
+  yieldValue: number;
+  totalInvested: number;
+  className?: string;
+};
+
 export type StockMarketData = {
   id: string;
   displayName: string;

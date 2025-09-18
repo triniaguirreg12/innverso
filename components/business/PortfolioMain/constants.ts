@@ -4,7 +4,7 @@ import { PortfolioInfoTab } from './components/PortfolioTabs/components/Portfoli
 
 export const PORTFOLIO_REAL_ESTATE_MOCKED_PIE_CHART_DATA: PortfolioData = {
   type: PortfolioInfoTab.REAL_ESTATE,
-  percentageYielded: 10,
+  percentageYielded: 10.3,
   data: [
     {
       id: 1,
@@ -75,6 +75,44 @@ export const PORTFOLIO_ACCIONES_MOCKED_PIE_CHART_DATA = {
       yieldValue: 40000,
       yieldPercentage: 15.7,
       totalInvested: 40000,
+      className: 'bg-pie-chart-color-3'
+    }
+  ]
+};
+
+// Mock data for Crypto portfolio
+export const PORTFOLIO_CRYPTO_MOCKED_PIE_CHART_DATA = {
+  type: PortfolioInfoTab.CRYPTO,
+  percentageYielded: 8.7,
+  data: [
+    {
+      id: 1,
+      name: 'Bitcoin',
+      symbol: 'BTC',
+      quantity: 0.00132,
+      yieldValue: 12405.5,
+      yieldPercentage: 6.2,
+      totalInvested: 12405.5,
+      className: 'bg-pie-chart-color-1'
+    },
+    {
+      id: 2,
+      name: 'Ethereum',
+      symbol: 'ETH',
+      quantity: 0.00023,
+      yieldValue: 6534.3,
+      yieldPercentage: 10.2,
+      totalInvested: 6534.3,
+      className: 'bg-pie-chart-color-2'
+    },
+    {
+      id: 3,
+      name: 'Solana',
+      symbol: 'SOL',
+      quantity: 0.00413,
+      yieldValue: 5301.2,
+      yieldPercentage: 3.42,
+      totalInvested: 5301.2,
       className: 'bg-pie-chart-color-3'
     }
   ]
