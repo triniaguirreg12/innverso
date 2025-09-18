@@ -85,7 +85,7 @@ export default function BuyCryptoTokensConfirmationScreen() {
   return (
     <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
-        <PrimaryAppBar title={tMarket('buyTokens')} />
+        <PrimaryAppBar title={tMarket('buyCrypto')} />
         <SafeAreaScrollView contentContainerClassName="gap-y-8" className="flex-1 flex-col px-7 pt-4">
           <View
             className="mb-2 w-full flex-col space-y-5 rounded-2xl p-3"

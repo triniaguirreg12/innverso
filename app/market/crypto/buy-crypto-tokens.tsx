@@ -66,7 +66,7 @@ export default function BuyCryptoTokensScreen() {
   return (
     <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
-        <PrimaryAppBar title={tMarket('buyStock')} />
+        <PrimaryAppBar title={tMarket('buyCrypto')} />
         <SafeAreaScrollView contentContainerClassName="gap-y-5" className="flex-1 flex-col px-7 pt-4">
           <Text className="text-center text-xl font-medium text-primary-50">
             {tMarket('buySymbol', { symbol: symbol })}
