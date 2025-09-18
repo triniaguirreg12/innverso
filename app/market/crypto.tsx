@@ -1,7 +1,6 @@
 import homeBackground from '@/assets/images/background-2.png';
 import SearchIcon from '@/assets/svg/search.svg';
 import CryptoSummarySection from '@/components/business/Market/CryptoSummarySection';
-import { CryptoMarketData } from '@/components/business/PortfolioMain/constants';
 import { getColumnsForMarketCrypto } from '@/components/business/PortfolioMain/utils';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import { BaseInput } from '@/components/common/Input/BaseInput';
@@ -11,6 +10,7 @@ import { dSizeX1_25 } from '@/constants/dimensions';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useCrypto } from '@/lib/api/crypto/useCrypto';
+import { CryptoMarketData } from '@/lib/types/market';
 import { RelativePathString } from 'expo-router';
 import { router } from 'expo-router';
 import React, { useCallback, useMemo, useState } from 'react';

@@ -17,12 +17,6 @@ export const CRYPTO_INFORMATION_LINES: CryptoInformationLineConfig[] = [
 ];
 
 export const CRYPTO_CONFIRMATION_INFORMATION_LINES: CryptoInformationLineConfig[] = [
-  //  id,
-  //     name,
-  //     symbol,
-  //     lastPrice,
-  //     totalValue: usdAmount,
-  //     equivalentQuantity: equivalentQuantity || 0
   {
     label: 'productNameTitle',
     value: 'productName',

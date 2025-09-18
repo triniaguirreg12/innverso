@@ -1,4 +1,3 @@
-import { CRYPTO_INFORMATION_LINES } from '@/constants/crypto';
 import { InformationLineProps } from '@/lib/types/common';
 import { TFunction } from 'i18next';
 
