@@ -7,11 +7,9 @@ import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { cardShadow, translucentShadowColor } from '@/constants/Colors';
 import { Screens } from '@/constants/screens';
 import { STOCK_INFORMATION_LINES } from '@/constants/stocks';
-import { TOKEN_INFORMATION_LINES } from '@/constants/tokens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { useCurrentBalance, useStocksBalance } from '@/lib/store';
-import { getInformationLines } from '@/utils/market';
-import { getTokenInformationLines } from '@/utils/realEstate';
+import { useStocksBalance } from '@/lib/store';
+import { getStockInformationLines } from '@/utils/market';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -49,7 +47,7 @@ export default function BuyStockActionsScreen() {
   }, [quantity, totalValue]);
 
   const tokenInformationLines = useMemo(() => {
-    return getInformationLines(
+    return getStockInformationLines(
       id as string,
       name as string,
       ticker as string,

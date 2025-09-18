@@ -1,7 +1,7 @@
 import { formatUsdValue } from '@/utils/format';
-import { InformationLineConfig } from '@/utils/market';
+import { StockInformationLineConfig } from '@/utils/market';
 
-export const STOCK_INFORMATION_LINES: InformationLineConfig[] = [
+export const STOCK_INFORMATION_LINES: StockInformationLineConfig[] = [
   {
     label: 'totalEstimatedValue',
     value: 'amountUsd',
@@ -10,7 +10,7 @@ export const STOCK_INFORMATION_LINES: InformationLineConfig[] = [
   }
 ];
 
-export const STOCK_CONFIRMATION_INFORMATION_LINES: InformationLineConfig[] = [
+export const STOCK_CONFIRMATION_INFORMATION_LINES: StockInformationLineConfig[] = [
   {
     label: 'tokens',
     value: 'tokenQuantity',

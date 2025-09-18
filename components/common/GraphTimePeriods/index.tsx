@@ -1,18 +1,16 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
-import { TimePeriodType } from '../../constants';
-
-export interface GraphTimePeriodsProps {
-  selectedPeriod: TimePeriodType;
-  setSelectedPeriod: (period: TimePeriodType) => void;
-  timePeriods: { id: string; label: string; type: TimePeriodType }[];
+export interface GraphTimePeriodsProps<T> {
+  selectedPeriod: T;
+  setSelectedPeriod: (period: T) => void;
+  timePeriods: { id: string; label: string; type: T }[];
 }
 
-export default function GraphTimePeriods({
+export default function GraphTimePeriods<T>({
   selectedPeriod,
   setSelectedPeriod,
   timePeriods
-}: GraphTimePeriodsProps) {
+}: GraphTimePeriodsProps<T>) {
   return (
     <View className="mb-8 w-full flex-row items-center justify-between rounded-full bg-primary-500/20 px-2 py-1">
       {timePeriods.map(period => (

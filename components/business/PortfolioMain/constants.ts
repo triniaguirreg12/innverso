@@ -1,18 +1,6 @@
-import { ActionsData, PropertyStatus, RealEstateData } from '@/lib/types/market';
+import { PortfolioData, PropertyStatus } from '@/lib/types/market';
 
 import { PortfolioInfoTab } from './components/PortfolioTabs/components/PortfolioTab';
-
-export type PortfolioData =
-  | {
-      type: PortfolioInfoTab.REAL_ESTATE;
-      percentageYielded: number;
-      data: RealEstateData[];
-    }
-  | {
-      type: PortfolioInfoTab.ACTIONS;
-      percentageYielded: number;
-      data: ActionsData[];
-    };
 
 export const PORTFOLIO_REAL_ESTATE_MOCKED_PIE_CHART_DATA: PortfolioData = {
   type: PortfolioInfoTab.REAL_ESTATE,

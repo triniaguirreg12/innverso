@@ -1,12 +1,15 @@
+import BuySellButtons from '@/components/common/BuySellButtons';
+import DetailsSection from '@/components/common/DetailsSection';
+import Graph from '@/components/common/Graph';
+import { pointerLabelComponent } from '@/components/common/Graph/utils';
+import GraphTimePeriods from '@/components/common/GraphTimePeriods';
+import TitleSection from '@/components/common/TitleSection';
+import { Screens } from '@/constants/screens';
 import { Action, HistoricalDataValue } from '@/lib/types/actions';
 import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
-import ActionDetailsSection from './components/ActionDetailsSection';
-import ActionGraph from './components/ActionGraph';
-import ActionsTitleSection from './components/ActionsTitleSection';
-import BuySellButtons from './components/BuySellButtons';
-import GraphTimePeriods from './components/GraphTimePeriods';
+import { ACTION_DETAILS_SECTIONS } from './components/ActionDetailsSection/constants';
 import { FULL_ACTIONS, TIME_PERIODS, TimePeriodType } from './constants';
 import { getPercentageAndDifferencePerValue } from './utils';
 
@@ -38,27 +41,42 @@ export default function ActionDetails({
     );
   }, [historicalPrices, historicalSelectedDataValue]);
 
+  const getPeriodType = (period: TimePeriodType) => period;
+
   return (
     <View className="flex-1 flex-col items-start justify-start px-4 py-4">
-      <ActionsTitleSection
-        action={action!}
+      <TitleSection
+        name={action!.name}
+        symbol={action!.ticker}
+        lastPrice={action!.lastPrice}
         historicalSelectedDataValue={historicalSelectedDataValue}
         percentage={percentage}
-        difference={difference}
+        Icon={action!.icon}
       />
-      <ActionGraph
+      <Graph
         setHistoricalSelectedDataValue={setHistoricalSelectedDataValue}
         historicalPrices={historicalPrices}
         selectedPeriod={selectedPeriod}
         setScrollable={setScrollable}
+        getPointerLabelComponent={period => pointerLabelComponent(period, getPeriodType)}
       />
       <GraphTimePeriods
         selectedPeriod={selectedPeriod}
         setSelectedPeriod={setSelectedPeriod}
         timePeriods={TIME_PERIODS}
       />
-      <BuySellButtons actionItem={action!} />
-      <ActionDetailsSection action={action!} />
+      <BuySellButtons
+        id={action!.id}
+        name={action!.name}
+        symbol={action!.ticker}
+        lastPrice={action!.lastPrice}
+        buyScreen={Screens.BUY_STOCK_ACTIONS}
+      />
+      <DetailsSection
+        item={action!}
+        sections={ACTION_DETAILS_SECTIONS}
+        getHistoricalData={action => action.historicalPrices[0]}
+      />
     </View>
   );
 }
