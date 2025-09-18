@@ -1,7 +1,7 @@
 import homeBackground from '@/assets/images/background-2.png';
 import SearchIcon from '@/assets/svg/search.svg';
 import CryptoSummarySection from '@/components/business/Market/CryptoSummarySection';
-import { getColumnsForMarketCrypto } from '@/components/business/PortfolioMain/utils';
+import { getColumnsForMarketCrypto } from '@/components/business/Market/MarketCryptoColumns';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import { BaseInput } from '@/components/common/Input/BaseInput';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';

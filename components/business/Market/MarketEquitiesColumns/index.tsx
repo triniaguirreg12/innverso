@@ -32,9 +32,9 @@ export const getColumnsForMarketEquities = (tPortfolio: TFunction): ColumnDef<St
       ),
       columnClassName: 'items-end justify-center',
       cell: (row: StockMarketData, cellClassName: string) => (
-        <View className="flex-1 items-center justify-center">
-          <Text className={cellClassName}>{formatUsdValue(row.lastPrice, 2)}</Text>
-          <ProfitTag profit={row.intradayVariation} outlined className="pr-0" />
+        <View className="flex-1 items-end justify-center">
+          <Text className={cn(cellClassName, 'pr-1')}>{formatUsdValue(row.lastPrice, 2)}</Text>
+          <ProfitTag profit={row.intradayVariation} outlined needsPadding={false} />
         </View>
       )
     }

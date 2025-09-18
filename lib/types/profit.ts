@@ -4,4 +4,5 @@ export interface ProfitTagProps {
   outlined?: boolean;
   rounded?: boolean;
   label?: string;
+  needsPadding?: boolean;
 }

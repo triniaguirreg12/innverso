@@ -15,12 +15,16 @@ export type HistoricalData = {
   values: HistoricalDataValue[];
 };
 
-export type CryptoAction = {
+export type Crypto = {
   id: string;
+  displayName: string;
   symbol: string;
   name: string;
   lastPrice: number;
   lastYieldPercentage: number;
   historicalPrices: HistoricalData[];
   icon: React.FC<SvgProps>;
+  marketCap: number;
+  volume24h: number;
+  intradayVariation: number;
 };

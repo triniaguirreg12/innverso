@@ -4,14 +4,16 @@ import Graph from '@/components/common/Graph';
 import { pointerLabelComponent } from '@/components/common/Graph/utils';
 import GraphTimePeriods from '@/components/common/GraphTimePeriods';
 import TitleSection from '@/components/common/TitleSection';
+import { TIME_PERIODS } from '@/constants/market';
 import { Screens } from '@/constants/screens';
+import { TimePeriodType } from '@/lib/types/market';
+import { getPercentageAndDifferencePerValue } from '@/utils/market';
 import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
 import { CRYPTO_DETAILS_SECTIONS } from './components/CryptoDetailsSection/constants';
-import { CRYPTO_ACTIONS, TIME_PERIODS, TimePeriodType } from './constants';
+import { CRYPTO_ACTIONS } from './constants';
 import { HistoricalDataValue } from './types';
-import { getPercentageAndDifferencePerValue } from './utils';
 
 export default function CryptoDetails({
   id,
