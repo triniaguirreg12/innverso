@@ -67,5 +67,5 @@
   "productNameTitle": "Nombre del producto",
   "productName": "{{productName}}",
   "productSymbol": "{{symbol}}",
-  "cryptoPurhcaseQuantityDescription": "Equivale a {{quantity}} {{symbol}}"
+  "cryptoPurhcaseQuantityDescription": "Equivale a {{quantity}} {{symbol}}."
 }
