@@ -7,10 +7,13 @@ export const Screens = {
   MARKET_P2P: '/market/p2p',
   MARKET_REAL_ESTATE_DETAILS: '/market/real-estate/real-estate-details',
   ACTIONS_DETAILS: '/actions/[id]',
+  CRYPTO_DETAILS: '/market/crypto/[id]',
   BUY_REAL_ESTATE_TOKENS: '/market/real-estate/buy-real-estate-tokens',
   BUY_REAL_ESTATE_TOKENS_CONFIRMATION: '/market/real-estate/buy-real-estate-tokens-confirmation',
   PURCHASE_CONFIRMATIONS: '/market/purchase-confirmation',
   DASHBOARD: '/(tabs)',
   STOCK_CONFIRMATION: '/market/stocks/buy-stock-confirmation',
-  BUY_STOCK_ACTIONS: '/market/stocks/buy-stock-actions'
+  BUY_STOCK_ACTIONS: '/market/stocks/buy-stock-actions',
+  BUY_CRYPTO_ACTIONS: '/market/crypto/buy-crypto-tokens',
+  BUY_CRYPTO_TOKENS_CONFIRMATION: '/market/crypto/buy-crypto-tokens-confirmation'
 } as const satisfies Record<string, Href>;

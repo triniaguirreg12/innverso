@@ -11,7 +11,7 @@ import { TFunction } from 'i18next';
 import { Text, View } from 'react-native';
 
 import { PortfolioInfoTab } from './components/PortfolioTabs/components/PortfolioTab';
-import { ActionsData, PropertyStatus, RealEstateData, StockMarketData } from './constants';
+import { ActionsData, CryptoMarketData, PropertyStatus, RealEstateData, StockMarketData } from './constants';
 
 const getStatusIcon = (status: PropertyStatus) => {
   switch (status) {
@@ -149,6 +149,47 @@ export const getColumnsForMarketEquities = (tPortfolio: TFunction): ColumnDef<St
       cell: (row: StockMarketData, cellClassName: string) => (
         <Text className={cellClassName}>
           {tPortfolio('marketCap', { marketCap: row.marketCap.toLocaleString() })}
+        </Text>
+      ),
+      columnClassName: 'items-end justify-center'
+    }
+  ];
+};
+
+export const getColumnsForMarketCrypto = (tPortfolio: TFunction): ColumnDef<CryptoMarketData>[] => {
+  const headerClassName = 'text-md font-medium text-primary-50';
+  return [
+    {
+      accessorKey: 'symbol',
+      header: () => (
+        <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('symbol')}</Text>
+      ),
+      columnClassName: 'items-start justify-center'
+    },
+    {
+      accessorKey: 'lastPrice',
+      header: () => (
+        <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('usdPrice')}</Text>
+      ),
+      cell: (row: CryptoMarketData, cellClassName: string) => (
+        <Text className={cellClassName}>{formatUsdValue(row.lastPrice, 2)}</Text>
+      )
+    },
+    {
+      accessorKey: 'intradayVariation',
+      header: () => (
+        <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('variation')}</Text>
+      ),
+      cell: (row: CryptoMarketData) => <ProfitTag profit={row.intradayVariation} outlined />
+    },
+    {
+      accessorKey: 'marketCap',
+      header: () => (
+        <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('marketCapTitle')}</Text>
+      ),
+      cell: (row: CryptoMarketData, cellClassName: string) => (
+        <Text className={cellClassName}>
+          {tPortfolio('marketCap', { marketCap: (row.marketCap / 1000000000).toFixed(2) })}
         </Text>
       ),
       columnClassName: 'items-end justify-center'

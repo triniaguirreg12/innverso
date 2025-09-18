@@ -3,22 +3,27 @@ import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { LineChart } from 'react-native-gifted-charts';
 
-import { TimePeriodType } from '../../constants';
-import { HistoricalData, HistoricalDataValue } from '../../types';
 import { MAX_VALUE_OFFSET_MULTIPLIER } from './constants';
+import { HistoricalData, HistoricalDataValue } from './types';
 import { pointerLabelComponent } from './utils';
 
-export default function ActionGraph({
-  setHistoricalSelectedDataValue,
-  historicalPrices,
-  setScrollable,
-  selectedPeriod
-}: {
+export interface GraphProps<T> {
   setHistoricalSelectedDataValue: (data: HistoricalDataValue | null) => void;
   historicalPrices: HistoricalData | undefined;
   setScrollable: (scrollable: boolean) => void;
-  selectedPeriod: TimePeriodType;
-}) {
+  selectedPeriod: T;
+  getPointerLabelComponent: (
+    selectedPeriod: T
+  ) => (items: { date: Date; value: number }[]) => React.ReactNode;
+}
+
+export default function Graph<T>({
+  setHistoricalSelectedDataValue,
+  historicalPrices,
+  setScrollable,
+  selectedPeriod,
+  getPointerLabelComponent
+}: GraphProps<T>) {
   const [width, setWidth] = useState(0);
   const [spacing, setSpacing] = useState(0);
 
@@ -74,7 +79,7 @@ export default function ActionGraph({
           onTouchEnd: () => {
             setScrollable(true);
           },
-          pointerLabelComponent: pointerLabelComponent(selectedPeriod),
+          pointerLabelComponent: getPointerLabelComponent(selectedPeriod),
           shiftPointerLabelY: 45,
           shiftPointerLabelX: -40
         }}

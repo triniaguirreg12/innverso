@@ -12,7 +12,7 @@ export const formatPercentageValue = (value: number) => {
   return PERCENTAGE_FORMATTER.format(value / 100);
 };
 
-export const formatUsdValue = (value: number, digits: number = 2) => {
+export const formatUsdValue = (value: number, digits: number = 2, shouldShowSymbol: boolean = true) => {
   if (digits !== 2) {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
@@ -22,7 +22,7 @@ export const formatUsdValue = (value: number, digits: number = 2) => {
     }).format(value);
   }
 
-  return CURRENCY_FORMATTER.format(value);
+  return shouldShowSymbol ? CURRENCY_FORMATTER.format(value) : value.toFixed(digits);
 };
 
 export const formatDayMonthYear = (date: Date) => {

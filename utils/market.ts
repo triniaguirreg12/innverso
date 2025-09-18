@@ -1,37 +1,47 @@
 import { InformationLineProps } from '@/lib/types/common';
-import { StockTransactionProps } from '@/lib/types/stocks';
 import { TFunction } from 'i18next';
 
-export interface InformationLineConfig {
+export interface StockTransactionData {
+  id: string;
+  name: string;
+  ticker: string;
+  lastPrice: number;
+  totalValue: number;
+  quantity: number;
+  transactionFee: number;
+  total: number;
+}
+
+export interface StockInformationLineConfig {
   label: string;
   value: string;
   valueColor: string;
-  getParams: (data: StockTransactionProps & Partial<StockTransactionProps>) => Record<string, any> | null;
+  getParams: (data: StockTransactionData) => Record<string, string | number> | null;
 }
 
-export function getInformationLines(
+export function getStockInformationLines(
   id: string,
   name: string,
   ticker: string,
   lastPrice: number,
   tMarket: TFunction,
-  informationLines: InformationLineConfig[],
+  informationLines: StockInformationLineConfig[],
   totalValue: number,
   quantity?: number,
   transactionFee?: number,
   total?: number
 ): InformationLineProps[] {
   return informationLines.map(({ label, value, valueColor, getParams }) => {
-    const fullData = {
+    const fullData: StockTransactionData = {
       id,
       name,
       ticker,
       lastPrice,
       totalValue,
-      quantity,
-      transactionFee,
-      total
-    } as StockTransactionProps;
+      quantity: quantity || 0,
+      transactionFee: transactionFee || 0,
+      total: total || 0
+    };
 
     const params = getParams(fullData);
     return {

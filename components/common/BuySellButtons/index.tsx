@@ -6,23 +6,28 @@ import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { Action } from '../../types';
+export interface BuySellButtonsProps {
+  id: string;
+  name: string;
+  symbol: string;
+  lastPrice: number;
+  buyScreen: (typeof Screens)[keyof typeof Screens];
+}
 
-export default function BuySellButtons({ actionItem }: { actionItem: Action }) {
+export default function BuySellButtons({ id, name, symbol, lastPrice, buyScreen }: BuySellButtonsProps) {
   const { t: tActions } = useTranslation(TRANSLATIONS_NAMESPACES.ACTIONS);
-  const { id, name, ticker, lastPrice } = actionItem;
 
   const handleBuyOnPress = useCallback(() => {
     router.push({
-      pathname: Screens.BUY_STOCK_ACTIONS,
+      pathname: buyScreen,
       params: {
         id,
         name,
-        ticker,
+        symbol,
         lastPrice
       }
     });
-  }, [id, name, ticker, lastPrice]);
+  }, [id, name, symbol, lastPrice, buyScreen]);
 
   const handleSellOnPress = useCallback(() => {
     console.log('sell');
