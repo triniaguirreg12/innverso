@@ -20,12 +20,11 @@ export function SafeAreaScrollView({
 }: SafeAreaScrollViewProps) {
   const insets = useSafeAreaInsets();
 
-  // Try to get tab bar height, but handle case where we're not in a tab navigator
   let tabBarHeight = 0;
   try {
+    // eslint-disable-next-line react-hooks/rules-of-hooks
     tabBarHeight = useBottomTabBarHeight();
   } catch (error) {
-    // We're not inside a bottom tab navigator, so tab bar height is 0
     tabBarHeight = 0;
   }
 

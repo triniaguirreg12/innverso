@@ -1,6 +1,5 @@
+import { Action } from '@/lib/types/actions';
 import { formatUsdValue } from '@/utils/format';
-
-import { Action } from '../../types';
 
 export const ACTION_DETAILS_SECTIONS = [
   { name: 'section', getter: (action: Action) => action.section },

@@ -1,6 +1,6 @@
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { useStocks } from '@/lib/api/stocks/useStocks';
+import { ActionsData, RealEstateData } from '@/lib/types/market';
 import { RelativePathString, router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -12,10 +12,8 @@ import PortfolioTabs from './components/PortfolioTabs';
 import { PortfolioInfoTab } from './components/PortfolioTabs/components/PortfolioTab';
 import TokensInformationSection from './components/TokensInformationSection';
 import {
-  ActionsData,
   PORTFOLIO_ACCIONES_MOCKED_PIE_CHART_DATA,
-  PORTFOLIO_REAL_ESTATE_MOCKED_PIE_CHART_DATA,
-  RealEstateData
+  PORTFOLIO_REAL_ESTATE_MOCKED_PIE_CHART_DATA
 } from './constants';
 import { getColumns } from './utils';
 

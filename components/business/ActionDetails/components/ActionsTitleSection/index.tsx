@@ -1,8 +1,7 @@
 import ProfitTag from '@/components/common/ProfitTag';
+import { Action, HistoricalDataValue } from '@/lib/types/actions';
 import { formatUsdValue } from '@/utils/format';
 import { Text, View } from 'react-native';
-
-import { Action, HistoricalDataValue } from '../../types';
 
 export default function ActionsTitleSection({
   action,

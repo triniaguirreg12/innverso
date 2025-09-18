@@ -1,3 +1,4 @@
+import { Action, HistoricalDataValue } from '@/lib/types/actions';
 import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
@@ -6,8 +7,7 @@ import ActionGraph from './components/ActionGraph';
 import ActionsTitleSection from './components/ActionsTitleSection';
 import BuySellButtons from './components/BuySellButtons';
 import GraphTimePeriods from './components/GraphTimePeriods';
-import { ACTIONS, TIME_PERIODS, TimePeriodType } from './constants';
-import { HistoricalDataValue } from './types';
+import { FULL_ACTIONS, TIME_PERIODS, TimePeriodType } from './constants';
 import { getPercentageAndDifferencePerValue } from './utils';
 
 export default function ActionDetails({
@@ -22,8 +22,8 @@ export default function ActionDetails({
     null
   );
 
-  const action = useMemo(() => {
-    return ACTIONS.find(action => action.id === id);
+  const action: Action | undefined = useMemo(() => {
+    return FULL_ACTIONS.find(action => action.id === id);
   }, [id]);
 
   const historicalPrices = useMemo(

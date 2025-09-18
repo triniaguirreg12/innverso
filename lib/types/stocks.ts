@@ -1,7 +1,8 @@
-import { Action, HistoricalData } from '@/components/business/ActionDetails/types';
 import { PaginationOptions } from '@/lib/types/pagination';
 import { FC } from 'react';
 import { SvgProps } from 'react-native-svg';
+
+import { Action, HistoricalData } from './actions';
 
 export interface GetStock {
   data: {
@@ -47,6 +48,7 @@ export interface StockItemPropsData {
   lastPrice: number;
   intradayVariation: number;
   icon: FC<SvgProps>;
+  historicalPrices: HistoricalData[];
 }
 
 export interface StockProps {

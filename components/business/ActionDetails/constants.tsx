@@ -1,8 +1,17 @@
+import AmazonIcon from '@/assets/svg/equities/amazon.svg';
 import AppleIcon from '@/assets/svg/equities/apple.svg';
+import CiscoIcon from '@/assets/svg/equities/cisco.svg';
+import CocaColaIcon from '@/assets/svg/equities/coca-cola.svg';
+import DisneyIcon from '@/assets/svg/equities/disney.svg';
+import JPMorganIcon from '@/assets/svg/equities/jpmorgan.svg';
+import McDonaldsIcon from '@/assets/svg/equities/mcdonalds.svg';
 import MicrosoftIcon from '@/assets/svg/equities/microsoft.svg';
+import NikeIcon from '@/assets/svg/equities/nike.svg';
+import NvidiaIcon from '@/assets/svg/equities/nvidia.svg';
 import TeslaIcon from '@/assets/svg/equities/tesla.svg';
+import { Action } from '@/lib/types/actions';
 
-import { Action } from './types';
+import { createAction } from './utils';
 
 export enum TimePeriodType {
   LAST_DAY = 'lastDay',
@@ -22,61 +31,10 @@ export const TIME_PERIODS = [
   { id: '1Y', label: '1Y', type: TimePeriodType.LAST_YEAR }
 ];
 
-const STARTING_TIMESTAMP = 1715328000;
-
-const getLengthByType = (type: TimePeriodType) => {
-  switch (type) {
-    case TimePeriodType.LAST_DAY:
-      return 24;
-    case TimePeriodType.LAST_3_DAYS:
-      return 24 * 3;
-    case TimePeriodType.LAST_WEEK:
-      return 24 * 7;
-    case TimePeriodType.LAST_MONTH:
-      return 30;
-    case TimePeriodType.LAST_6_MONTHS:
-      return 30 * 6;
-    case TimePeriodType.LAST_YEAR:
-      return 12;
-  }
-};
-
-const getIntervalByType = (type: TimePeriodType) => {
-  switch (type) {
-    case TimePeriodType.LAST_DAY:
-    case TimePeriodType.LAST_3_DAYS:
-      return 3600;
-    case TimePeriodType.LAST_WEEK:
-      return 3600 * 3;
-    case TimePeriodType.LAST_MONTH:
-      return 3600 * 24;
-    case TimePeriodType.LAST_6_MONTHS:
-      return 3600 * 24;
-    case TimePeriodType.LAST_YEAR:
-      return 3600 * 24 * 30;
-  }
-};
-
-const createRandomHistoricalPrices = (lastPrice: number) =>
-  Object.values(TimePeriodType).map(type => {
-    const length = getLengthByType(type);
-    const values = Array.from({ length }).map((_, index) => ({
-      timestamp: STARTING_TIMESTAMP + index * getIntervalByType(type),
-      price: index === length - 1 ? lastPrice : Math.random() * 100
-    }));
-    return {
-      type: type as string,
-      maxPrice: Math.max(...values.map(value => value.price)),
-      minPrice: Math.min(...values.map(value => value.price)),
-      volumeInPeriod: Number((Math.random() * 100).toFixed(0)),
-      openPrice: values[0].price,
-      closePrice: values[values.length - 1].price,
-      values
-    };
-  });
+export const STARTING_TIMESTAMP = 1715328000;
 
 export const ACTIONS: Action[] = [
-  {
+  createAction(238.15, {
     id: '1',
     ticker: 'AAPL',
     name: 'Apple Inc.',
@@ -84,13 +42,11 @@ export const ACTIONS: Action[] = [
     subSection: 'Consumer Electronics',
     lastPrice: 238.15,
     lastYieldPercentage: 20.2,
-    historicalPrices: createRandomHistoricalPrices(30),
     icon: AppleIcon,
     activity: 'Tecnología',
-    marketCap: 3.53,
-    intradayVariation: 0.6
-  },
-  {
+    marketCap: 3.53
+  }),
+  createAction(509.04, {
     id: '2',
     ticker: 'MSFT',
     name: 'Microsoft Corp.',
@@ -98,13 +54,11 @@ export const ACTIONS: Action[] = [
     subSection: 'Software',
     lastPrice: 509.04,
     lastYieldPercentage: 5.2,
-    historicalPrices: createRandomHistoricalPrices(10),
-    activity: 'Tecnología',
     icon: MicrosoftIcon,
-    marketCap: 3.78,
-    intradayVariation: -1.2
-  },
-  {
+    activity: 'Tecnología',
+    marketCap: 3.78
+  }),
+  createAction(421.62, {
     id: '3',
     ticker: 'TSLA',
     name: 'Tesla inc.',
@@ -112,10 +66,108 @@ export const ACTIONS: Action[] = [
     subSection: 'Automotive',
     lastPrice: 421.62,
     lastYieldPercentage: 10.2,
-    historicalPrices: createRandomHistoricalPrices(20),
     icon: TeslaIcon,
     activity: 'Consumo Cíclico',
-    marketCap: 1.4,
-    intradayVariation: 2.8
-  }
+    marketCap: 1.4
+  })
+];
+
+export const FULL_ACTIONS: Action[] = [
+  ...ACTIONS,
+  createAction(176.18, {
+    id: '4',
+    ticker: 'NVDA',
+    name: 'NVIDIA',
+    section: 'Technology',
+    subSection: 'Semiconductors',
+    lastPrice: 176.18,
+    lastYieldPercentage: 3.48,
+    icon: NvidiaIcon,
+    activity: 'Tecnología',
+    marketCap: 1.6
+  }),
+  createAction(114.92, {
+    id: '5',
+    ticker: 'DIS',
+    name: 'Walt Disney',
+    section: 'Entertainment',
+    subSection: 'Media',
+    lastPrice: 114.92,
+    lastYieldPercentage: -0.98,
+    icon: DisneyIcon,
+    activity: 'Entretenimiento',
+    marketCap: 1.4
+  }),
+  createAction(310.44, {
+    id: '6',
+    ticker: 'JPM',
+    name: 'JPMorgan',
+    section: 'Finance',
+    subSection: 'Banking',
+    lastPrice: 310.44,
+    lastYieldPercentage: 1.2,
+    icon: JPMorganIcon,
+    activity: 'Finanzas',
+    marketCap: 1.5
+  }),
+  createAction(54.32, {
+    id: '7',
+    ticker: 'CSCO',
+    name: 'Cisco Systems',
+    section: 'Technology',
+    subSection: 'Networking',
+    lastPrice: 54.32,
+    lastYieldPercentage: 0.5,
+    icon: CiscoIcon,
+    activity: 'Tecnología',
+    marketCap: 1.7
+  }),
+  createAction(232.5, {
+    id: '8',
+    ticker: 'AMZN',
+    name: 'Amazon',
+    section: 'Technology',
+    subSection: 'Internet',
+    lastPrice: 232.5,
+    lastYieldPercentage: -0.98,
+    icon: AmazonIcon,
+    activity: 'Tecnología',
+    marketCap: 1.4
+  }),
+  createAction(66.64, {
+    id: '9',
+    ticker: 'KO',
+    name: 'Coca-Cola',
+    section: 'Consumo Cíclico',
+    subSection: 'Bebidas',
+    lastPrice: 66.64,
+    lastYieldPercentage: -0.98,
+    icon: CocaColaIcon,
+    activity: 'Consumo Cíclico',
+    marketCap: 1.4
+  }),
+  createAction(310.44, {
+    id: '10',
+    ticker: 'MCD',
+    name: 'McDonalds',
+    section: 'Consumo Cíclico',
+    subSection: 'Restaurantes',
+    lastPrice: 310.44,
+    lastYieldPercentage: 1.2,
+    icon: McDonaldsIcon,
+    activity: 'Consumo Cíclico',
+    marketCap: 1.5
+  }),
+  createAction(54.32, {
+    id: '11',
+    ticker: 'NKE',
+    name: 'Nike',
+    section: 'Consumo Cíclico',
+    subSection: 'Calzado',
+    lastPrice: 54.32,
+    lastYieldPercentage: 0.5,
+    icon: NikeIcon,
+    activity: 'Consumo Cíclico',
+    marketCap: 1.7
+  })
 ];

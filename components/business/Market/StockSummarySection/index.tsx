@@ -1,7 +1,6 @@
 import Table from '@/components/common/Table';
 import { ColumnDef } from '@/components/common/Table/types';
-
-import { StockMarketData } from '../../PortfolioMain/constants';
+import { StockMarketData } from '@/lib/types/market';
 
 export interface StockSummarySectionProps {
   data: StockMarketData[];
