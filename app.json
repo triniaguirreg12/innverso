@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "innverso-expo",
+    "name": "Innverso",
     "slug": "innverso-expo",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -8,18 +8,18 @@
     "scheme": "innversoexpo",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
-    "splash": {
-      "image": "./assets/images/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
     "ios": {
-      "supportsTablet": true
+      "bundleIdentifier": "com.innverso.app",
+      "simulator": true,
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#20282F"
       },
       "edgeToEdgeEnabled": true,
       "package": "com.innverso.app"
@@ -33,7 +33,14 @@
       "expo-router",
       "expo-font",
       "expo-localization",
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#20282F"
+        }
+      ],
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true
