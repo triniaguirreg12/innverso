@@ -3,6 +3,15 @@ import { SvgProps } from 'react-native-svg';
 
 import { HistoricalData } from './actions';
 
+export enum TimePeriodType {
+  LAST_DAY = 'lastDay',
+  LAST_3_DAYS = 'last3Days',
+  LAST_WEEK = 'lastWeek',
+  LAST_MONTH = 'lastMonth',
+  LAST_6_MONTHS = 'last6Months',
+  LAST_YEAR = 'lastYear'
+}
+
 export enum PropertyStatus {
   HOLDING = 'holding',
   FINANCED = 'financed'
@@ -19,6 +28,16 @@ export type RealEstateData = {
 };
 
 export type ActionsData = {
+  id: number;
+  name: string;
+  quantity: number;
+  yieldPercentage: number;
+  yieldValue: number;
+  totalInvested: number;
+  className?: string;
+};
+
+export type CryptoData = {
   id: number;
   name: string;
   quantity: number;
@@ -46,6 +65,7 @@ export type CryptoMarketData = {
   marketCap: number;
   volume24h: number;
   icon: React.FC<SvgProps>;
+  historicalPrices: HistoricalData[];
 };
 
 export type PortfolioData =

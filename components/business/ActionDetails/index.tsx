@@ -4,14 +4,16 @@ import Graph from '@/components/common/Graph';
 import { pointerLabelComponent } from '@/components/common/Graph/utils';
 import GraphTimePeriods from '@/components/common/GraphTimePeriods';
 import TitleSection from '@/components/common/TitleSection';
+import { TIME_PERIODS } from '@/constants/market';
 import { Screens } from '@/constants/screens';
 import { Action, HistoricalDataValue } from '@/lib/types/actions';
+import { TimePeriodType } from '@/lib/types/market';
+import { getPercentageAndDifferencePerValue } from '@/utils/market';
 import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
 import { ACTION_DETAILS_SECTIONS } from './components/ActionDetailsSection/constants';
-import { FULL_ACTIONS, TIME_PERIODS, TimePeriodType } from './constants';
-import { getPercentageAndDifferencePerValue } from './utils';
+import { FULL_ACTIONS } from './constants';
 
 export default function ActionDetails({
   id,

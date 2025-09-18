@@ -1,7 +1,8 @@
-import homeBackground from '@/assets/images/background-2.png';
+import background from '@/assets/images/background-2.png';
 import SearchIcon from '@/assets/svg/search.svg';
 import RealEstateList from '@/components/business/Market/RealEstateList';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
+import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import { BaseInput } from '@/components/common/Input/BaseInput';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { ComponentColors } from '@/constants/Colors';
@@ -10,7 +11,7 @@ import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useRealEstate } from '@/lib/api/realState/useRealState';
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ImageBackground, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function RealEstateScreen() {
@@ -37,13 +38,7 @@ export default function RealEstateScreen() {
   }, [data?.data, searchQuery]);
 
   return (
-    <View className="bg-cod-gray flex-1">
-      <ImageBackground
-        source={homeBackground}
-        className="absolute inset-0"
-        resizeMode="cover"
-        style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
-      />
+    <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
         <PrimaryAppBar title={tMarket('title')} />
         <View className="flex-1 px-5 pt-4">
@@ -68,6 +63,6 @@ export default function RealEstateScreen() {
           </SafeAreaScrollView>
         </View>
       </SafeAreaView>
-    </View>
+    </BackgroundWrapper>
   );
 }

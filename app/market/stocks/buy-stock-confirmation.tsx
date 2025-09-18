@@ -1,6 +1,7 @@
 import background from '@/assets/images/background-3.png';
 import WarningIcon from '@/assets/svg/warning.svg';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
+import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import Button from '@/components/common/Button';
 import InformationList from '@/components/common/InformationLine/InformationList';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
@@ -11,11 +12,11 @@ import { STOCK_CONFIRMATION_INFORMATION_LINES } from '@/constants/stocks';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useBalance } from '@/lib/store';
 import { formatUsdValue } from '@/utils/format';
-import { getInformationLines } from '@/utils/market';
+import { getStockInformationLines } from '@/utils/market';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ImageBackground, View } from 'react-native';
+import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function BuyStockTokensConfirmationScreen() {
@@ -45,7 +46,7 @@ export default function BuyStockTokensConfirmationScreen() {
   }, [parsedTotalValue, transactionFee]);
 
   const tokenInformationLines = useMemo(() => {
-    return getInformationLines(
+    return getStockInformationLines(
       id as string,
       name as string,
       ticker as string,
@@ -79,18 +80,12 @@ export default function BuyStockTokensConfirmationScreen() {
   }, [confirmationTitleText, total]);
 
   return (
-    <View className="flex-1 bg-cod-gray">
-      <ImageBackground
-        source={background}
-        className="absolute inset-0"
-        resizeMode="cover"
-        style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
-      />
+    <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
         <PrimaryAppBar title={tMarket('buyStock')} />
         <SafeAreaScrollView contentContainerClassName="gap-y-8" className="flex-1 flex-col px-7 pt-4">
           <View
-            className="mb-2 w-full flex-col space-y-5 rounded-2xl p-3"
+            className="my-2 w-full flex-col space-y-5 rounded-2xl p-3"
             style={[{ backgroundColor: translucentShadowColor }, cardShadow]}
           >
             <InformationList lines={tokenInformationLines} />
@@ -101,6 +96,6 @@ export default function BuyStockTokensConfirmationScreen() {
           <Button className="py-5" title={tMarket('confirmPurchase')} onPress={handleBuyTokensOnPress} />
         </View>
       </SafeAreaView>
-    </View>
+    </BackgroundWrapper>
   );
 }

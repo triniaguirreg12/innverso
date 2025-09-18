@@ -1,9 +1,10 @@
 import cn from 'classnames';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity } from 'react-native';
 
 export enum PortfolioInfoTab {
   ACTIONS = 'actions',
-  REAL_ESTATE = 'realEstate'
+  REAL_ESTATE = 'realEstate',
+  CRYPTO = 'crypto'
 }
 
 interface PortfolioTabProps {

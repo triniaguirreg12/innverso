@@ -10,28 +10,7 @@ import NikeIcon from '@/assets/svg/equities/nike.svg';
 import NvidiaIcon from '@/assets/svg/equities/nvidia.svg';
 import TeslaIcon from '@/assets/svg/equities/tesla.svg';
 import { Action } from '@/lib/types/actions';
-
-import { createAction } from './utils';
-
-export enum TimePeriodType {
-  LAST_DAY = 'lastDay',
-  LAST_3_DAYS = 'last3Days',
-  LAST_WEEK = 'lastWeek',
-  LAST_MONTH = 'lastMonth',
-  LAST_6_MONTHS = 'last6Months',
-  LAST_YEAR = 'lastYear'
-}
-
-export const TIME_PERIODS = [
-  { id: '24H', label: '24H', type: TimePeriodType.LAST_DAY },
-  { id: '3D', label: '3D', type: TimePeriodType.LAST_3_DAYS },
-  { id: '1W', label: '1W', type: TimePeriodType.LAST_WEEK },
-  { id: '1M', label: '1M', type: TimePeriodType.LAST_MONTH },
-  { id: '6M', label: '6M', type: TimePeriodType.LAST_6_MONTHS },
-  { id: '1Y', label: '1Y', type: TimePeriodType.LAST_YEAR }
-];
-
-export const STARTING_TIMESTAMP = 1715328000;
+import { createAction } from '@/utils/market';
 
 export const ACTIONS: Action[] = [
   createAction(238.15, {

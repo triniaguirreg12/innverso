@@ -86,3 +86,5 @@ export const cardShadow = Platform.select({
   },
   android: { elevation: 8 }
 });
+
+export const ConfettiColors = ['#FFFAEB', '#FEF0C7', '#FEDF89', '#FEC84B', '#EDEFF1'];
