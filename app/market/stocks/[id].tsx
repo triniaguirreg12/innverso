@@ -1,13 +1,14 @@
 import background from '@/assets/images/background-1.png';
 import ActionDetails from '@/components/business/ActionDetails';
 import PrimaryAppBar from '@/components/common/AppBar/PrimaryAppBar';
+import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { TAB_BAR_HEIGHT } from '@/constants/dimensions';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ImageBackground, View } from 'react-native';
+import { ImageBackground } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function ActionsDetailScreen() {
@@ -16,7 +17,7 @@ export default function ActionsDetailScreen() {
   const { id } = useLocalSearchParams();
   const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
   return (
-    <View className="flex-1 bg-cod-gray">
+    <BackgroundWrapper background={background}>
       <ImageBackground
         source={background}
         className="absolute inset-0"
@@ -32,6 +33,6 @@ export default function ActionsDetailScreen() {
           <ActionDetails id={id as string} setScrollable={setScrollable} />
         </SafeAreaScrollView>
       </SafeAreaView>
-    </View>
+    </BackgroundWrapper>
   );
 }

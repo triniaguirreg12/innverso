@@ -12,6 +12,18 @@ export const STOCK_INFORMATION_LINES: StockInformationLineConfig[] = [
 
 export const STOCK_CONFIRMATION_INFORMATION_LINES: StockInformationLineConfig[] = [
   {
+    label: 'productNameTitle',
+    value: 'productName',
+    valueColor: 'neutral-900',
+    getParams: data => ({ productName: data.name })
+  },
+  {
+    label: 'symbol',
+    value: 'productSymbol',
+    valueColor: 'neutral-900',
+    getParams: data => ({ symbol: data.ticker })
+  },
+  {
     label: 'tokens',
     value: 'tokenQuantity',
     valueColor: 'neutral-900',

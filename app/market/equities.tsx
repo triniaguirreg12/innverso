@@ -1,8 +1,9 @@
-import homeBackground from '@/assets/images/background-2.png';
+import background from '@/assets/images/background-2.png';
 import SearchIcon from '@/assets/svg/search.svg';
 import { getColumnsForMarketEquities } from '@/components/business/Market/MarketEquitiesColumns';
 import StockSummarySection from '@/components/business/Market/StockSummarySection';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
+import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import { BaseInput } from '@/components/common/Input/BaseInput';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { ComponentColors } from '@/constants/Colors';
@@ -63,13 +64,7 @@ export default function EquitiesScreen() {
   }, [currentData?.data, searchQuery]);
 
   return (
-    <View className="flex-1 bg-cod-gray">
-      <ImageBackground
-        source={homeBackground}
-        className="absolute inset-0"
-        resizeMode="cover"
-        style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
-      />
+    <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
         <PrimaryAppBar title={tPortfolio('marketTitle')} />
         <View className="flex-1 px-5 pt-4">
@@ -94,6 +89,6 @@ export default function EquitiesScreen() {
           </SafeAreaScrollView>
         </View>
       </SafeAreaView>
-    </View>
+    </BackgroundWrapper>
   );
 }

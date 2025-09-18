@@ -1,4 +1,5 @@
-import homeBackground from '@/assets/images/background-1.png';
+import background from '@/assets/images/background-1.png';
+import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import Button from '@/components/common/Button';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
@@ -20,13 +21,7 @@ export default function PurchaseConfirmationScreen() {
   }, []);
 
   return (
-    <View className="flex-1 bg-cod-gray">
-      <ImageBackground
-        source={homeBackground}
-        className="absolute inset-0"
-        resizeMode="cover"
-        style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
-      />
+    <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
         <View className="flex-1 items-center justify-center gap-y-6 px-7">
           <LottieView
@@ -44,6 +39,6 @@ export default function PurchaseConfirmationScreen() {
           <Button className="py-5" title={tMarket('backToHomeScreen')} onPress={handleGoBackToHomeScreen} />
         </View>
       </SafeAreaView>
-    </View>
+    </BackgroundWrapper>
   );
 }

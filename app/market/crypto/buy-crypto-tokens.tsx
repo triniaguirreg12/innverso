@@ -1,5 +1,6 @@
 import background from '@/assets/images/background-3.png';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
+import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import Button from '@/components/common/Button';
 import { CurrencyInput } from '@/components/common/CurrencyInput';
 import InformationList from '@/components/common/InformationLine/InformationList';
@@ -13,7 +14,7 @@ import { getCryptoInformationLines } from '@/utils/crypto';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ImageBackground, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function BuyCryptoTokensScreen() {
@@ -63,13 +64,7 @@ export default function BuyCryptoTokensScreen() {
   const currentBalance = useCurrentBalance();
 
   return (
-    <View className="flex-1 bg-cod-gray">
-      <ImageBackground
-        source={background}
-        className="absolute inset-0"
-        resizeMode="cover"
-        style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
-      />
+    <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
         <PrimaryAppBar title={tMarket('buyStock')} />
         <SafeAreaScrollView contentContainerClassName="gap-y-5" className="flex-1 flex-col px-7 pt-4">
@@ -106,6 +101,6 @@ export default function BuyCryptoTokensScreen() {
           />
         </View>
       </SafeAreaView>
-    </View>
+    </BackgroundWrapper>
   );
 }
