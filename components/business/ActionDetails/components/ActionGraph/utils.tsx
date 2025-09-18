@@ -22,6 +22,7 @@ export const getDateToUse = (selectedPeriod: TimePeriodType, items: { date: Date
 };
 
 export const pointerLabelComponent =
+  // eslint-disable-next-line react/display-name
   (selectedPeriod: TimePeriodType) => (items: { date: Date; value: number }[]) => {
     const dateToUse = getDateToUse(selectedPeriod, items);
 
