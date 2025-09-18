@@ -32,7 +32,13 @@ export default function PortfolioMain() {
   const onRowTap = (row: RealEstateData | ActionsData) => {
     if (activeTab === PortfolioInfoTab.REAL_ESTATE) return;
 
-    router.push(Screens.ACTIONS_DETAILS.replace('[id]', row.id.toString()) as RelativePathString);
+    router.push({
+      pathname: Screens.ACTIONS_DETAILS,
+      params: {
+        id: row.id.toString(),
+        title: tPortfolio('title')
+      }
+    });
   };
 
   return (

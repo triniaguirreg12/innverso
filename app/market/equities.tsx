@@ -12,7 +12,6 @@ import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useStocks } from '@/lib/api/stocks';
 import { StockMarketData } from '@/lib/types/market';
 import { transformStocksToActionsData } from '@/utils/stock';
-import { RelativePathString } from 'expo-router';
 import { router } from 'expo-router';
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -21,6 +20,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function EquitiesScreen() {
   const { t: tPortfolio } = useTranslation(TRANSLATIONS_NAMESPACES.PORTFOLIO);
+  const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
   const [searchQuery, setSearchQuery] = useState('');
   const { data: stocksData } = useStocks();
 
@@ -34,7 +34,13 @@ export default function EquitiesScreen() {
   }, [stocksData]);
 
   const onRowTap = (row: StockMarketData) => {
-    router.push(Screens.ACTIONS_DETAILS.replace('[id]', row.id) as RelativePathString);
+    router.push({
+      pathname: Screens.ACTIONS_DETAILS,
+      params: {
+        id: row.id,
+        title: tMarket('equitiesTitle')
+      }
+    });
   };
 
   const handleSearchDebounce = useCallback(
