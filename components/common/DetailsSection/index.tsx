@@ -1,5 +1,6 @@
 import Separator from '@/components/common/Separator';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { Action } from '@/lib/types/actions';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 

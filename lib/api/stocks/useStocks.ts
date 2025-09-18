@@ -1,10 +1,10 @@
-import { ACTIONS } from '@/components/business/ActionDetails/constants';
+import { FULL_ACTIONS } from '@/components/business/ActionDetails/constants';
 import { GetStockRequestVariables, GetStockResponse } from '@/lib/types/stocks';
 import type { ApiErrorResponse } from 'apisauce';
 import { createQuery } from 'react-query-kit';
 
 const MOCK_STOCKS: GetStockResponse = {
-  data: [...ACTIONS],
+  data: [...FULL_ACTIONS],
   pagination: {
     limit: 10,
     offset: 0,

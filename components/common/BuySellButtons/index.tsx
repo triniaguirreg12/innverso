@@ -1,6 +1,7 @@
 import Button from '@/components/common/Button';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { Action } from '@/lib/types/actions';
 import { router } from 'expo-router';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';

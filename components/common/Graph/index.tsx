@@ -1,11 +1,10 @@
 import { ComponentColors } from '@/constants/Colors';
+import { HistoricalData, HistoricalDataValue } from '@/lib/types/actions';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { LineChart } from 'react-native-gifted-charts';
 
 import { MAX_VALUE_OFFSET_MULTIPLIER } from './constants';
-import { HistoricalData, HistoricalDataValue } from './types';
-import { pointerLabelComponent } from './utils';
 
 export interface GraphProps<T> {
   setHistoricalSelectedDataValue: (data: HistoricalDataValue | null) => void;

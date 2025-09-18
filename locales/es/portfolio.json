@@ -14,7 +14,7 @@
   "equitiesTitle": "Acciones",
   "marketTitle": "Mercado",
   "symbol": "Símbolo",
-  "usdPrice": "Precio en USD",
+  "usdPrice": "Precio USD",
   "variation": "Variación",
   "marketCapTitle": "Market Cap.",
   "marketCap": "{{marketCap}} BUS$",

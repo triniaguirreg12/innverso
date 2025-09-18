@@ -1,31 +1,8 @@
 import { SvgProps } from 'react-native-svg';
 
+import { ActionsData, PropertyStatus, RealEstateData } from '@/lib/types/market';
+
 import { PortfolioInfoTab } from './components/PortfolioTabs/components/PortfolioTab';
-
-export enum PropertyStatus {
-  HOLDING = 'holding',
-  FINANCED = 'financed'
-}
-
-export type RealEstateData = {
-  id: number;
-  name: string;
-  fractions: number;
-  expectedReturn: number;
-  totalInvested: number;
-  status: PropertyStatus;
-  className?: string;
-};
-
-export type ActionsData = {
-  id: number;
-  name: string;
-  quantity: number;
-  yieldPercentage: number;
-  yieldValue: number;
-  totalInvested: number;
-  className?: string;
-};
 
 export type StockMarketData = {
   id: string;
@@ -45,7 +22,6 @@ export type CryptoMarketData = {
   volume24h: number;
   icon: React.FC<SvgProps>;
 };
-
 export type PortfolioData =
   | {
       type: PortfolioInfoTab.REAL_ESTATE;

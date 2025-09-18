@@ -1,4 +1,4 @@
-import { ActionsData, StockMarketData } from '@/components/business/PortfolioMain/constants';
+import { StockMarketData } from '@/lib/types/market';
 import { StockDetails, StockItemPropsData } from '@/lib/types/stocks';
 import { TFunction } from 'i18next';
 
@@ -34,7 +34,8 @@ export function transformStocksToActionsData(stocks: StockItemPropsData[]): Stoc
       displayName: `${stock.name} \n(${stock.ticker})`,
       lastPrice: stock.lastPrice,
       intradayVariation: stock.intradayVariation,
-      marketCap: stock.marketCap
+      marketCap: stock.marketCap,
+      historicalPrices: stock.historicalPrices
     };
   });
 }

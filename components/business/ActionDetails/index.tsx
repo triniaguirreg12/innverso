@@ -5,12 +5,12 @@ import { pointerLabelComponent } from '@/components/common/Graph/utils';
 import GraphTimePeriods from '@/components/common/GraphTimePeriods';
 import TitleSection from '@/components/common/TitleSection';
 import { Screens } from '@/constants/screens';
+import { Action, HistoricalDataValue } from '@/lib/types/actions';
 import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
 import { ACTION_DETAILS_SECTIONS } from './components/ActionDetailsSection/constants';
-import { ACTIONS, TIME_PERIODS, TimePeriodType } from './constants';
-import { HistoricalDataValue } from './types';
+import { FULL_ACTIONS, TIME_PERIODS, TimePeriodType } from './constants';
 import { getPercentageAndDifferencePerValue } from './utils';
 
 export default function ActionDetails({
@@ -25,8 +25,8 @@ export default function ActionDetails({
     null
   );
 
-  const action = useMemo(() => {
-    return ACTIONS.find(action => action.id === id);
+  const action: Action | undefined = useMemo(() => {
+    return FULL_ACTIONS.find(action => action.id === id);
   }, [id]);
 
   const historicalPrices = useMemo(
