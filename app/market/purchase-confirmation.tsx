@@ -1,11 +1,10 @@
 import homeBackground from '@/assets/images/background-1.png';
-import DoubleCheckIcon from '@/assets/svg/double-check.svg';
 import Button from '@/components/common/Button';
-import { ComponentColors } from '@/constants/Colors';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { router, useLocalSearchParams } from 'expo-router';
-import React, { useCallback, useMemo } from 'react';
+import LottieView from 'lottie-react-native';
+import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ImageBackground, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -21,7 +20,7 @@ export default function PurchaseConfirmationScreen() {
   }, []);
 
   return (
-    <View className="bg-cod-gray flex-1">
+    <View className="flex-1 bg-cod-gray">
       <ImageBackground
         source={homeBackground}
         className="absolute inset-0"
@@ -30,7 +29,12 @@ export default function PurchaseConfirmationScreen() {
       />
       <SafeAreaView className="flex-1 bg-transparent">
         <View className="flex-1 items-center justify-center gap-y-6 px-7">
-          <DoubleCheckIcon color={ComponentColors.secondary[500]} />
+          <LottieView
+            source={require('@/assets/lotties/success.json')}
+            autoPlay
+            loop={false}
+            style={{ width: 200, height: 200 }}
+          />
           <Text className="text-center text-2xl font-medium text-primary-50">{confirmationTitleText}</Text>
           <Text className="text-center text-lg font-normal text-primary-50">
             {confirmationDescriptionText}
