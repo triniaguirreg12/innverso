@@ -1,4 +1,3 @@
-import { StockItemPropsData } from '@/lib/types/stocks';
 import { SvgProps } from 'react-native-svg';
 
 export type HistoricalDataValue = {

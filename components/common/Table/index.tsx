@@ -42,9 +42,7 @@ export default function Table<TData>({
       <Separator className="mb-2" />
       <View className={cn('w-full flex-1 flex-col', rowsContainerClassName)}>
         {data.map((row, index) => {
-          const rowKeys = Object.keys(row as object).filter(key =>
-            columns.some(column => column.accessorKey === key)
-          );
+          const rowKeys = columns.map(column => column.accessorKey).filter(key => key in (row as object));
 
           const Container = onRowTap ? TouchableOpacity : View;
           return (
