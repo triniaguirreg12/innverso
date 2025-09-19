@@ -13,7 +13,7 @@ export interface GetRealEstate {
     fractionValue: number;
     investedPercentage: number;
     expectedYearlyRate: number;
-    image: string;
+    images: string[];
     expectedTimeToFinish: number;
     bedrooms: number;
     parkingSpaces: number;
@@ -52,7 +52,7 @@ export interface RealEstateItemPropsData {
   fractionValue: number;
   investedPercentage: number;
   expectedYearlyRate: number;
-  image: string;
+  images: string[];
   expectedTimeToFinish: number;
   bedrooms: number;
   parkingSpaces: number;
