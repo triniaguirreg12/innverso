@@ -6,8 +6,10 @@ const MOCK_REAL_STATE: GetRealEstateResponse = {
   data: [
     {
       id: '1',
-      image:
+      images: [
         'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?crop=entropy&cs=tinysrgb&w=600&h=400',
+        'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?crop=entropy&cs=tinysrgb&w=600&h=400'
+      ],
       name: 'Ridgeview Residences',
       builderName: 'Horizon Builders',
       builderYearsOfExperience: 12,
@@ -27,8 +29,10 @@ const MOCK_REAL_STATE: GetRealEstateResponse = {
     },
     {
       id: '2',
-      image:
-        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?crop=entropy&cs=tinysrgb&w=600&h=400',
+      images: [
+        'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?crop=entropy&cs=tinysrgb&w=600&h=400',
+        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?crop=entropy&cs=tinysrgb&w=600&h=400'
+      ],
       name: 'Seaside Villas',
       builderName: 'BlueWave Constructions',
       builderYearsOfExperience: 20,
@@ -48,8 +52,10 @@ const MOCK_REAL_STATE: GetRealEstateResponse = {
     },
     {
       id: '3',
-      image:
+      images: [
         'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?crop=entropy&cs=tinysrgb&w=600&h=400',
+        'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?crop=entropy&cs=tinysrgb&w=600&h=400'
+      ],
       name: 'Urban Heights Apartments',
       builderName: 'MetroBuild Inc.',
       builderYearsOfExperience: 8,
@@ -69,8 +75,10 @@ const MOCK_REAL_STATE: GetRealEstateResponse = {
     },
     {
       id: '4',
-      image:
+      images: [
         'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?crop=entropy&cs=tinysrgb&w=600&h=400',
+        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?crop=entropy&cs=tinysrgb&w=600&h=400'
+      ],
       name: 'GreenField Estates',
       builderName: 'EcoHome Developers',
       builderYearsOfExperience: 15,
@@ -90,8 +98,10 @@ const MOCK_REAL_STATE: GetRealEstateResponse = {
     },
     {
       id: '5',
-      image:
+      images: [
         'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?crop=entropy&cs=tinysrgb&w=600&h=400',
+        'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?crop=entropy&cs=tinysrgb&w=600&h=400'
+      ],
       name: 'Lakeside Meadows',
       builderName: 'Tranquil Living Co.',
       builderYearsOfExperience: 5,

@@ -27,7 +27,7 @@ export default function RealEstateItem({ data, onPress }: RealEstateItemProps) {
     >
       <View className="mr-2 h-36 w-32 overflow-hidden" style={{ height: imageHeight }}>
         <Image
-          source={{ uri: data.image }}
+          source={{ uri: data.images[0] }}
           style={{
             height: '100%',
             width: '100%',

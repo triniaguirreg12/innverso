@@ -1,6 +1,7 @@
 import Hourglass from '@/assets/svg/hourglass.svg';
 import Tick from '@/assets/svg/tick.svg';
 import UpAndDownSorting from '@/assets/svg/up-and-down-sorting.svg';
+import ProfitTag from '@/components/common/ProfitTag';
 import { ColumnDef } from '@/components/common/Table/types';
 import { ComponentColors } from '@/constants/Colors';
 import { dSize } from '@/constants/dimensions';
@@ -68,8 +69,8 @@ const getActionsColumns = (
       header: () => (
         <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('yieldPercentage')}</Text>
       ),
-      cell: (row: RealEstateData | ActionsData | CryptoData, cellClassName: string) => (
-        <Text className={cellClassName}>{formatPercentageValue((row as ActionsData).yieldPercentage)}</Text>
+      cell: (row: RealEstateData | ActionsData | CryptoData) => (
+        <ProfitTag outlined profit={(row as ActionsData).yieldPercentage} />
       ),
       columnClassName: 'items-end justify-center'
     }

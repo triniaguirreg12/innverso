@@ -3,13 +3,13 @@ import PropertyAmenitiesList from '@/components/business/Market/PropertyAmenitie
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import Button from '@/components/common/Button';
+import ImageCarousel from '@/components/common/ImageCarousel';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { ComponentColors } from '@/constants/Colors';
-import { dSizeX0_75, dSizeX0_375, dSizeX12_5 } from '@/constants/dimensions';
+import { dSize, dSizeX0_75, dSizeX0_375, dSizeX12_5, dSizeX16 } from '@/constants/dimensions';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useSelectedRealEstate } from '@/lib/api/realState/useSelectedRealEstate';
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -41,18 +41,7 @@ export default function RealEstateDetailsScreen() {
         <PrimaryAppBar title={tMarket('realEstateDetails')} />
         <SafeAreaScrollView contentContainerClassName="px-10 pt-4">
           <View className="space-y-6">
-            <View className="h-64 overflow-hidden">
-              <Image
-                source={{ uri: realEstate.image }}
-                style={{
-                  height: '100%',
-                  width: '100%',
-                  backgroundColor: ComponentColors.backgroundGrey
-                }}
-                contentFit="cover"
-              />
-            </View>
-
+            <ImageCarousel images={realEstate.images} height={dSizeX16} />
             <View className="mt-4 flex-col justify-between gap-y-4">
               <Text className="text-base font-medium text-primary-50">{realEstate.name}</Text>
               <PropertyAmenitiesList property={realEstate} />
