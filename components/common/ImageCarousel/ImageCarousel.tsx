@@ -1,4 +1,11 @@
 import { ComponentColors } from '@/constants/Colors';
+import {
+  DOT_MIDDLE_WIDTH,
+  DOT_START_WIDTH,
+  OPACITY_ACTIVE,
+  SCROLL_DECELERATION_RATE,
+  SCROLL_EVENT_THROTTLE
+} from '@/constants/carousel';
 import { Image } from 'expo-image';
 import React, { useRef, useState } from 'react';
 import { Animated, Dimensions, ScrollView, TouchableOpacity, View } from 'react-native';
@@ -41,6 +48,7 @@ export default function ImageCarousel({ images, height = 256 }: ImageCarouselPro
     setCarouselWidth(width);
   };
 
+  const contentContainerStyle = { width: carouselWidth * images.length };
   if (!images || images.length === 0) {
     return (
       <View className="space-y-2">
@@ -61,9 +69,9 @@ export default function ImageCarousel({ images, height = 256 }: ImageCarouselPro
           showsHorizontalScrollIndicator={false}
           onScroll={handleScroll}
           onMomentumScrollEnd={handleMomentumScrollEnd}
-          scrollEventThrottle={8}
-          contentContainerStyle={{ width: carouselWidth * images.length }}
-          decelerationRate={0.98}
+          scrollEventThrottle={SCROLL_EVENT_THROTTLE}
+          contentContainerStyle={contentContainerStyle}
+          decelerationRate={SCROLL_DECELERATION_RATE}
           snapToInterval={carouselWidth}
           snapToAlignment="start"
           bounces={false}
@@ -96,7 +104,7 @@ export default function ImageCarousel({ images, height = 256 }: ImageCarouselPro
 
             const dotWidth = scrollX.interpolate({
               inputRange,
-              outputRange: [8, 12, 8],
+              outputRange: [DOT_START_WIDTH, DOT_MIDDLE_WIDTH, DOT_START_WIDTH],
               extrapolate: 'clamp'
             });
 
@@ -115,7 +123,7 @@ export default function ImageCarousel({ images, height = 256 }: ImageCarouselPro
                 key={index}
                 onPress={() => goToSlide(index)}
                 className="p-1"
-                activeOpacity={0.7}
+                activeOpacity={OPACITY_ACTIVE}
               >
                 <Animated.View
                   className="h-2 rounded-full"
