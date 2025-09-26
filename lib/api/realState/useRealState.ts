@@ -8,6 +8,8 @@ const MOCK_REAL_STATE: GetRealEstateResponse = {
       id: '1',
       images: [
         'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?crop=entropy&cs=tinysrgb&w=600&h=400',
+        'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?crop=entropy&cs=tinysrgb&w=600&h=400',
+        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?crop=entropy&cs=tinysrgb&w=600&h=400',
         'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?crop=entropy&cs=tinysrgb&w=600&h=400'
       ],
       name: 'Ridgeview Residences',
