@@ -1,6 +1,7 @@
+import { ComponentColors } from '@/constants/Colors';
 import { Image } from 'expo-image';
-import React, { useState } from 'react';
-import { Dimensions, ScrollView, TouchableOpacity, View } from 'react-native';
+import React, { useRef, useState } from 'react';
+import { Animated, Dimensions, ScrollView, TouchableOpacity, View } from 'react-native';
 
 interface ImageCarouselProps {
   images: string[];
@@ -9,25 +10,35 @@ interface ImageCarouselProps {
 
 const { width: screenWidth } = Dimensions.get('window');
 
+const AnimatedScrollView = Animated.createAnimatedComponent(ScrollView);
+
 export default function ImageCarousel({ images, height = 256 }: ImageCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const scrollViewRef = React.useRef<ScrollView>(null);
+  const [carouselWidth, setCarouselWidth] = useState(screenWidth);
+  const scrollX = useRef(new Animated.Value(0)).current;
+  const scrollViewRef = useRef<ScrollView>(null);
 
   const goToSlide = (index: number) => {
     if (index < 0 || index >= images.length) return;
-    const containerWidth = screenWidth;
-    const targetX = index * containerWidth;
+    const targetX = index * carouselWidth;
     scrollViewRef.current?.scrollTo({ x: targetX, animated: true });
-    setCurrentIndex(index);
   };
 
-  const handleScroll = (event: any) => {
-    const containerWidth = screenWidth;
+  const handleScroll = Animated.event([{ nativeEvent: { contentOffset: { x: scrollX } } }], {
+    useNativeDriver: false
+  });
+
+  const handleMomentumScrollEnd = (event: any) => {
     const contentOffsetX = event.nativeEvent.contentOffset.x;
-    const index = Math.round(contentOffsetX / containerWidth);
+    const index = Math.round(contentOffsetX / carouselWidth);
     if (index !== currentIndex && index >= 0 && index < images.length) {
       setCurrentIndex(index);
     }
+  };
+
+  const onLayout = (event: any) => {
+    const { width } = event.nativeEvent.layout;
+    setCarouselWidth(width);
   };
 
   if (!images || images.length === 0) {
@@ -42,21 +53,26 @@ export default function ImageCarousel({ images, height = 256 }: ImageCarouselPro
 
   return (
     <View className="w-full flex-col gap-y-3">
-      <View className="w-full overflow-hidden rounded-lg" style={{ height }}>
-        <ScrollView
+      <View className="w-full overflow-hidden rounded-lg" style={{ height }} onLayout={onLayout}>
+        <AnimatedScrollView
           ref={scrollViewRef}
           horizontal
           pagingEnabled
           showsHorizontalScrollIndicator={false}
-          onMomentumScrollEnd={handleScroll}
-          scrollEventThrottle={16}
-          contentContainerStyle={{ width: screenWidth * images.length }}
-          decelerationRate="fast"
-          snapToInterval={screenWidth}
+          onScroll={handleScroll}
+          onMomentumScrollEnd={handleMomentumScrollEnd}
+          scrollEventThrottle={8}
+          contentContainerStyle={{ width: carouselWidth * images.length }}
+          decelerationRate={0.98}
+          snapToInterval={carouselWidth}
           snapToAlignment="start"
+          bounces={false}
+          overScrollMode="never"
+          scrollEnabled={true}
+          directionalLockEnabled={true}
         >
           {images.map((imageUri, index) => (
-            <View key={index} style={{ width: screenWidth }}>
+            <View key={index} style={{ width: carouselWidth }}>
               <Image
                 source={{ uri: imageUri }}
                 className="w-full"
@@ -67,20 +83,50 @@ export default function ImageCarousel({ images, height = 256 }: ImageCarouselPro
               />
             </View>
           ))}
-        </ScrollView>
+        </AnimatedScrollView>
       </View>
-
       {images.length > 1 && (
         <View className="flex-row justify-center space-x-2">
-          {images.map((_, index) => (
-            <TouchableOpacity key={index} onPress={() => goToSlide(index)} className="p-1">
-              <View
-                className={`h-2 rounded-full ${
-                  index === currentIndex ? 'w-3 bg-primary-500' : 'w-2 bg-primary-100'
-                }`}
-              />
-            </TouchableOpacity>
-          ))}
+          {images.map((_, index) => {
+            const inputRange = [
+              (index - 1) * carouselWidth,
+              index * carouselWidth,
+              (index + 1) * carouselWidth
+            ];
+
+            const dotWidth = scrollX.interpolate({
+              inputRange,
+              outputRange: [8, 12, 8],
+              extrapolate: 'clamp'
+            });
+
+            const backgroundColor = scrollX.interpolate({
+              inputRange,
+              outputRange: [
+                ComponentColors.primary[100],
+                ComponentColors.primary[500],
+                ComponentColors.primary[100]
+              ],
+              extrapolate: 'clamp'
+            });
+
+            return (
+              <TouchableOpacity
+                key={index}
+                onPress={() => goToSlide(index)}
+                className="p-1"
+                activeOpacity={0.7}
+              >
+                <Animated.View
+                  className="h-2 rounded-full"
+                  style={{
+                    width: dotWidth,
+                    backgroundColor
+                  }}
+                />
+              </TouchableOpacity>
+            );
+          })}
         </View>
       )}
     </View>
