@@ -40,3 +40,4 @@ yarn-error.*
 prettier.config.cjs
 .eslintrc.cjs
 .prettierignore
+.env

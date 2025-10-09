@@ -19,5 +19,6 @@
   "variation": "Variación",
   "marketCapTitle": "Market Cap.",
   "marketCap": "{{marketCap}} BUS$",
-  "searchPlaceholder": "Buscar por título o empresa"
+  "searchPlaceholder": "Buscar por título",
+  "loadingStocks": "Cargando acciones..."
 }

@@ -1,7 +1,14 @@
 import { FULL_ACTIONS } from '@/components/business/ActionDetails/constants';
-import { GetStockRequestVariables, GetStockResponse } from '@/lib/types/stocks';
+import { getStocksByTickers } from '@/lib/services/stocks';
+import {
+  GetStockResponse,
+  GetStocksByTickersRequestVariables,
+  GetStocksByTickersResponse
+} from '@/lib/types/stocks';
 import type { ApiErrorResponse } from 'apisauce';
 import { createQuery } from 'react-query-kit';
+
+import { handleServerResponse } from '../handleServerResponse';
 
 const MOCK_STOCKS: GetStockResponse = {
   data: [...FULL_ACTIONS],
@@ -16,10 +23,10 @@ const MOCK_STOCKS: GetStockResponse = {
 };
 
 export const useStocks = createQuery<
-  GetStockResponse | undefined,
-  GetStockRequestVariables,
-  ApiErrorResponse<GetStockResponse>
+  GetStocksByTickersResponse | undefined,
+  GetStocksByTickersRequestVariables,
+  ApiErrorResponse<GetStocksByTickersResponse>
 >({
-  queryKey: ['/stocks'],
-  fetcher: async () => MOCK_STOCKS
+  queryKey: ['/stocks-obtainer'],
+  fetcher: variables => getStocksByTickers(variables)
 });
