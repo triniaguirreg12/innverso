@@ -23,7 +23,12 @@ export const getColumnsForMarketEquities = (tPortfolio: TFunction): ColumnDef<St
       header: () => (
         <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('variation')}</Text>
       ),
-      cell: (row: StockMarketData) => <TableActionGraph historicalPrices={row.historicalPrices[0]} />
+      cell: (row: StockMarketData) => (
+        <TableActionGraph
+          historicalPrices={row.historicalPrices[0]}
+          intradayVariation={row.intradayVariation}
+        />
+      )
     },
     {
       accessorKey: 'lastPrice',

@@ -11,7 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 export default function ActionsDetailScreen() {
   const [scrollable, setScrollable] = useState(true);
 
-  const { id, title } = useLocalSearchParams();
+  const { id, ticker, title } = useLocalSearchParams();
   return (
     <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1">
@@ -21,7 +21,7 @@ export default function ActionsDetailScreen() {
           contentContainerStyle={{ paddingBottom: TAB_BAR_HEIGHT }}
           scrollable={scrollable}
         >
-          <ActionDetails id={id as string} setScrollable={setScrollable} />
+          <ActionDetails id={id as string} ticker={ticker as string} setScrollable={setScrollable} />
         </SafeAreaScrollView>
       </SafeAreaView>
     </BackgroundWrapper>

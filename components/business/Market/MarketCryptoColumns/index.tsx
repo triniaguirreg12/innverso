@@ -28,7 +28,12 @@ export const getColumnsForMarketCrypto = (tPortfolio: TFunction): ColumnDef<Cryp
       header: () => (
         <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('variation')}</Text>
       ),
-      cell: (row: CryptoMarketData) => <TableActionGraph historicalPrices={row.historicalPrices[0]} />
+      cell: (row: CryptoMarketData) => (
+        <TableActionGraph
+          historicalPrices={row.historicalPrices[0]}
+          intradayVariation={row.intradayVariation}
+        />
+      )
     },
     {
       accessorKey: 'lastPrice',

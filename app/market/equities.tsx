@@ -1,5 +1,6 @@
 import background from '@/assets/images/background-2.png';
 import SearchIcon from '@/assets/svg/search.svg';
+import EmptyEquitiyStatus from '@/components/business/Market/EmptyEquitiyStatus';
 import { getColumnsForMarketEquities } from '@/components/business/Market/MarketEquitiesColumns';
 import StockSummarySection from '@/components/business/Market/StockSummarySection';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
@@ -27,12 +28,18 @@ export default function EquitiesScreen() {
   const [searchInput, setSearchInput] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
 
-  const { isLoading: isLoadingStocks, data: stocksData } = useStocks({
+  const {
+    isLoading: isLoadingStocks,
+    isFetching,
+    data: stocksData
+  } = useStocks({
     variables: {
       tickers: DEFAULT_STOCK_TICKERS,
       search: debouncedSearch
     }
   });
+
+  const isLoading = isLoadingStocks || isFetching;
 
   const columns = useMemo(() => getColumnsForMarketEquities(tPortfolio), [tPortfolio]);
 
@@ -44,10 +51,12 @@ export default function EquitiesScreen() {
   }, [stocksData]);
 
   const onRowTap = (row: StockMarketData) => {
+    const stock = stocksData?.data.find(s => s.id === row.id);
     router.push({
       pathname: Screens.ACTIONS_DETAILS,
       params: {
         id: row.id,
+        ticker: stock?.ticker || '',
         title: tMarket('equitiesTitle')
       }
     });
@@ -79,8 +88,12 @@ export default function EquitiesScreen() {
           </View>
 
           <SafeAreaScrollView className="flex-1">
-            <LoadingWrapper loading={isLoadingStocks}>
-              <StockSummarySection data={currentData.data} columns={columns} onRowTap={onRowTap} />
+            <LoadingWrapper loading={isLoading}>
+              {currentData.data.length > 0 ? (
+                <StockSummarySection data={currentData.data} columns={columns} onRowTap={onRowTap} />
+              ) : (
+                <EmptyEquitiyStatus />
+              )}
             </LoadingWrapper>
           </SafeAreaScrollView>
         </View>

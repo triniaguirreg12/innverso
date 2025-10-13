@@ -20,5 +20,6 @@
   "marketCapTitle": "Market Cap.",
   "marketCap": "{{marketCap}} BUS$",
   "searchPlaceholder": "Buscar por título",
-  "loadingStocks": "Cargando acciones..."
+  "noStocksFound": "No se encontraron acciones",
+  "tryDifferentSearch": "Intenta con una búsqueda diferente"
 }
