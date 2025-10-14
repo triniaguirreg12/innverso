@@ -6,10 +6,15 @@ import { LineChart } from 'react-native-gifted-charts';
 
 import { MAX_VALUE_OFFSET_MULTIPLIER } from './constants';
 
-export default function TableActionGraph({ historicalPrices }: { historicalPrices: HistoricalData }) {
+export default function TableActionGraph({
+  historicalPrices,
+  intradayVariation
+}: {
+  historicalPrices: HistoricalData;
+  intradayVariation: number;
+}) {
   const [width, setWidth] = useState(0);
   const [spacing, setSpacing] = useState(0);
-
   useEffect(() => {
     if (historicalPrices?.values.length) {
       setSpacing(width / historicalPrices?.values.length);
@@ -39,11 +44,7 @@ export default function TableActionGraph({ historicalPrices }: { historicalPrice
           historicalPrices?.maxPrice ? historicalPrices.maxPrice * MAX_VALUE_OFFSET_MULTIPLIER : undefined
         }
         hideRules
-        color={
-          historicalPrices?.closePrice > historicalPrices?.openPrice
-            ? ComponentColors.green[500]
-            : ComponentColors.red
-        }
+        color={intradayVariation > 0 ? ComponentColors.green[500] : ComponentColors.red}
         startOpacity={0.2}
         endOpacity={0.01}
         data={historicalPrices?.values.map(value => ({

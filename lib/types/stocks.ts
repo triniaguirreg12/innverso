@@ -43,12 +43,15 @@ export interface StockItemPropsData {
   id: string;
   ticker: string;
   name: string;
+  lastPrice: number;
+  lastYieldPercentage: number;
+  section: string;
+  subSection: string;
+  historicalPrices: HistoricalData[];
+  icon: FC<SvgProps>;
   activity: string;
   marketCap: number;
-  lastPrice: number;
   intradayVariation: number;
-  icon: FC<SvgProps>;
-  historicalPrices: HistoricalData[];
 }
 
 export interface StockProps {
@@ -73,4 +76,53 @@ export interface StockTransactionProps extends Action {
   totalValue: number;
   transactionFee: number;
   total: number;
+}
+
+export interface GetStocksByTickersRequestVariables {
+  tickers: string[];
+  search?: string;
+}
+
+export interface GetStocksByTickersResponse {
+  data: GetStock['data'];
+}
+
+export interface Candle {
+  openingPrice: number;
+  closingPrice: number;
+  highestPrice: number;
+  lowestPrice: number;
+  volumeInBar: number;
+  timestamp: string;
+}
+
+export interface Period {
+  lastPeriodUpdateAt: string;
+  highestPriceInPeriod: number;
+  lowestPriceInPeriod: number;
+  openingPriceOfPeriod: number;
+  closingPriceInPeriod: number;
+  volumeInPeriod: number;
+  graph: Candle[];
+}
+
+export interface StocksObtainerContract {
+  ticker: string;
+  conId: string;
+  name: string;
+  section: string;
+  group: string;
+  sectionGroup: string;
+  exchange: string;
+  currency: string;
+  lastPrice: number;
+  changePercentageSinceClosing: number;
+  lastPriceUpdatedAt: string;
+  history: {
+    periods: { [key: string]: Period };
+  };
+}
+
+export interface GetStocksInfoResponse {
+  stocks: StocksObtainerContract[];
 }

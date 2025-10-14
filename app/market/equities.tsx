@@ -6,9 +6,11 @@ import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import { BaseInput } from '@/components/common/Input/BaseInput';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
+import SkeletonTable from '@/components/common/Table/components/SkeletonTable';
 import { ComponentColors } from '@/constants/Colors';
 import { dSizeX1_25 } from '@/constants/dimensions';
 import { Screens } from '@/constants/screens';
+import { DEFAULT_STOCK_TICKERS, EQUITIES_TABLE_COLUMNS_TITLE } from '@/constants/stocks';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useStocks } from '@/lib/api/stocks';
 import { StockMarketData } from '@/lib/types/market';
@@ -22,8 +24,21 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 export default function EquitiesScreen() {
   const { t: tPortfolio } = useTranslation(TRANSLATIONS_NAMESPACES.PORTFOLIO);
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
-  const [searchQuery, setSearchQuery] = useState('');
-  const { data: stocksData } = useStocks();
+  const [searchInput, setSearchInput] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+
+  const {
+    isLoading: isLoadingStocks,
+    isFetching,
+    data: stocksData
+  } = useStocks({
+    variables: {
+      tickers: DEFAULT_STOCK_TICKERS,
+      search: debouncedSearch
+    }
+  });
+
+  const isLoading = isLoadingStocks || isFetching;
 
   const columns = useMemo(() => getColumnsForMarketEquities(tPortfolio), [tPortfolio]);
 
@@ -35,33 +50,20 @@ export default function EquitiesScreen() {
   }, [stocksData]);
 
   const onRowTap = (row: StockMarketData) => {
+    const stock = stocksData?.data.find(s => s.id === row.id);
     router.push({
       pathname: Screens.ACTIONS_DETAILS,
       params: {
         id: row.id,
+        ticker: stock?.ticker || '',
         title: tMarket('equitiesTitle')
       }
     });
   };
 
-  const handleSearchDebounce = useCallback(
-    (q: string) => {
-      setSearchQuery(q);
-    },
-    [currentData]
-  );
-
-  const filteredStocks = useMemo(() => {
-    if (!currentData?.data) return [];
-
-    if (!searchQuery.trim()) {
-      return currentData.data;
-    }
-
-    return currentData.data.filter(stock =>
-      stock.displayName.toLowerCase().includes(searchQuery.toLowerCase())
-    );
-  }, [currentData?.data, searchQuery]);
+  const handleSearchDebounce = useCallback((q: string) => {
+    setDebouncedSearch(q);
+  }, []);
 
   return (
     <BackgroundWrapper background={background}>
@@ -72,20 +74,24 @@ export default function EquitiesScreen() {
             <Text className="mb-4 text-xl font-medium text-primary-50">{tPortfolio('equitiesTitle')}</Text>
             <BaseInput
               className="py-2"
-              value={searchQuery}
-              onChangeText={setSearchQuery}
+              value={searchInput}
+              onChangeText={setSearchInput}
               hint={tPortfolio('searchPlaceholder')}
               prefixIcon={
                 <SearchIcon width={dSizeX1_25} height={dSizeX1_25} color={ComponentColors.inputIcon} />
               }
-              debounceDelay={200}
+              debounceDelay={500}
               debounceAction={handleSearchDebounce}
               debounceOnEmpty
             />
           </View>
 
           <SafeAreaScrollView className="flex-1">
-            <StockSummarySection data={filteredStocks} columns={columns} onRowTap={onRowTap} />
+            {isLoading ? (
+              <SkeletonTable rows={5} showHeaders={true} columnsTitles={EQUITIES_TABLE_COLUMNS_TITLE} />
+            ) : (
+              <StockSummarySection data={currentData.data} columns={columns} onRowTap={onRowTap} />
+            )}
           </SafeAreaScrollView>
         </View>
       </SafeAreaView>

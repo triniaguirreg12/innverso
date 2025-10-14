@@ -29,6 +29,7 @@ export const SplashVideo = ({ onFinish }: SplashVideoProps) => {
       allowsFullscreen={false}
       allowsPictureInPicture={false}
       contentFit="cover"
+      nativeControls={false}
     />
   );
 };

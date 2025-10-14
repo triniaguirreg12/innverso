@@ -17,6 +17,15 @@ export enum PropertyStatus {
   FINANCED = 'financed'
 }
 
+export enum InteractiveBrokerPeriod {
+  LAST_DAY = '24H',
+  LAST_3_DAYS = '3D',
+  LAST_WEEK = '1W',
+  LAST_MONTH = '1M',
+  LAST_6_MONTHS = '6M',
+  LAST_YEAR = '1Y'
+}
+
 export type RealEstateData = {
   id: number;
   name: string;

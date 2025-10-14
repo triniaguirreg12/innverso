@@ -1,6 +1,19 @@
 import { formatUsdValue } from '@/utils/format';
 import { StockInformationLineConfig } from '@/utils/market';
 
+export const DEFAULT_STOCK_TICKERS = [
+  'AAPL',
+  'MSFT',
+  'TSLA',
+  'NVDA',
+  'CSCO',
+  'AMZN',
+  'META',
+  'GOOG',
+  'NFLX',
+  'BABA'
+];
+
 export const STOCK_INFORMATION_LINES: StockInformationLineConfig[] = [
   {
     label: 'totalEstimatedValue',
@@ -48,3 +61,5 @@ export const STOCK_CONFIRMATION_INFORMATION_LINES: StockInformationLineConfig[] 
     getParams: data => (data.total ? { amount: formatUsdValue(data.total) } : null)
   }
 ];
+
+export const EQUITIES_TABLE_COLUMNS_TITLE = ['symbol', 'variation', 'usdPrice'];

@@ -19,5 +19,7 @@
   "variation": "Variación",
   "marketCapTitle": "Market Cap.",
   "marketCap": "{{marketCap}} BUS$",
-  "searchPlaceholder": "Buscar por título o empresa"
+  "searchPlaceholder": "Buscar por título",
+  "noStocksFound": "No se encontraron acciones",
+  "tryDifferentSearch": "Intenta con una búsqueda diferente"
 }
