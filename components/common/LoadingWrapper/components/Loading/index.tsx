@@ -1,4 +1,5 @@
 import SpinnerSvg from '@/assets/svg/spinner.svg';
+import { LOADING_SPINNER_OPTIONS } from '@/constants/loading';
 import { cx } from 'class-variance-authority';
 import { useEffect } from 'react';
 import { View } from 'react-native';
@@ -12,7 +13,11 @@ export default function Loading({ className }: LoadingProps) {
   const rotation = useSharedValue(0);
 
   useEffect(() => {
-    rotation.value = withRepeat(withTiming(360, { duration: 1000 }), -1, false);
+    rotation.value = withRepeat(
+      withTiming(LOADING_SPINNER_OPTIONS.rotation, { duration: LOADING_SPINNER_OPTIONS.duration }),
+      LOADING_SPINNER_OPTIONS.repeat,
+      LOADING_SPINNER_OPTIONS.reverse
+    );
   }, [rotation]);
 
   const animatedStyle = useAnimatedStyle(() => {

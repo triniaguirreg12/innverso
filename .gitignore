@@ -41,3 +41,5 @@ prettier.config.cjs
 .eslintrc.cjs
 .prettierignore
 .env
+
+.vscode/

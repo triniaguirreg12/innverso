@@ -1,17 +1,16 @@
 import background from '@/assets/images/background-2.png';
 import SearchIcon from '@/assets/svg/search.svg';
-import EmptyEquitiyStatus from '@/components/business/Market/EmptyEquitiyStatus';
 import { getColumnsForMarketEquities } from '@/components/business/Market/MarketEquitiesColumns';
 import StockSummarySection from '@/components/business/Market/StockSummarySection';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import { BaseInput } from '@/components/common/Input/BaseInput';
-import LoadingWrapper from '@/components/common/LoadingWrapper';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
+import SkeletonTable from '@/components/common/Table/components/SkeletonTable';
 import { ComponentColors } from '@/constants/Colors';
 import { dSizeX1_25 } from '@/constants/dimensions';
 import { Screens } from '@/constants/screens';
-import { DEFAULT_STOCK_TICKERS } from '@/constants/stocks';
+import { DEFAULT_STOCK_TICKERS, EQUITIES_TABLE_COLUMNS_TITLE } from '@/constants/stocks';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useStocks } from '@/lib/api/stocks';
 import { StockMarketData } from '@/lib/types/market';
@@ -88,13 +87,11 @@ export default function EquitiesScreen() {
           </View>
 
           <SafeAreaScrollView className="flex-1">
-            <LoadingWrapper loading={isLoading}>
-              {currentData.data.length > 0 ? (
-                <StockSummarySection data={currentData.data} columns={columns} onRowTap={onRowTap} />
-              ) : (
-                <EmptyEquitiyStatus />
-              )}
-            </LoadingWrapper>
+            {isLoading ? (
+              <SkeletonTable rows={5} showHeaders={true} columnsTitles={EQUITIES_TABLE_COLUMNS_TITLE} />
+            ) : (
+              <StockSummarySection data={currentData.data} columns={columns} onRowTap={onRowTap} />
+            )}
           </SafeAreaScrollView>
         </View>
       </SafeAreaView>

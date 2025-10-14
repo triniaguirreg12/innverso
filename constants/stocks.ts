@@ -61,3 +61,5 @@ export const STOCK_CONFIRMATION_INFORMATION_LINES: StockInformationLineConfig[] 
     getParams: data => (data.total ? { amount: formatUsdValue(data.total) } : null)
   }
 ];
+
+export const EQUITIES_TABLE_COLUMNS_TITLE = ['symbol', 'variation', 'usdPrice'];
