@@ -4,8 +4,6 @@ import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { LineChart } from 'react-native-gifted-charts';
 
-import { MAX_VALUE_OFFSET_MULTIPLIER } from './constants';
-
 export interface GraphProps<T> {
   setHistoricalSelectedDataValue: (data: HistoricalDataValue | null) => void;
   historicalPrices: HistoricalData | undefined;
