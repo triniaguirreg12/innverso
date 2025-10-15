@@ -21,6 +21,8 @@
     "**/*.d.ts",
     "nativewind-env.d.ts",
     "prettier.config.cjs",
-    ".eslintrc.cjs"
+    ".eslintrc.cjs",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts"
   ]
 }
