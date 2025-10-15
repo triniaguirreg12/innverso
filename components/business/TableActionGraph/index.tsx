@@ -4,8 +4,6 @@ import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { LineChart } from 'react-native-gifted-charts';
 
-import { MAX_VALUE_OFFSET_MULTIPLIER } from './constants';
-
 export default function TableActionGraph({
   historicalPrices,
   intradayVariation
@@ -40,9 +38,6 @@ export default function TableActionGraph({
         height={width / 4}
         spacing={spacing}
         hideYAxisText
-        maxValue={
-          historicalPrices?.maxPrice ? historicalPrices.maxPrice * MAX_VALUE_OFFSET_MULTIPLIER : undefined
-        }
         hideRules
         color={intradayVariation > 0 ? ComponentColors.green[500] : ComponentColors.red}
         startOpacity={0.2}
@@ -51,6 +46,8 @@ export default function TableActionGraph({
           value: value.price,
           date: new Date(value.timestamp * 1000)
         }))}
+        yAxisOffset={historicalPrices?.minPrice}
+        trimYAxisAtTop
       />
     </View>
   );
