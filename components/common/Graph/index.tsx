@@ -51,9 +51,6 @@ export default function Graph<T>({
         width={width}
         spacing={spacing}
         hideYAxisText
-        maxValue={
-          historicalPrices?.maxPrice ? historicalPrices.maxPrice * MAX_VALUE_OFFSET_MULTIPLIER : undefined
-        }
         animationDuration={1000}
         onDataChangeAnimationDuration={300}
         hideRules
@@ -90,6 +87,8 @@ export default function Graph<T>({
 
           setHistoricalSelectedDataValue(historicalPrices?.values[value.pointerIndex] || null);
         }}
+        yAxisOffset={historicalPrices?.minPrice}
+        trimYAxisAtTop
       />
     </View>
   );
