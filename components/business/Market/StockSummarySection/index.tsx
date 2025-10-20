@@ -4,8 +4,7 @@ import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { StockMarketData } from '@/lib/types/market';
 import { useTranslation } from 'react-i18next';
 
-import EmptyEquitiyStatus from '../../../common/Table/components/EmptyTableStatus';
-import EmptyTableStatus from '../../../common/Table/components/EmptyTableStatus';
+import EmptySearchComponent from '../../../common/Table/components/EmptyTableStatus';
 
 export interface StockSummarySectionProps {
   data: StockMarketData[];
@@ -18,6 +17,9 @@ export default function StockSummarySection({ data, columns, onRowTap }: StockSu
   return data.length > 0 ? (
     <Table tableClassName="mb-4" data={data} columns={columns} onRowTap={onRowTap} />
   ) : (
-    <EmptyTableStatus title={tPortfolio('noStocksFound')} description={tPortfolio('tryDifferentSearch')} />
+    <EmptySearchComponent
+      title={tPortfolio('noStocksFound')}
+      description={tPortfolio('tryDifferentSearch')}
+    />
   );
 }

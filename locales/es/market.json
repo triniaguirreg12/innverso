@@ -9,6 +9,8 @@
   "p2pTitle": "P2P",
   "p2pSubtitle": "Conecta directamente con otros inversionistas y realiza operaciones persona a persona de manera simple y transparente.",
   "searchPlaceholder": "Buscar por ciudad, propiedad o empresa",
+  "noPropertiesFound": "No se encontraron propiedades",
+  "tryDifferentSearch": "Intenta con una búsqueda diferente",
   "proyectFrom": "Proyecto de {{builderName}}",
   "builderYearsOfExperience": "{{yearsOfExperience}} años de exp.",
   "amountUsd": "{{amount}} USD",

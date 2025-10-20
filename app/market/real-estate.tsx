@@ -1,15 +1,19 @@
 import background from '@/assets/images/background-2.png';
 import SearchIcon from '@/assets/svg/search.svg';
-import RealEstateList from '@/components/business/Market/RealEstateList';
+import RealEstateItem from '@/components/business/Market/RealEstateItem';
 import SkeletonPropertyList from '@/components/business/Market/RealEstateSkeleton/SkeletonPropertyList';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import { BaseInput } from '@/components/common/Input/BaseInput';
-import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
+import EmptySearchComponent from '@/components/common/Table/components/EmptyTableStatus';
 import { ComponentColors } from '@/constants/Colors';
 import { dSizeX1_25 } from '@/constants/dimensions';
+import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { useProperties } from '@/lib/api/realState/useRealState';
+import { useInfiniteProperties } from '@/lib/api/realState/useRealState';
+import { PropertyInList } from '@/lib/types/realEstate';
+import { FlashList } from '@shopify/flash-list';
+import { router } from 'expo-router';
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
@@ -20,21 +24,58 @@ export default function RealEstateScreen() {
   const [searchQuery, setSearchQuery] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
 
-  const {
-    isLoading: isLoadingRealEstate,
-    isFetching,
-    data: realEstateData
-  } = useProperties({
+  const { data, isLoading, isFetchingNextPage, fetchNextPage, hasNextPage } = useInfiniteProperties({
     variables: {
       search: debouncedSearch
     }
   });
 
-  const isLoading = isLoadingRealEstate || isFetching;
+  const properties = useMemo(() => {
+    return data?.pages.flatMap(page => page.properties) ?? [];
+  }, [data]);
 
   const handleSearchDebounce = useCallback((q: string) => {
     setDebouncedSearch(q);
   }, []);
+
+  const handleItemPress = useCallback((item: PropertyInList) => {
+    router.push({
+      pathname: Screens.MARKET_REAL_ESTATE_DETAILS,
+      params: {
+        realEstateItem: item.id
+      }
+    });
+  }, []);
+
+  const handleLoadMore = useCallback(() => {
+    if (hasNextPage && !isFetchingNextPage) {
+      fetchNextPage();
+    }
+  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
+
+  const renderItem = useCallback(
+    ({ item }: { item: PropertyInList }) => (
+      <View className="mb-3">
+        <RealEstateItem data={item} onPress={() => handleItemPress(item)} />
+      </View>
+    ),
+    [handleItemPress]
+  );
+
+  const renderFooter = useCallback(() => {
+    if (!isFetchingNextPage) return null;
+    return <SkeletonPropertyList rows={1} />;
+  }, [isFetchingNextPage]);
+
+  const renderEmptyComponent = useCallback(() => {
+    if (isLoading) return null;
+    return (
+      <EmptySearchComponent
+        title={tMarket('noPropertiesFound')}
+        description={tMarket('tryDifferentSearch')}
+      />
+    );
+  }, [isLoading]);
 
   return (
     <BackgroundWrapper background={background}>
@@ -57,13 +98,20 @@ export default function RealEstateScreen() {
             />
           </View>
 
-          <SafeAreaScrollView className="flex-1">
-            {isLoading ? (
-              <SkeletonPropertyList rows={3} />
-            ) : (
-              <RealEstateList properties={realEstateData?.properties || []} />
-            )}
-          </SafeAreaScrollView>
+          {isLoading ? (
+            <SkeletonPropertyList rows={3} />
+          ) : (
+            <FlashList
+              data={properties}
+              renderItem={renderItem}
+              keyExtractor={item => item.id.toString()}
+              onEndReached={handleLoadMore}
+              onEndReachedThreshold={0.5}
+              ListFooterComponent={renderFooter}
+              ListEmptyComponent={renderEmptyComponent}
+              showsVerticalScrollIndicator={false}
+            />
+          )}
         </View>
       </SafeAreaView>
     </BackgroundWrapper>
