@@ -1,6 +1,5 @@
 import Separator from '@/components/common/Separator';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { Skeleton } from 'moti/skeleton';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 

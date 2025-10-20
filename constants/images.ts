@@ -1,0 +1,1 @@
+export const PROPERTY_IMAGE_ASPECT_RATIO = 1.86;

@@ -1,1 +1,1 @@
-export { useRealEstate } from './useRealState';
+export { useProperties } from './useRealState';

@@ -1,125 +1,73 @@
-import { GetRealEstateRequestVariables, GetRealEstateResponse } from '@/lib/types/realEstate';
+import { getProperties } from '@/lib/services/realState';
+import { GetPropertiesRequestVariables, GetPropertiesResponse } from '@/lib/types/realEstate';
 import type { ApiErrorResponse } from 'apisauce';
 import { createQuery } from 'react-query-kit';
 
-const MOCK_REAL_STATE: GetRealEstateResponse = {
-  data: [
+const MOCK_PROPERTIES: GetPropertiesResponse = {
+  properties: [
     {
-      id: '1',
-      images: [
+      id: 1,
+      firstImage:
         'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?crop=entropy&cs=tinysrgb&w=600&h=400',
-        'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?crop=entropy&cs=tinysrgb&w=600&h=400',
-        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?crop=entropy&cs=tinysrgb&w=600&h=400',
-        'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?crop=entropy&cs=tinysrgb&w=600&h=400'
-      ],
       name: 'Ridgeview Residences',
       builderName: 'Horizon Builders',
       builderYearsOfExperience: 12,
-      proyectSize: 850,
-      investingAmount: 250000,
-      fractions: 25,
-      fractionValue: 10000,
-      investedPercentage: 0.45,
-      expectedYearlyRate: 8.5,
-      expectedTimeToFinish: 12,
-      bedrooms: 6,
-      parkingSpaces: 10,
-      bathrooms: 3,
-      collectedAmount: 125000,
-      description:
-        'Ridgeview Residences es un proyecto de viviendas ubicado en la ciudad de Medellín, Colombia. Este proyecto ofrece una excelente ubicación, diseño moderno y una excelente calidad de vida.'
+      totalValueToFinance: 250000,
+      squaredMeters: 850,
+      totalFractions: 25,
+      pricePerFraction: 10000,
+      financedPercentage: 0.45,
+      estimatedYield: 8.5
     },
     {
-      id: '2',
-      images: [
+      id: 2,
+      firstImage:
         'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?crop=entropy&cs=tinysrgb&w=600&h=400',
-        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?crop=entropy&cs=tinysrgb&w=600&h=400'
-      ],
       name: 'Seaside Villas',
       builderName: 'BlueWave Constructions',
       builderYearsOfExperience: 20,
-      proyectSize: 1200,
-      investingAmount: 500000,
-      fractions: 50,
-      fractionValue: 20000,
-      investedPercentage: 0.3,
-      expectedYearlyRate: 9.2,
-      expectedTimeToFinish: 12,
-      bedrooms: 6,
-      parkingSpaces: 10,
-      bathrooms: 3,
-      collectedAmount: 150000,
-      description:
-        'Urban Heights Apartments es un proyecto de viviendas ubicado en la ciudad de Medellín, Colombia. Este proyecto ofrece una excelente ubicación, diseño moderno y una excelente calidad de vida.'
+      totalValueToFinance: 500000,
+      squaredMeters: 1200,
+      totalFractions: 50,
+      pricePerFraction: 20000,
+      financedPercentage: 0.3,
+      estimatedYield: 9.2
     },
     {
-      id: '3',
-      images: [
-        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?crop=entropy&cs=tinysrgb&w=600&h=400',
-        'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?crop=entropy&cs=tinysrgb&w=600&h=400'
-      ],
+      id: 3,
       name: 'Urban Heights Apartments',
       builderName: 'MetroBuild Inc.',
       builderYearsOfExperience: 8,
-      proyectSize: 600,
-      investingAmount: 150000,
-      fractions: 15,
-      fractionValue: 30000,
-      investedPercentage: 0.65,
-      expectedYearlyRate: 10,
-      expectedTimeToFinish: 12,
-      bedrooms: 6,
-      parkingSpaces: 10,
-      bathrooms: 3,
-      collectedAmount: 75000,
-      description:
-        'GreenField Estates es un proyecto de viviendas ubicado en la ciudad de Medellín, Colombia. Este proyecto ofrece una excelente ubicación, diseño moderno y una excelente calidad de vida.'
+      totalValueToFinance: 150000,
+      squaredMeters: 600,
+      totalFractions: 15,
+      pricePerFraction: 30000,
+      financedPercentage: 0.65,
+      estimatedYield: 10
     },
     {
-      id: '4',
-      images: [
-        'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?crop=entropy&cs=tinysrgb&w=600&h=400',
-        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?crop=entropy&cs=tinysrgb&w=600&h=400'
-      ],
+      id: 4,
       name: 'GreenField Estates',
       builderName: 'EcoHome Developers',
       builderYearsOfExperience: 15,
-      proyectSize: 1000,
-      investingAmount: 300000,
-      fractions: 30,
-      fractionValue: 40000,
-      investedPercentage: 0.5,
-      expectedYearlyRate: 8,
-      expectedTimeToFinish: 12,
-      bedrooms: 6,
-      parkingSpaces: 10,
-      bathrooms: 3,
-      collectedAmount: 150000,
-      description:
-        'Lakeside Meadows es un proyecto de viviendas ubicado en la ciudad de Medellín, Colombia. Este proyecto ofrece una excelente ubicación, diseño moderno y una excelente calidad de vida.'
+      totalValueToFinance: 300000,
+      squaredMeters: 1000,
+      totalFractions: 30,
+      pricePerFraction: 40000,
+      financedPercentage: 0.5,
+      estimatedYield: 8
     },
     {
-      id: '5',
-      images: [
-        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?crop=entropy&cs=tinysrgb&w=600&h=400',
-        'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?crop=entropy&cs=tinysrgb&w=600&h=400'
-      ],
+      id: 5,
       name: 'Lakeside Meadows',
       builderName: 'Tranquil Living Co.',
       builderYearsOfExperience: 5,
-      proyectSize: 700,
-      investingAmount: 180000,
-      fractions: 18,
-      fractionValue: 50000,
-      investedPercentage: 0.25,
-      expectedYearlyRate: 9.5,
-      expectedTimeToFinish: 12,
-      bedrooms: 6,
-      parkingSpaces: 10,
-      bathrooms: 3,
-      collectedAmount: 90000,
-      description:
-        'Lakeside Meadows es un proyecto de viviendas ubicado en la ciudad de Medellín, Colombia. Este proyecto ofrece una excelente ubicación, diseño moderno y una excelente calidad de vida.'
+      totalValueToFinance: 180000,
+      squaredMeters: 700,
+      totalFractions: 18,
+      pricePerFraction: 50000,
+      financedPercentage: 0.25,
+      estimatedYield: 9.5
     }
   ],
   pagination: {
@@ -132,11 +80,11 @@ const MOCK_REAL_STATE: GetRealEstateResponse = {
   }
 };
 
-export const useRealEstate = createQuery<
-  GetRealEstateResponse | undefined,
-  GetRealEstateRequestVariables,
-  ApiErrorResponse<GetRealEstateResponse>
+export const useProperties = createQuery<
+  GetPropertiesResponse | undefined,
+  GetPropertiesRequestVariables,
+  ApiErrorResponse<GetPropertiesResponse>
 >({
-  queryKey: ['/realestate'],
-  fetcher: async () => MOCK_REAL_STATE
+  queryKey: ['/real-estate/properties'],
+  fetcher: variables => getProperties(variables)
 });

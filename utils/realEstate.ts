@@ -1,6 +1,8 @@
 import { InformationLineProps } from '@/lib/types/common';
 import {
+  GetPropertiesResponse,
   PropertyDetails,
+  PropertyInList,
   RealEstateItemPropsData,
   TokenInformationLineConfig,
   TokenTransactionProps
@@ -22,30 +24,41 @@ const PROPERTY_DETAILS: PropertyDetails[] = [
   {
     key: 'investingAmount',
     translationKey: 'amountUsd',
-    getParams: data => (data.investingAmount ? { amount: data.investingAmount.toLocaleString() } : null)
+    getParams: data =>
+      data.totalValueToFinance ? { amount: data.totalValueToFinance.toLocaleString() } : null
   },
   {
     key: 'proyectSize',
     translationKey: 'proyectSize',
-    getParams: data => (data.proyectSize ? { proyectSize: data.proyectSize } : null)
+    getParams: data => (data.squaredMeters ? { proyectSize: data.squaredMeters } : null)
   },
   {
     key: 'fractions',
     translationKey: 'fractions',
-    getParams: data => (data.fractions ? { fractions: data.fractions } : null)
+    getParams: data => (data.totalFractions ? { fractions: data.totalFractions } : null)
   },
   {
     key: 'fractionValue',
     translationKey: 'investFrom',
-    getParams: data => (data.fractionValue ? { fractionValue: data.fractionValue.toLocaleString() } : null)
+    getParams: data =>
+      data.pricePerFraction ? { fractionValue: data.pricePerFraction.toLocaleString() } : null
   }
 ];
 
-export function getPropertyDetails(data: RealEstateItemPropsData, tMarket: TFunction): string[] {
-  return PROPERTY_DETAILS.flatMap(({ translationKey, getParams }) => {
+export function getPropertyDetails(
+  data: RealEstateItemPropsData,
+  tMarket: TFunction
+): Record<string, string> {
+  const details: Record<string, string> = {};
+
+  PROPERTY_DETAILS.forEach(({ key, translationKey, getParams }) => {
     const params = getParams(data);
-    return params ? [tMarket(translationKey, params) as string] : [];
+    if (params) {
+      details[key] = tMarket(translationKey, params) as string;
+    }
   });
+
+  return details;
 }
 
 export function getTokenInformationLines(
@@ -73,4 +86,23 @@ export function getTokenInformationLines(
       valueColor
     };
   });
+}
+
+export function transformBackendPropertiesResponse(response: GetPropertiesResponse) {
+  return response.properties.map(transformPropertiesToItem);
+}
+
+function transformPropertiesToItem(property: PropertyInList) {
+  return {
+    id: property.id,
+    name: property.name,
+    builderName: property.builderName,
+    builderYearsOfExperience: property.builderYearsOfExperience,
+    totalValueToFinance: property.totalValueToFinance,
+    squaredMeters: property.squaredMeters,
+    totalFractions: property.totalFractions,
+    pricePerFraction: property.pricePerFraction,
+    financedPercentage: property.financedPercentage,
+    estimatedYield: property.estimatedYield
+  };
 }

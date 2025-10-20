@@ -1,6 +1,7 @@
 import background from '@/assets/images/background-2.png';
 import SearchIcon from '@/assets/svg/search.svg';
 import RealEstateList from '@/components/business/Market/RealEstateList';
+import SkeletonPropertyList from '@/components/business/Market/RealEstateSkeleton/SkeletonPropertyList';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import { BaseInput } from '@/components/common/Input/BaseInput';
@@ -8,7 +9,7 @@ import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { ComponentColors } from '@/constants/Colors';
 import { dSizeX1_25 } from '@/constants/dimensions';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { useRealEstate } from '@/lib/api/realState/useRealState';
+import { useProperties } from '@/lib/api/realState/useRealState';
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
@@ -17,25 +18,23 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 export default function RealEstateScreen() {
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
   const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
 
-  const { data } = useRealEstate();
-
-  const handleSearchDebounce = useCallback(
-    (q: string) => {
-      setSearchQuery(q);
-    },
-    [data]
-  );
-
-  const filteredProperties = useMemo(() => {
-    if (!data?.data) return [];
-
-    if (!searchQuery.trim()) {
-      return data.data;
+  const {
+    isLoading: isLoadingRealEstate,
+    isFetching,
+    data: realEstateData
+  } = useProperties({
+    variables: {
+      search: debouncedSearch
     }
+  });
 
-    return data.data.filter(property => property.name.toLowerCase().includes(searchQuery.toLowerCase()));
-  }, [data?.data, searchQuery]);
+  const isLoading = isLoadingRealEstate || isFetching;
+
+  const handleSearchDebounce = useCallback((q: string) => {
+    setDebouncedSearch(q);
+  }, []);
 
   return (
     <BackgroundWrapper background={background}>
@@ -59,7 +58,11 @@ export default function RealEstateScreen() {
           </View>
 
           <SafeAreaScrollView className="flex-1">
-            <RealEstateList properties={filteredProperties} />
+            {isLoading ? (
+              <SkeletonPropertyList rows={3} />
+            ) : (
+              <RealEstateList properties={realEstateData?.properties || []} />
+            )}
           </SafeAreaScrollView>
         </View>
       </SafeAreaView>

@@ -18,7 +18,7 @@ module.exports = {
         'pie-chart-color-4': '#6CE9A6',
         'pie-chart-color-5': '#A4BCFD',
         'pie-chart-color-6': '#D7D7D7',
-        'warning-background': '#262626',
+        'mine-shaft': '#262626',
         primary: {
           50: '#EDEFF1',
           100: '#C7CDD2',

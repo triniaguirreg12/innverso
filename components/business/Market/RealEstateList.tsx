@@ -1,17 +1,17 @@
 import { Screens } from '@/constants/screens';
 import { useSetSelectedRealEstate } from '@/lib/api/realState/useSelectedRealEstate';
-import { RealEstateProps } from '@/lib/types/realEstate';
+import { PropertyInList } from '@/lib/types/realEstate';
 import { router } from 'expo-router';
 import React from 'react';
 import { View } from 'react-native';
 
 import RealEstateItem from './RealEstateItem';
 
-export default function RealEstateList({ properties }: RealEstateProps) {
+export default function RealEstateList({ properties }: { properties: PropertyInList[] }) {
   const { setSelectedRealEstate } = useSetSelectedRealEstate();
 
-  const handleItemPress = (item: RealEstateProps['properties'][0]) => {
-    setSelectedRealEstate(item);
+  const handleItemPress = (item: PropertyInList) => {
+    // setSelectedRealEstate(item);
     router.push(Screens.MARKET_REAL_ESTATE_DETAILS);
   };
 
