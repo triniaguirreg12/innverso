@@ -1,1 +1,2 @@
-export { useProperties } from './useRealState';
+export { useInfiniteProperties } from './useRealState';
+export { useProperty } from './useRealState';

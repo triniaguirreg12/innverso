@@ -28,6 +28,25 @@ export interface GetPropertiesResponse {
   pagination: PaginationOptions;
 }
 
+export interface GetPropertyByIdResponse {
+  id: number;
+  name: string;
+  description: string;
+  images: string[];
+  builderName: string;
+  builderYearsOfExperience: number;
+  totalValueToFinance: number;
+  squaredMeters: number;
+  expectedTimeToFinish: number;
+  totalFractions: number;
+  pricePerFraction: number;
+  financedPercentage: number;
+  estimatedYield: number;
+  bedrooms: number;
+  bathrooms: number;
+  parkingSpaces: number;
+}
+
 export interface PropertyInList {
   id: number;
   name: string;
@@ -50,6 +69,7 @@ export interface PropertyById {
   totalValueToFinance: number;
   squaredMeters: number;
   totalFractions: number;
+  expectedTimeToFinish: number;
   pricePerFraction: number;
   financedPercentage: number;
   estimatedYield: number;
@@ -64,6 +84,10 @@ export interface GetPropertiesRequestVariables {
   search?: string;
   orderBy?: string;
   sort?: string;
+}
+
+export interface GetPropertyByIdRequestVariables {
+  id: number;
 }
 
 export interface RealEstateItemProps {
@@ -89,7 +113,7 @@ export interface RealEstateProps {
 }
 
 export interface PropertyAmenitiesListProps {
-  property: RealEstateItemPropsData;
+  property: PropertyById;
 }
 
 export interface AmenityItemProps {

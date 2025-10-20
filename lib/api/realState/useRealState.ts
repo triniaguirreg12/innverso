@@ -1,17 +1,13 @@
-import { getProperties } from '@/lib/services/realState';
-import { GetPropertiesRequestVariables, GetPropertiesResponse } from '@/lib/types/realEstate';
+import { getProperties, getProperty } from '@/lib/services/realState';
+import {
+  GetPropertiesRequestVariables,
+  GetPropertiesResponse,
+  GetPropertyByIdRequestVariables,
+  GetPropertyByIdResponse
+} from '@/lib/types/realEstate';
 import { getNextPageParam } from '@/utils/pagination';
 import type { ApiErrorResponse } from 'apisauce';
 import { createInfiniteQuery, createQuery } from 'react-query-kit';
-
-export const useProperties = createQuery<
-  GetPropertiesResponse | undefined,
-  GetPropertiesRequestVariables,
-  ApiErrorResponse<GetPropertiesResponse>
->({
-  queryKey: ['/real-estate/properties'],
-  fetcher: variables => getProperties(variables)
-});
 
 export const useInfiniteProperties = createInfiniteQuery<
   GetPropertiesResponse,
@@ -27,4 +23,13 @@ export const useInfiniteProperties = createInfiniteQuery<
   },
   getNextPageParam: lastPage => getNextPageParam(lastPage.pagination),
   initialPageParam: 0
+});
+
+export const useProperty = createQuery<
+  GetPropertyByIdResponse,
+  GetPropertyByIdRequestVariables,
+  ApiErrorResponse<GetPropertyByIdResponse>
+>({
+  queryKey: ['/real-estate/properties/:id'],
+  fetcher: variables => getProperty(variables)
 });

@@ -19,11 +19,11 @@ export default function PropertyAmenitiesList({ property }: PropertyAmenitiesLis
   const amenities = [
     {
       icon: CurrencyIcon,
-      value: tMarket('amountUsd', { amount: property.investingAmount.toLocaleString() })
+      value: tMarket('amountUsd', { amount: property.totalValueToFinance.toLocaleString() })
     },
     {
       icon: SpaceIcon,
-      value: tMarket('proyectSize', { proyectSize: property.proyectSize })
+      value: tMarket('proyectSize', { proyectSize: property.squaredMeters })
     },
     {
       icon: BedIcon,
@@ -39,11 +39,11 @@ export default function PropertyAmenitiesList({ property }: PropertyAmenitiesLis
     },
     {
       icon: ClockIcon,
-      value: tMarket('years', { years: property.expectedTimeToFinish })
+      value: tMarket('months', { months: property.expectedTimeToFinish })
     },
     {
       icon: PieChartIcon,
-      value: tMarket('fractions', { fractions: property.fractions })
+      value: tMarket('fractions', { fractions: property.totalFractions })
     }
   ];
 

@@ -42,7 +42,7 @@ export default function RealEstateScreen() {
     router.push({
       pathname: Screens.MARKET_REAL_ESTATE_DETAILS,
       params: {
-        realEstateItem: item.id
+        propertyId: item.id
       }
     });
   }, []);

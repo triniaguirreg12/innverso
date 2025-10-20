@@ -1,6 +1,5 @@
 import { InformationLineProps } from '@/lib/types/common';
 import {
-  GetPropertiesResponse,
   PropertyDetails,
   PropertyInList,
   RealEstateItemPropsData,
@@ -86,23 +85,4 @@ export function getTokenInformationLines(
       valueColor
     };
   });
-}
-
-export function transformBackendPropertiesResponse(response: GetPropertiesResponse) {
-  return response.properties.map(transformPropertiesToItem);
-}
-
-function transformPropertiesToItem(property: PropertyInList) {
-  return {
-    id: property.id,
-    name: property.name,
-    builderName: property.builderName,
-    builderYearsOfExperience: property.builderYearsOfExperience,
-    totalValueToFinance: property.totalValueToFinance,
-    squaredMeters: property.squaredMeters,
-    totalFractions: property.totalFractions,
-    pricePerFraction: property.pricePerFraction,
-    financedPercentage: property.financedPercentage,
-    estimatedYield: property.estimatedYield
-  };
 }
