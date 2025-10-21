@@ -1,3 +1,4 @@
+import SkeletonPropertyList from '@/components/business/Market/RealEstateSkeleton/SkeletonPropertyList';
 import { ComponentColors } from '@/constants/Colors';
 import {
   DOT_MIDDLE_WIDTH,
@@ -23,10 +24,14 @@ const AnimatedScrollView = Animated.createAnimatedComponent(ScrollView);
 export default function ImageCarousel({ images, height, aspectRatio }: ImageCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [carouselWidth, setCarouselWidth] = useState(screenWidth);
+  const [loadedCount, setLoadedCount] = useState(0);
+
   const scrollX = useRef(new Animated.Value(0)).current;
   const scrollViewRef = useRef<ScrollView>(null);
 
   const carouselHeight = aspectRatio ? carouselWidth / aspectRatio : height || 256;
+  const totalImages = images?.length ?? 0;
+  const isLoading = totalImages === 0 || loadedCount < 1;
 
   const goToSlide = (index: number) => {
     if (index < 0 || index >= images.length) return;
@@ -52,7 +57,7 @@ export default function ImageCarousel({ images, height, aspectRatio }: ImageCaro
   };
 
   const contentContainerStyle = { width: carouselWidth * images.length };
-  if (!images || images.length === 0) {
+  if (!images || totalImages === 0) {
     return (
       <View className="space-y-2">
         <View className="overflow-hidden rounded-lg bg-gray-800" style={{ height: carouselHeight }}>
@@ -69,6 +74,12 @@ export default function ImageCarousel({ images, height, aspectRatio }: ImageCaro
         style={{ height: carouselHeight }}
         onLayout={onLayout}
       >
+        {isLoading && (
+          <View className="absolute inset-0" pointerEvents="none">
+            <SkeletonPropertyList rows={1} height={carouselHeight} />
+          </View>
+        )}
+
         <AnimatedScrollView
           ref={scrollViewRef}
           horizontal
@@ -95,6 +106,7 @@ export default function ImageCarousel({ images, height, aspectRatio }: ImageCaro
                   height: '100%'
                 }}
                 contentFit="cover"
+                onLoadEnd={() => setLoadedCount(count => count + 1)}
               />
             </View>
           ))}
@@ -118,9 +130,9 @@ export default function ImageCarousel({ images, height, aspectRatio }: ImageCaro
             const backgroundColor = scrollX.interpolate({
               inputRange,
               outputRange: [
-                ComponentColors.primary[100],
-                ComponentColors.primary[500],
-                ComponentColors.primary[100]
+                ComponentColors.secondary[100],
+                ComponentColors.secondary[500],
+                ComponentColors.secondary[100]
               ],
               extrapolate: 'clamp'
             });

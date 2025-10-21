@@ -7,7 +7,7 @@ import Button from '@/components/common/Button';
 import ImageCarousel from '@/components/common/ImageCarousel';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { ComponentColors } from '@/constants/Colors';
-import { dSizeX0_75, dSizeX0_375, dSizeX12_5 } from '@/constants/dimensions';
+import { dSizeX0_75, dSizeX0_375, dSizeX12_5, dSizeX28 } from '@/constants/dimensions';
 import { PROPERTY_IMAGE_ASPECT_RATIO } from '@/constants/images';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
@@ -36,7 +36,7 @@ export default function RealEstateDetailsScreen() {
       <BackgroundWrapper background={background}>
         <SafeAreaView className="flex-1 bg-transparent">
           <PrimaryAppBar title={tMarket('realEstateDetails')} />
-          <SkeletonPropertyList rows={1} />
+          <SkeletonPropertyList rows={1} height={dSizeX28} />
         </SafeAreaView>
       </BackgroundWrapper>
     );
@@ -70,13 +70,13 @@ export default function RealEstateDetailsScreen() {
     <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
         <PrimaryAppBar title={tMarket('realEstateDetails')} />
-        <SafeAreaScrollView contentContainerClassName="px-10 pt-4">
-          <View className="space-y-6">
+        <SafeAreaScrollView contentContainerClassName="px-10 pt-10">
+          <View>
             <ImageCarousel images={images} aspectRatio={PROPERTY_IMAGE_ASPECT_RATIO} />
-            <View className="mt-4 flex-col justify-between gap-y-4">
-              <Text className="text-base font-medium text-primary-50">{name}</Text>
+            <View className="mt-8 flex-col justify-between">
+              <Text className="mb-4 text-base font-medium text-primary-50">{name}</Text>
               <PropertyAmenitiesList property={property} />
-              <View className="flex-row flex-wrap gap-x-4">
+              <View className="mb-3 flex-row flex-wrap gap-x-4">
                 {!!builderName && (
                   <Text className="text-sm font-medium text-primary-50">
                     {tMarket('proyectFrom', { builderName })}
@@ -88,12 +88,12 @@ export default function RealEstateDetailsScreen() {
                   </Text>
                 )}
               </View>
-              <Text className="text-sm font-medium text-primary-50">{description}</Text>
-              <Text className="text-sm font-medium text-primary-50">
+              <Text className="mb-6 text-sm font-medium text-primary-50">{description}</Text>
+              <Text className="mb-3 text-sm font-medium text-primary-50">
                 {tMarket('collectedAmount', { collectedAmount: totalValueToFinance.toLocaleString() })}
               </Text>
 
-              <View className="w-full flex-1 flex-row items-center gap-x-3">
+              <View className="w-full flex-row items-center gap-x-3">
                 <Progress.Bar
                   progress={financedPercentage / 100}
                   height={dSizeX0_75}

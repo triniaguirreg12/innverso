@@ -48,7 +48,7 @@ export default function PropertyAmenitiesList({ property }: PropertyAmenitiesLis
   ];
 
   return (
-    <View className="my-2">
+    <View className="mb-3">
       <View className="flex-row flex-wrap gap-x-4 gap-y-4">
         {amenities.map((amenity, index) => (
           <AmenityItem key={index} Icon={amenity.icon} value={amenity.value} />

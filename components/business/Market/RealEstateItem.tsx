@@ -1,12 +1,13 @@
 import ChevronRight from '@/assets/svg/chevron-right.svg';
 import { ComponentColors, cardShadow, translucentShadowColor } from '@/constants/Colors';
-import { dSizeX0_75, dSizeX0_375, dSizeX1_25, dSizeX12_5 } from '@/constants/dimensions';
+import { dSizeX0, dSizeX0_5, dSizeX0_75, dSizeX0_375, dSizeX1_25, dSizeX12_5 } from '@/constants/dimensions';
 import { PROPERTY_IMAGE_ASPECT_RATIO } from '@/constants/images';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { RealEstateItemProps } from '@/lib/types/realEstate';
 import { getPropertyDetails } from '@/utils/realEstate';
 import { Image } from 'expo-image';
-import React from 'react';
+import { Skeleton } from 'moti/skeleton';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 import * as Progress from 'react-native-progress';
@@ -17,6 +18,8 @@ import RealEstateItemDetailsLine from './RealEstateItemDetailsLine';
 export default function RealEstateItem({ data, onPress }: RealEstateItemProps) {
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
   const propertyDetails = getPropertyDetails(data, tMarket);
+  const [imageLoaded, setImageLoaded] = useState(false);
+
   return (
     <Pressable
       accessibilityRole="button"
@@ -29,11 +32,16 @@ export default function RealEstateItem({ data, onPress }: RealEstateItemProps) {
           source={{ uri: data.firstImage }}
           style={{
             width: '100%',
-            height: '100%',
-            backgroundColor: ComponentColors.backgroundGrey
+            height: '100%'
           }}
           contentFit="cover"
+          onLoadEnd={() => setImageLoaded(true)}
         />
+        {!imageLoaded && (
+          <View className="absolute inset-0 z-10" pointerEvents="none">
+            <Skeleton colorMode="dark" width="100%" height="100%" radius={dSizeX0} />
+          </View>
+        )}
       </View>
       <View className="flex-1 flex-col gap-y-2">
         <View className="flex-row items-center justify-between pb-2">
@@ -43,7 +51,7 @@ export default function RealEstateItem({ data, onPress }: RealEstateItemProps) {
           <ChevronRight width={dSizeX1_25} height={dSizeX1_25} color={ComponentColors.primary[50]} />
         </View>
 
-        <View className="flex-col gap-y-1 pr-10">
+        <View className="flex-col gap-y-2 pr-10">
           <RealEstateItemDetailsLine
             leftValue={propertyDetails.builderName}
             rightValue={propertyDetails.builderYearsOfExperience}
@@ -58,7 +66,7 @@ export default function RealEstateItem({ data, onPress }: RealEstateItemProps) {
           />
         </View>
 
-        <View className="w-full flex-row items-center gap-x-3 py-3">
+        <View className="w-full flex-row items-center gap-x-3 py-4">
           <Progress.Bar
             progress={data.financedPercentage / 100}
             height={dSizeX0_75}
