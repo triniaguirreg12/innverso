@@ -29,3 +29,26 @@ export interface Action {
   marketCap: number;
   intradayVariation: number;
 }
+
+export interface GetStocksInfoByPeriodResponse {
+  stockPeriod: Period;
+}
+
+export interface Period {
+  lastPeriodUpdateAt: string;
+  highestPriceInPeriod: number;
+  lowestPriceInPeriod: number;
+  openingPriceOfPeriod: number;
+  closingPriceInPeriod: number;
+  volumeInPeriod: number;
+  graph: Candle[];
+}
+
+export interface Candle {
+  openingPrice: number;
+  closingPrice: number;
+  highestPrice: number;
+  lowestPrice: number;
+  volumeInBar: number;
+  timestamp: string;
+}

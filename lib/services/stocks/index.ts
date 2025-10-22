@@ -1,5 +1,7 @@
 import api from '@/config/api';
+import { GetStocksInfoByPeriodResponse, HistoricalData } from '@/lib/types/actions';
 import {
+  GetStockByPeriodGraphRequestVariables,
   GetStocksByTickersRequestVariables,
   GetStocksByTickersResponse,
   GetStocksInfoResponse
@@ -25,4 +27,18 @@ export const getStocksByTickers = async ({
   }
 
   throw new Error(response.problem || 'Failed to fetch stocks');
+};
+
+export const getStockByPeriodGraph = async ({
+  conId,
+  periodType
+}: GetStockByPeriodGraphRequestVariables): Promise<GetStocksInfoByPeriodResponse> => {
+  const response = await api.get<GetStocksInfoByPeriodResponse>(
+    `/stocks-obtainer/${conId}/periods/${periodType}`
+  );
+
+  if (response.ok && response.data) {
+    return response.data;
+  }
+  throw new Error(response.problem || 'Failed to fetch stock by period graph');
 };

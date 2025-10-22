@@ -3,6 +3,7 @@ import { FC } from 'react';
 import { SvgProps } from 'react-native-svg';
 
 import { Action, HistoricalData } from './actions';
+import { InteractiveBrokerPeriod } from './market';
 
 export interface GetStock {
   data: {
@@ -81,6 +82,11 @@ export interface StockTransactionProps extends Action {
 export interface GetStocksByTickersRequestVariables {
   tickers: string[];
   search?: string;
+}
+
+export interface GetStockByPeriodGraphRequestVariables {
+  conId: string;
+  periodType: InteractiveBrokerPeriod;
 }
 
 export interface GetStocksByTickersResponse {

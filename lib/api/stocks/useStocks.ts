@@ -1,6 +1,8 @@
 import { FULL_ACTIONS } from '@/components/business/ActionDetails/constants';
-import { getStocksByTickers } from '@/lib/services/stocks';
+import { getStockByPeriodGraph, getStocksByTickers } from '@/lib/services/stocks';
+import { GetStocksInfoByPeriodResponse } from '@/lib/types/actions';
 import {
+  GetStockByPeriodGraphRequestVariables,
   GetStockResponse,
   GetStocksByTickersRequestVariables,
   GetStocksByTickersResponse
@@ -29,4 +31,13 @@ export const useStocks = createQuery<
 >({
   queryKey: ['/stocks-obtainer'],
   fetcher: variables => getStocksByTickers(variables)
+});
+
+export const useStockByPeriodGraph = createQuery<
+  GetStocksInfoByPeriodResponse,
+  GetStockByPeriodGraphRequestVariables,
+  ApiErrorResponse<GetStocksInfoByPeriodResponse>
+>({
+  queryKey: ['/stocks-obtainer/:conId/periods/:period_type'],
+  fetcher: variables => getStockByPeriodGraph(variables)
 });
