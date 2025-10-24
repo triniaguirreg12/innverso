@@ -1,21 +1,26 @@
 import BuySellButtons from '@/components/common/BuySellButtons';
 import DetailsSection from '@/components/common/DetailsSection';
 import Graph from '@/components/common/Graph';
-import { pointerLabelComponent } from '@/components/common/Graph/utils';
+import {
+  getHistoricalPricesFromStockPeriod,
+  mapPeriodTypeToInteractiveBrokerPeriod,
+  pointerLabelComponent
+} from '@/components/common/Graph/utils';
 import GraphTimePeriods from '@/components/common/GraphTimePeriods';
-import LoadingWrapper from '@/components/common/LoadingWrapper';
 import TitleSection from '@/components/common/TitleSection';
+import { dSizeX3, dSizeX5, dSizeX6, dSizeX12_5 } from '@/constants/dimensions';
 import { TIME_PERIODS } from '@/constants/market';
 import { Screens } from '@/constants/screens';
 import { useStocks } from '@/lib/api/stocks';
+import { useStockByPeriodGraph } from '@/lib/api/stocks/useStocks';
 import { Action, HistoricalDataValue } from '@/lib/types/actions';
 import { TimePeriodType } from '@/lib/types/market';
 import { getPercentageAndDifferencePerValue } from '@/utils/market';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { View } from 'react-native';
 
 import { ACTION_DETAILS_SECTIONS } from './components/ActionDetailsSection/constants';
-import { FULL_ACTIONS } from './constants';
+import SkeletonActionPage from './components/SkeletonActionPage';
 
 export default function ActionDetails({
   id,
@@ -30,6 +35,7 @@ export default function ActionDetails({
   const [historicalSelectedDataValue, setHistoricalSelectedDataValue] = useState<HistoricalDataValue | null>(
     null
   );
+  const isFirstRender = useRef(true);
 
   const {
     isLoading: isLoadingStock,
@@ -48,12 +54,31 @@ export default function ActionDetails({
     if (ticker && stocksData?.data && stocksData.data.length > 0) {
       return stocksData.data[0] as Action;
     }
-    return FULL_ACTIONS.find(action => action.id === id);
   }, [ticker, stocksData, id]);
 
+  const {
+    isFetching: isFetchingStockPeriod,
+    data: stockPeriodData,
+    refetch: refetchStockPeriod
+  } = useStockByPeriodGraph({
+    variables: {
+      conId: action?.id || '',
+      periodType: mapPeriodTypeToInteractiveBrokerPeriod(selectedPeriod)
+    },
+    enabled: false
+  });
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    refetchStockPeriod();
+  }, [selectedPeriod, action?.id]);
+
   const historicalPrices = useMemo(
-    () => action?.historicalPrices.find(price => price.type === selectedPeriod),
-    [action, selectedPeriod]
+    () => getHistoricalPricesFromStockPeriod(stockPeriodData, selectedPeriod, action),
+    [stockPeriodData, action, selectedPeriod]
   );
 
   const { percentage, difference } = useMemo(() => {
@@ -65,44 +90,48 @@ export default function ActionDetails({
 
   const getPeriodType = (period: TimePeriodType) => period;
 
+  if (isLoading) {
+    return <SkeletonActionPage />;
+  }
   return (
-    <LoadingWrapper loading={isLoading}>
-      {action && (
-        <View className="flex-1 flex-col items-start justify-start px-4 py-4">
-          <TitleSection
-            name={action.name}
-            symbol={action.ticker}
-            lastPrice={action.lastPrice}
-            historicalSelectedDataValue={historicalSelectedDataValue}
-            percentage={percentage}
-            Icon={action.icon}
-          />
-          <Graph
-            setHistoricalSelectedDataValue={setHistoricalSelectedDataValue}
-            historicalPrices={historicalPrices}
-            selectedPeriod={selectedPeriod}
-            setScrollable={setScrollable}
-            getPointerLabelComponent={period => pointerLabelComponent(period, getPeriodType)}
-          />
-          <GraphTimePeriods
-            selectedPeriod={selectedPeriod}
-            setSelectedPeriod={setSelectedPeriod}
-            timePeriods={TIME_PERIODS}
-          />
-          <BuySellButtons
-            id={action.id}
-            name={action.name}
-            symbol={action.ticker}
-            lastPrice={action.lastPrice}
-            buyScreen={Screens.BUY_STOCK_ACTIONS}
-          />
-          <DetailsSection
-            item={action}
-            sections={ACTION_DETAILS_SECTIONS}
-            getHistoricalData={action => action.historicalPrices[0]}
-          />
-        </View>
-      )}
-    </LoadingWrapper>
+    action && (
+      <View className="flex-1 flex-col items-start justify-start px-4 py-4">
+        <TitleSection
+          name={action.name}
+          symbol={action.ticker}
+          lastPrice={action.lastPrice}
+          historicalSelectedDataValue={historicalSelectedDataValue}
+          percentage={percentage}
+          Icon={action.icon}
+          isLoading={isFetchingStockPeriod}
+        />
+        <Graph
+          key={`${selectedPeriod}-${action.id}`}
+          setHistoricalSelectedDataValue={setHistoricalSelectedDataValue}
+          historicalPrices={historicalPrices}
+          selectedPeriod={selectedPeriod}
+          setScrollable={setScrollable}
+          getPointerLabelComponent={period => pointerLabelComponent(period, getPeriodType)}
+          isLoading={isFetchingStockPeriod}
+        />
+        <GraphTimePeriods
+          selectedPeriod={selectedPeriod}
+          setSelectedPeriod={setSelectedPeriod}
+          timePeriods={TIME_PERIODS}
+        />
+        <BuySellButtons
+          id={action.id}
+          name={action.name}
+          symbol={action.ticker}
+          lastPrice={action.lastPrice}
+          buyScreen={Screens.BUY_STOCK_ACTIONS}
+        />
+        <DetailsSection
+          item={action}
+          sections={ACTION_DETAILS_SECTIONS}
+          getHistoricalData={action => action.historicalPrices[0]}
+        />
+      </View>
+    )
   );
 }
