@@ -53,7 +53,6 @@ export default function CryptoDetails({
         lastPrice={crypto!.lastPrice}
         historicalSelectedDataValue={historicalSelectedDataValue}
         percentage={percentage}
-        Icon={crypto!.icon}
       />
       <Graph
         setHistoricalSelectedDataValue={setHistoricalSelectedDataValue}
