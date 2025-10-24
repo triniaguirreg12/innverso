@@ -1,4 +1,5 @@
 import ProfitTag from '@/components/common/ProfitTag';
+import SkeletonProfitTag from '@/components/common/SkeletonProfitTag';
 import { formatUsdValue } from '@/utils/format';
 import { Text, View } from 'react-native';
 
@@ -9,6 +10,7 @@ export interface TitleSectionProps {
   historicalSelectedDataValue: { price: number } | null;
   percentage: number;
   Icon: React.FC<any>;
+  isLoading: boolean;
 }
 
 export default function TitleSection({
@@ -17,7 +19,8 @@ export default function TitleSection({
   lastPrice,
   historicalSelectedDataValue,
   percentage,
-  Icon
+  Icon,
+  isLoading
 }: TitleSectionProps) {
   return (
     <View className="mb-4 flex-col items-start justify-between">
@@ -34,7 +37,11 @@ export default function TitleSection({
             ? formatUsdValue(historicalSelectedDataValue.price)
             : formatUsdValue(lastPrice)}
         </Text>
-        <ProfitTag profit={percentage} className="ml-2 px-2 py-1" rounded />
+        {isLoading ? (
+          <SkeletonProfitTag className="ml-2" rounded />
+        ) : (
+          <ProfitTag profit={percentage} className="ml-2 px-2 py-1" rounded />
+        )}
       </View>
     </View>
   );

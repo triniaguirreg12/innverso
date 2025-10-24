@@ -103,8 +103,10 @@ export default function ActionDetails({
           historicalSelectedDataValue={historicalSelectedDataValue}
           percentage={percentage}
           Icon={action.icon}
+          isLoading={isFetchingStockPeriod}
         />
         <Graph
+          key={`${selectedPeriod}-${action.id}`}
           setHistoricalSelectedDataValue={setHistoricalSelectedDataValue}
           historicalPrices={historicalPrices}
           selectedPeriod={selectedPeriod}

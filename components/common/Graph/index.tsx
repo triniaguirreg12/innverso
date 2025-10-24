@@ -29,8 +29,8 @@ export default function Graph<T>({
   const [chartHeight, setChartHeight] = useState<number>(200);
 
   useEffect(() => {
-    if (historicalPrices?.values.length) {
-      setSpacing(width / historicalPrices?.values.length);
+    if (historicalPrices?.values.length && width > 0) {
+      setSpacing(width / historicalPrices.values.length);
     }
   }, [historicalPrices, width]);
 
@@ -71,10 +71,12 @@ export default function Graph<T>({
             endFillColor={ComponentColors.secondary['300']}
             startOpacity={0.2}
             endOpacity={0.01}
-            data={historicalPrices?.values.map(value => ({
-              value: value.price,
-              date: new Date(value.timestamp * 1000)
-            }))}
+            data={
+              historicalPrices?.values.map(value => ({
+                value: value.price,
+                date: new Date(value.timestamp * 1000)
+              })) || []
+            }
             pointerConfig={{
               pointerColor: ComponentColors.secondary['300'],
               pointerStripColor: ComponentColors.secondary['300'],
@@ -98,7 +100,7 @@ export default function Graph<T>({
 
               setHistoricalSelectedDataValue(historicalPrices?.values[value.pointerIndex] || null);
             }}
-            yAxisOffset={historicalPrices?.minPrice}
+            yAxisOffset={historicalPrices?.minPrice ?? 0}
             trimYAxisAtTop
           />
         </View>
