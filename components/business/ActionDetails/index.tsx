@@ -21,7 +21,6 @@ import { View } from 'react-native';
 
 import { ACTION_DETAILS_SECTIONS } from './components/ActionDetailsSection/constants';
 import SkeletonActionPage from './components/SkeletonActionPage';
-import { FULL_ACTIONS } from './constants';
 
 export default function ActionDetails({
   id,
@@ -55,7 +54,6 @@ export default function ActionDetails({
     if (ticker && stocksData?.data && stocksData.data.length > 0) {
       return stocksData.data[0] as Action;
     }
-    return FULL_ACTIONS.find(action => action.id === id);
   }, [ticker, stocksData, id]);
 
   const {
