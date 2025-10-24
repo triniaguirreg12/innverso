@@ -19,7 +19,6 @@ import { getPercentageAndDifferencePerValue } from '@/utils/market';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { View } from 'react-native';
 
-import SkeletonPropertyItem from '../Market/RealEstateSkeleton/SkeletonPropertyItem';
 import { ACTION_DETAILS_SECTIONS } from './components/ActionDetailsSection/constants';
 import SkeletonActionPage from './components/SkeletonActionPage';
 import { FULL_ACTIONS } from './constants';
@@ -113,6 +112,7 @@ export default function ActionDetails({
           selectedPeriod={selectedPeriod}
           setScrollable={setScrollable}
           getPointerLabelComponent={period => pointerLabelComponent(period, getPeriodType)}
+          isLoading={isFetchingStockPeriod}
         />
         <GraphTimePeriods
           selectedPeriod={selectedPeriod}

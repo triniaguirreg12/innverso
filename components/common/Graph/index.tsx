@@ -1,3 +1,4 @@
+import SkeletonGraph from '@/components/business/ActionDetails/components/SkeletonGraph';
 import { ComponentColors } from '@/constants/Colors';
 import { HistoricalData, HistoricalDataValue } from '@/lib/types/actions';
 import { useEffect, useState } from 'react';
@@ -12,6 +13,7 @@ export interface GraphProps<T> {
   getPointerLabelComponent: (
     selectedPeriod: T
   ) => (items: { date: Date; value: number }[]) => React.ReactNode;
+  isLoading: boolean;
 }
 
 export default function Graph<T>({
@@ -19,10 +21,12 @@ export default function Graph<T>({
   historicalPrices,
   setScrollable,
   selectedPeriod,
-  getPointerLabelComponent
+  getPointerLabelComponent,
+  isLoading
 }: GraphProps<T>) {
   const [width, setWidth] = useState(0);
   const [spacing, setSpacing] = useState(0);
+  const [chartHeight, setChartHeight] = useState<number>(200);
 
   useEffect(() => {
     if (historicalPrices?.values.length) {
@@ -39,55 +43,66 @@ export default function Graph<T>({
         }
       }}
     >
-      <LineChart
-        animateOnDataChange
-        hideDataPoints
-        hideAxesAndRules
-        disableScroll
-        initialSpacing={0}
-        endSpacing={0}
-        width={width}
-        spacing={spacing}
-        hideYAxisText
-        animationDuration={1000}
-        onDataChangeAnimationDuration={300}
-        hideRules
-        areaChart
-        color={ComponentColors.secondary['500']}
-        startFillColor={ComponentColors.secondary['300']}
-        endFillColor={ComponentColors.secondary['300']}
-        startOpacity={0.2}
-        endOpacity={0.01}
-        data={historicalPrices?.values.map(value => ({
-          value: value.price,
-          date: new Date(value.timestamp * 1000)
-        }))}
-        pointerConfig={{
-          pointerColor: ComponentColors.secondary['300'],
-          pointerStripColor: ComponentColors.secondary['300'],
-          activatePointersInstantlyOnTouch: true,
-          pointerLabelWidth: 100,
-          onTouchStart: () => {
-            setScrollable(false);
-          },
-          onTouchEnd: () => {
-            setScrollable(true);
-          },
-          pointerLabelComponent: getPointerLabelComponent(selectedPeriod),
-          shiftPointerLabelY: 45,
-          shiftPointerLabelX: -40
-        }}
-        getPointerProps={(value: { pointerIndex: number; pointerX: number; pointerY: number }) => {
-          if (value.pointerX === 0) {
-            setHistoricalSelectedDataValue(null);
-            return;
-          }
+      {isLoading ? (
+        <SkeletonGraph height={chartHeight} />
+      ) : (
+        <View
+          onLayout={e => {
+            const h = e.nativeEvent.layout.height;
+            if (h && h !== chartHeight) setChartHeight(h);
+          }}
+        >
+          <LineChart
+            animateOnDataChange
+            hideDataPoints
+            hideAxesAndRules
+            disableScroll
+            initialSpacing={0}
+            endSpacing={0}
+            width={width}
+            spacing={spacing}
+            hideYAxisText
+            animationDuration={1000}
+            onDataChangeAnimationDuration={300}
+            hideRules
+            areaChart
+            color={ComponentColors.secondary['500']}
+            startFillColor={ComponentColors.secondary['300']}
+            endFillColor={ComponentColors.secondary['300']}
+            startOpacity={0.2}
+            endOpacity={0.01}
+            data={historicalPrices?.values.map(value => ({
+              value: value.price,
+              date: new Date(value.timestamp * 1000)
+            }))}
+            pointerConfig={{
+              pointerColor: ComponentColors.secondary['300'],
+              pointerStripColor: ComponentColors.secondary['300'],
+              activatePointersInstantlyOnTouch: true,
+              pointerLabelWidth: 100,
+              onTouchStart: () => {
+                setScrollable(false);
+              },
+              onTouchEnd: () => {
+                setScrollable(true);
+              },
+              pointerLabelComponent: getPointerLabelComponent(selectedPeriod),
+              shiftPointerLabelY: 45,
+              shiftPointerLabelX: -40
+            }}
+            getPointerProps={(value: { pointerIndex: number; pointerX: number; pointerY: number }) => {
+              if (value.pointerX === 0) {
+                setHistoricalSelectedDataValue(null);
+                return;
+              }
 
-          setHistoricalSelectedDataValue(historicalPrices?.values[value.pointerIndex] || null);
-        }}
-        yAxisOffset={historicalPrices?.minPrice}
-        trimYAxisAtTop
-      />
+              setHistoricalSelectedDataValue(historicalPrices?.values[value.pointerIndex] || null);
+            }}
+            yAxisOffset={historicalPrices?.minPrice}
+            trimYAxisAtTop
+          />
+        </View>
+      )}
     </View>
   );
 }
