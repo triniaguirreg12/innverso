@@ -13,7 +13,7 @@ export interface GraphProps<T> {
   getPointerLabelComponent: (
     selectedPeriod: T
   ) => (items: { date: Date; value: number }[]) => React.ReactNode;
-  isLoading: boolean;
+  isLoading?: boolean;
 }
 
 export default function Graph<T>({
@@ -22,7 +22,7 @@ export default function Graph<T>({
   setScrollable,
   selectedPeriod,
   getPointerLabelComponent,
-  isLoading
+  isLoading = false
 }: GraphProps<T>) {
   const [width, setWidth] = useState(0);
   const [spacing, setSpacing] = useState(0);

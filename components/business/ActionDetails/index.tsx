@@ -8,7 +8,6 @@ import {
 } from '@/components/common/Graph/utils';
 import GraphTimePeriods from '@/components/common/GraphTimePeriods';
 import TitleSection from '@/components/common/TitleSection';
-import { dSizeX3, dSizeX5, dSizeX6, dSizeX12_5 } from '@/constants/dimensions';
 import { TIME_PERIODS } from '@/constants/market';
 import { Screens } from '@/constants/screens';
 import { useStocks } from '@/lib/api/stocks';
@@ -102,8 +101,8 @@ export default function ActionDetails({
           lastPrice={action.lastPrice}
           historicalSelectedDataValue={historicalSelectedDataValue}
           percentage={percentage}
-          Icon={action.icon}
           isLoading={isFetchingStockPeriod}
+          isAction
         />
         <Graph
           key={`${selectedPeriod}-${action.id}`}

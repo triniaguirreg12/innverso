@@ -1,6 +1,8 @@
 import ProfitTag from '@/components/common/ProfitTag';
 import SkeletonProfitTag from '@/components/common/SkeletonProfitTag';
+import { dSizeX1_25, dSizeX2_25 } from '@/constants/dimensions';
 import { formatUsdValue } from '@/utils/format';
+import { Image } from 'expo-image';
 import { Text, View } from 'react-native';
 
 export interface TitleSectionProps {
@@ -9,8 +11,8 @@ export interface TitleSectionProps {
   lastPrice: number;
   historicalSelectedDataValue: { price: number } | null;
   percentage: number;
-  Icon: React.FC<any>;
-  isLoading: boolean;
+  isAction?: boolean;
+  isLoading?: boolean;
 }
 
 export default function TitleSection({
@@ -19,14 +21,18 @@ export default function TitleSection({
   lastPrice,
   historicalSelectedDataValue,
   percentage,
-  Icon,
-  isLoading
+  isAction = false,
+  isLoading = false
 }: TitleSectionProps) {
+  const logoUrl = isAction
+    ? `${process.env.EXPO_PUBLIC_LOGOS_API_URL}/symbol/${symbol}`
+    : `${process.env.EXPO_PUBLIC_LOGOS_API_URL}/crypto/${symbol}`;
+
   return (
-    <View className="mb-4 flex-col items-start justify-between">
-      <View className="mb-2 flex-row items-center justify-center">
-        <Icon height={24} width={24} />
-        <Text className="ml-2 text-2xl font-medium text-white">
+    <View className="mb-4 w-full flex-col items-start justify-between">
+      <View className="mb-4 w-full flex-row items-center">
+        <Image source={logoUrl} style={{ width: dSizeX2_25, height: dSizeX2_25, borderRadius: dSizeX1_25 }} />
+        <Text className="ml-4 flex-1 text-2xl font-medium text-white" numberOfLines={2}>
           {name} - {symbol}
         </Text>
       </View>
