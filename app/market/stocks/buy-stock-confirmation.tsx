@@ -86,7 +86,7 @@ export default function BuyStockTokensConfirmationScreen() {
           router.push({
             pathname: Screens.PURCHASE_CONFIRMATIONS,
             params: {
-              status: PurchaseStatus.ERROR,
+              status: PurchaseStatus.SUCCESS,
               source: PurchaseSource.STOCKS,
               confirmationTitleText: confirmationTitleText,
               confirmationDescriptionText: tMarket('stockWarningDisclaimerDescription')
