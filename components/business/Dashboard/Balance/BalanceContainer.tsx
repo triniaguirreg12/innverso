@@ -8,8 +8,8 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 
-import Button from '../../common/Button';
-import Modal from '../../common/Modals/Modal';
+import Button from '../../../common/Button';
+import Modal from '../../../common/Modals/Modal';
 
 type DialogKey = 'current' | 'forStocks';
 

@@ -1,9 +1,10 @@
-import ProfitTag from '@/components/common/ProfitTag';
-import SkeletonProfitTag from '@/components/common/SkeletonProfitTag';
 import { dSizeX1_25, dSizeX2_25 } from '@/constants/dimensions';
 import { formatUsdValue } from '@/utils/format';
 import { Image } from 'expo-image';
 import { Text, View } from 'react-native';
+
+import ProfitTag from '../ProfitTag/ProfitTag';
+import SkeletonProfitTag from '../ProfitTag/SkeletonProfitTag';
 
 export interface TitleSectionProps {
   name: string;

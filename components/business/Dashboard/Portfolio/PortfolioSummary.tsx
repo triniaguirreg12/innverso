@@ -6,8 +6,8 @@ import { usePortfolioProfitPercentage, usePortfolioTotal } from '@/lib/store';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 
-import Button from '../../common/Button';
-import ProfitTag from '../../common/ProfitTag';
+import Button from '../../../common/Button';
+import ProfitTag from '../../../common/ProfitTag/ProfitTag';
 
 export default function PortfolioSummary() {
   const { t: tDashboard } = useTranslation(TRANSLATIONS_NAMESPACES.DASHBOARD);

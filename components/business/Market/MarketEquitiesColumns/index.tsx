@@ -1,4 +1,4 @@
-import ProfitTag from '@/components/common/ProfitTag';
+import ProfitTag from '@/components/common/ProfitTag/ProfitTag';
 import { ColumnDef } from '@/components/common/Table/types';
 import { StockMarketData } from '@/lib/types/market';
 import { formatUsdValue } from '@/utils/format';
