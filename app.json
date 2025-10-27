@@ -40,8 +40,7 @@
           "backgroundColor": "#20282F"
         }
       ],
-      "expo-video",
-      "expo-secure-store"
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true
