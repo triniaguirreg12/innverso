@@ -7,22 +7,26 @@ import InformationList from '@/components/common/InformationLine/InformationList
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import WarningDisclaimer from '@/components/common/WarningDisclaimer';
 import { cardShadow, translucentShadowColor } from '@/constants/Colors';
+import { PurchaseSource, PurchaseStatus } from '@/constants/purchase';
 import { Screens } from '@/constants/screens';
-import { STOCK_CONFIRMATION_INFORMATION_LINES } from '@/constants/stocks';
+import { STOCK_CONFIRMATION_INFORMATION_LINES, StocksSide } from '@/constants/stocks';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { useBuyStocks } from '@/lib/api/stocks';
 import { useBalance } from '@/lib/store';
 import { formatUsdValue } from '@/utils/format';
 import { getStockInformationLines } from '@/utils/market';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function BuyStockTokensConfirmationScreen() {
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
   const { id, name, ticker, lastPrice, quantity, totalValue } = useLocalSearchParams();
   const { subtractFromStocksBalance, addToPortfolioBalance } = useBalance();
+
+  const { mutate: buyStocksMutation, isPending } = useBuyStocks();
 
   const parsedQuantity = useMemo(() => {
     return quantity ? Number(quantity) : 0;
@@ -68,32 +72,80 @@ export default function BuyStockTokensConfirmationScreen() {
   }, [tMarket, total, name]);
 
   const handleBuyTokensOnPress = useCallback(() => {
-    subtractFromStocksBalance(total);
-    addToPortfolioBalance(parsedTotalValue);
-    router.push({
-      pathname: Screens.PURCHASE_CONFIRMATIONS,
-      params: {
-        confirmationTitleText: confirmationTitleText,
-        confirmationDescriptionText: tMarket('stockWarningDisclaimerDescription')
+    buyStocksMutation(
+      {
+        contractId: id as string,
+        quantity: parsedQuantity,
+        price: parsedLastPrice,
+        side: StocksSide.BUY
+      },
+      {
+        onSuccess: () => {
+          subtractFromStocksBalance(total);
+          addToPortfolioBalance(parsedTotalValue);
+          router.push({
+            pathname: Screens.PURCHASE_CONFIRMATIONS,
+            params: {
+              status: PurchaseStatus.ERROR,
+              source: PurchaseSource.STOCKS,
+              confirmationTitleText: confirmationTitleText,
+              confirmationDescriptionText: tMarket('stockWarningDisclaimerDescription')
+            }
+          });
+        },
+        onError: (error: unknown) => {
+          console.error('Failed to buy stocks:', error);
+          router.push({
+            pathname: Screens.PURCHASE_CONFIRMATIONS,
+            params: {
+              status: PurchaseStatus.ERROR,
+              source: PurchaseSource.STOCKS
+            }
+          });
+        }
       }
-    });
-  }, [confirmationTitleText, total]);
+    );
+  }, [
+    id,
+    buyStocksMutation,
+    parsedQuantity,
+    parsedLastPrice,
+    total,
+    parsedTotalValue,
+    confirmationTitleText,
+    subtractFromStocksBalance,
+    addToPortfolioBalance,
+    tMarket
+  ]);
 
   return (
     <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
         <PrimaryAppBar title={tMarket('buyStock')} />
-        <SafeAreaScrollView contentContainerClassName="gap-y-8" className="flex-1 flex-col px-7 pt-4">
+        <SafeAreaScrollView className="flex-1 flex-col px-7 pt-4">
+          <View className="mb-7 flex-col items-start justify-between">
+            <Text className="text-left text-xl font-medium text-primary-50">
+              {tMarket('buyTicker', { ticker: ticker })}
+            </Text>
+            <Text className="text-left text-xl font-medium text-primary-50">
+              {tMarket('buyTickerDetail', { ticker: `${name} - ${ticker}` })}
+            </Text>
+          </View>
           <View
-            className="my-2 w-full flex-col space-y-5 rounded-2xl p-3"
+            className="mb-14 w-full flex-col space-y-5 rounded-2xl p-3"
             style={[{ backgroundColor: translucentShadowColor }, cardShadow]}
           >
             <InformationList lines={tokenInformationLines} />
           </View>
           <WarningDisclaimer Icon={WarningIcon} message={tMarket('stockWarningDisclaimer')} />
         </SafeAreaScrollView>
-        <View className="flex-1 justify-end px-7 pb-4">
-          <Button className="py-5" title={tMarket('confirmPurchase')} onPress={handleBuyTokensOnPress} />
+        <View className="px-7 pb-4">
+          <Button
+            className="py-5"
+            title={isPending ? tMarket('processingPurchase') : tMarket('confirmPurchase')}
+            onPress={handleBuyTokensOnPress}
+            disabled={isPending}
+          />
         </View>
       </SafeAreaView>
     </BackgroundWrapper>

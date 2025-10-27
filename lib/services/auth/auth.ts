@@ -18,7 +18,7 @@ export const loginForPartners = async ({
 
   if (response.ok && response.data) {
     saveTokens({
-      accessToken: response.data.accessToken
+      accessToken: response.data?.access_token || ''
     });
 
     return response.data;

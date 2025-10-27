@@ -1,3 +1,4 @@
+import { StocksSide } from '@/constants/stocks';
 import { PaginationOptions } from '@/lib/types/pagination';
 import { FC } from 'react';
 import { SvgProps } from 'react-native-svg';
@@ -91,6 +92,17 @@ export interface GetStockByPeriodGraphRequestVariables {
 
 export interface GetStocksByTickersResponse {
   data: GetStock['data'];
+}
+
+export interface StocksResponse {
+  data: StocksObtainerContract[];
+}
+
+export interface StocksRequestVariables {
+  contractId: string;
+  quantity: number;
+  price: number;
+  side: StocksSide;
 }
 
 export interface Candle {

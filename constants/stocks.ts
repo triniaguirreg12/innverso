@@ -25,28 +25,10 @@ export const STOCK_INFORMATION_LINES: StockInformationLineConfig[] = [
 
 export const STOCK_CONFIRMATION_INFORMATION_LINES: StockInformationLineConfig[] = [
   {
-    label: 'productNameTitle',
-    value: 'productName',
-    valueColor: 'neutral-900',
-    getParams: data => ({ productName: data.name })
-  },
-  {
-    label: 'symbol',
-    value: 'productSymbol',
-    valueColor: 'neutral-900',
-    getParams: data => ({ symbol: data.ticker })
-  },
-  {
     label: 'tokens',
     value: 'tokenQuantity',
     valueColor: 'neutral-900',
-    getParams: data => (data.quantity ? { quantity: data.quantity } : null)
-  },
-  {
-    label: 'totalEstimatedValue',
-    value: 'amountUsd',
-    valueColor: 'neutral-900',
-    getParams: data => (data.totalValue ? { amount: formatUsdValue(data.totalValue) } : null)
+    getParams: data => (data.quantity ? { quantity: data.quantity.toFixed(5) } : null)
   },
   {
     label: 'transactionFee',
@@ -59,7 +41,18 @@ export const STOCK_CONFIRMATION_INFORMATION_LINES: StockInformationLineConfig[] 
     value: 'amountUsd',
     valueColor: 'neutral-900',
     getParams: data => (data.total ? { amount: formatUsdValue(data.total) } : null)
+  },
+  {
+    label: 'executionTime',
+    value: 'timeInHours',
+    valueColor: 'neutral-900',
+    getParams: data => ({ timeInHours: '24' })
   }
 ];
 
 export const EQUITIES_TABLE_COLUMNS_TITLE = ['symbol', 'variation', 'usdPrice'];
+
+export enum StocksSide {
+  BUY = 'BUY',
+  SELL = 'SELL'
+}

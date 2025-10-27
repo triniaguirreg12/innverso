@@ -8,6 +8,7 @@ import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { TAB_BAR_HEIGHT } from '@/constants/dimensions';
 import { useLogin } from '@/lib/api/login';
+import { authActions } from '@/lib/store';
 import { useNavigation } from 'expo-router';
 import React, { useEffect } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';

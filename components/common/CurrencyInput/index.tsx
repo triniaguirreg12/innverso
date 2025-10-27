@@ -126,7 +126,7 @@ export function CurrencyInput({
             maxLength={10}
             caretHidden={true}
           />
-          <Text className="ml-3 text-2xl font-medium text-primary-50">{currency}</Text>
+          <Text className="ml-3 text-4xl font-medium text-primary-50">{currency}</Text>
         </View>
       </TouchableOpacity>
 

@@ -6,6 +6,6 @@ export interface LoginRequestVariables {
 
 export interface LoginResponse {
   type: string;
-  accessToken: string;
-  refreshToken: string;
+  access_token: string;
+  refresh_token: string;
 }

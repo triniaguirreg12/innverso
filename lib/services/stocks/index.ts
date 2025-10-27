@@ -1,10 +1,14 @@
 import api from '@/config/api';
+import { HEADERS } from '@/constants/api';
+import { authActions } from '@/lib/store/authStore';
 import { GetStocksInfoByPeriodResponse, HistoricalData } from '@/lib/types/actions';
 import {
   GetStockByPeriodGraphRequestVariables,
   GetStocksByTickersRequestVariables,
   GetStocksByTickersResponse,
-  GetStocksInfoResponse
+  GetStocksInfoResponse,
+  StocksRequestVariables,
+  StocksResponse
 } from '@/lib/types/stocks';
 import { transformBackendStocksResponse } from '@/utils/stock';
 
@@ -41,4 +45,32 @@ export const getStockByPeriodGraph = async ({
     return response.data;
   }
   throw new Error(response.problem || 'Failed to fetch stock by period graph');
+};
+
+export const buyStocks = async ({ contractId, quantity, price, side }: StocksRequestVariables) => {
+  const accessToken = authActions.getAccessToken();
+  if (!accessToken) {
+    throw new Error('No access token available');
+  }
+
+  const response = await api.post<StocksResponse>(
+    '/stocks',
+    {
+      contractId,
+      quantity,
+      price,
+      side
+    },
+    {
+      headers: {
+        [HEADERS.AUTHORIZATION]: `Bearer ${accessToken}`
+      }
+    }
+  );
+
+  if (response.ok && response.data) {
+    return response;
+  }
+
+  throw new Error(response.problem || 'Failed to buy stocks');
 };
