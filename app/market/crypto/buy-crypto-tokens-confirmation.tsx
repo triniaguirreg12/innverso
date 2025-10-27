@@ -1,11 +1,9 @@
 import background from '@/assets/images/background-3.png';
-import WarningIcon from '@/assets/svg/warning.svg';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import Button from '@/components/common/Button';
 import InformationList from '@/components/common/InformationLine/InformationList';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
-import WarningDisclaimer from '@/components/common/WarningDisclaimer';
 import { cardShadow, translucentShadowColor } from '@/constants/Colors';
 import { CRYPTO_CONFIRMATION_INFORMATION_LINES } from '@/constants/crypto';
 import { Screens } from '@/constants/screens';

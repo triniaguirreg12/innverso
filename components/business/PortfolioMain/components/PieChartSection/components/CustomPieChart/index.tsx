@@ -1,6 +1,6 @@
 import DownArrow from '@/assets/svg/down-arrow.svg';
 import UpArrow from '@/assets/svg/up-arrow.svg';
-import ProfitTag from '@/components/common/ProfitTag';
+import ProfitTag from '@/components/common/ProfitTag/ProfitTag';
 import { ComponentColors } from '@/constants/Colors';
 import { dSize } from '@/constants/dimensions';
 import { formatUsdValue } from '@/utils/format';

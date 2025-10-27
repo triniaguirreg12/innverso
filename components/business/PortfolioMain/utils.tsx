@@ -1,7 +1,7 @@
 import Hourglass from '@/assets/svg/hourglass.svg';
 import Tick from '@/assets/svg/tick.svg';
 import UpAndDownSorting from '@/assets/svg/up-and-down-sorting.svg';
-import ProfitTag from '@/components/common/ProfitTag';
+import ProfitTag from '@/components/common/ProfitTag/ProfitTag';
 import { ColumnDef } from '@/components/common/Table/types';
 import { ComponentColors } from '@/constants/Colors';
 import { dSize } from '@/constants/dimensions';

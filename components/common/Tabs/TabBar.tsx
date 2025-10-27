@@ -5,6 +5,18 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { SvgProps } from 'react-native-svg';
 
 export default function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
+  const shouldHideTabBar = Object.values(descriptors).some(
+    descriptor =>
+      descriptor.options.tabBarStyle &&
+      typeof descriptor.options.tabBarStyle === 'object' &&
+      'display' in descriptor.options.tabBarStyle &&
+      descriptor.options.tabBarStyle.display === 'none'
+  );
+
+  if (shouldHideTabBar) {
+    return null;
+  }
+
   return (
     <View className="absolute bottom-5 left-0 right-0 bg-transparent">
       <View className="mx-5 mb-4 flex-row items-center justify-between rounded-full bg-primary-800 py-4">

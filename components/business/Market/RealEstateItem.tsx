@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 import * as Progress from 'react-native-progress';
 
-import ProfitTag from '../../common/ProfitTag';
+import ProfitTag from '../../common/ProfitTag/ProfitTag';
 import RealEstateItemDetailsLine from './RealEstateItemDetailsLine';
 
 export default function RealEstateItem({ data, onPress }: RealEstateItemProps) {

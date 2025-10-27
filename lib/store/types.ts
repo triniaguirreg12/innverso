@@ -22,3 +22,16 @@ export interface BalanceState {
   addToPortfolioBalance: (amount: number) => void;
   clearBalances: () => void;
 }
+
+export interface AuthTokens {
+  accessToken: string | null;
+}
+
+export interface AuthState {
+  tokens: AuthTokens;
+  isAuthenticated: boolean;
+  setTokens: (tokens: AuthTokens) => void;
+  setAccessToken: (accessToken: string) => void;
+  clearTokens: () => void;
+  getAccessToken: () => string | null;
+}
