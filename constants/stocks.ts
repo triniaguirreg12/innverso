@@ -28,7 +28,7 @@ export const STOCK_CONFIRMATION_INFORMATION_LINES: StockInformationLineConfig[] 
     label: 'tokens',
     value: 'tokenQuantity',
     valueColor: 'neutral-900',
-    getParams: data => (data.quantity ? { quantity: data.quantity.toFixed(5) } : null)
+    getParams: data => (data.quantity ? { quantity: data.quantity } : null)
   },
   {
     label: 'transactionFee',

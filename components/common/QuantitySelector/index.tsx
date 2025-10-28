@@ -25,12 +25,14 @@ export default function QuantitySelector({
     const newValue = Math.max(value - step, min);
     onValueChange(newValue);
   };
+  const isMaximumReached = value >= max;
+  const isMinimumReached = value <= min;
 
-  const isDecrementDisabled = false; // TODO: add disabled state
-  const isIncrementDisabled = false; // TODO: add disabled state
+  const isDecrementDisabled = isMinimumReached || disabled;
+  const isIncrementDisabled = isMaximumReached || disabled;
 
   return (
-    <View className="bg-secondary-500 flex-row items-center justify-center rounded-full p-1">
+    <View className="flex-row items-center justify-center rounded-full bg-secondary-500 p-1">
       <MinusIcon
         onPress={handleDecrement}
         height={dSizeX2_5}
