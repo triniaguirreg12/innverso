@@ -1,7 +1,5 @@
 import api from '@/config/api';
-import { HEADERS } from '@/constants/api';
-import { authActions } from '@/lib/store/authStore';
-import { GetStocksInfoByPeriodResponse, HistoricalData } from '@/lib/types/actions';
+import { GetStocksInfoByPeriodResponse } from '@/lib/types/actions';
 import {
   GetStockByPeriodGraphRequestVariables,
   GetStocksByTickersRequestVariables,
@@ -48,25 +46,12 @@ export const getStockByPeriodGraph = async ({
 };
 
 export const buyStocks = async ({ contractId, quantity, price, side }: StocksRequestVariables) => {
-  const accessToken = authActions.getAccessToken();
-  if (!accessToken) {
-    throw new Error('No access token available');
-  }
-
-  const response = await api.post<StocksResponse>(
-    '/stocks',
-    {
-      contractId,
-      quantity,
-      price,
-      side
-    },
-    {
-      headers: {
-        [HEADERS.AUTHORIZATION]: `Bearer ${accessToken}`
-      }
-    }
-  );
+  const response = await api.post<StocksResponse>('/stocks', {
+    contractId,
+    quantity,
+    price,
+    side
+  });
 
   if (response.ok && response.data) {
     return response;

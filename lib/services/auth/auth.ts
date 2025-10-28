@@ -1,5 +1,6 @@
 import api from '@/config/api';
 import { saveTokens } from '@/lib/services/auth/tokenStorage';
+import { authActions } from '@/lib/store/authStore';
 import { balanceActions } from '@/lib/store/balanceStore';
 import { LoginRequestVariables, LoginResponse } from '@/lib/types/login';
 

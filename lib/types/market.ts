@@ -39,16 +39,21 @@ export type RealEstateData = {
 export type ActionsData = {
   id: number;
   name: string;
+  ticker: string;
   quantity: number;
   yieldPercentage: number;
   yieldValue: number;
   totalInvested: number;
   className?: string;
+  contractId?: number;
+  percentageOfTotalValue?: number;
+  totalValuePerInvestment?: number;
 };
 
 export type CryptoData = {
   id: number;
   name: string;
+  symbol: string;
   quantity: number;
   yieldPercentage: number;
   yieldValue: number;
@@ -87,4 +92,9 @@ export type PortfolioData =
       type: PortfolioInfoTab.ACTIONS;
       percentageYielded: number;
       data: ActionsData[];
+    }
+  | {
+      type: PortfolioInfoTab.CRYPTO;
+      percentageYielded: number;
+      data: CryptoData[];
     };

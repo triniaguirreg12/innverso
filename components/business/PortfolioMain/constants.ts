@@ -46,13 +46,14 @@ export const PORTFOLIO_REAL_ESTATE_MOCKED_PIE_CHART_DATA: PortfolioData = {
 };
 
 // Mock data for Acciones (Stocks) portfolio
-export const PORTFOLIO_ACCIONES_MOCKED_PIE_CHART_DATA = {
+export const PORTFOLIO_ACCIONES_MOCKED_PIE_CHART_DATA: PortfolioData = {
   type: PortfolioInfoTab.ACTIONS,
   percentageYielded: 12.35,
   data: [
     {
       id: 1,
       name: 'Apple Inc.',
+      ticker: 'AAPL',
       quantity: 10,
       yieldValue: 50000,
       yieldPercentage: 8.5,
@@ -62,6 +63,7 @@ export const PORTFOLIO_ACCIONES_MOCKED_PIE_CHART_DATA = {
     {
       id: 2,
       name: 'Microsoft Corp.',
+      ticker: 'MSFT',
       quantity: 5,
       yieldValue: 75000,
       yieldPercentage: 12.3,
@@ -71,6 +73,7 @@ export const PORTFOLIO_ACCIONES_MOCKED_PIE_CHART_DATA = {
     {
       id: 3,
       name: 'Tesla Inc.',
+      ticker: 'TSLA',
       quantity: 8,
       yieldValue: 40000,
       yieldPercentage: 15.7,
@@ -81,7 +84,7 @@ export const PORTFOLIO_ACCIONES_MOCKED_PIE_CHART_DATA = {
 };
 
 // Mock data for Crypto portfolio
-export const PORTFOLIO_CRYPTO_MOCKED_PIE_CHART_DATA = {
+export const PORTFOLIO_CRYPTO_MOCKED_PIE_CHART_DATA: PortfolioData = {
   type: PortfolioInfoTab.CRYPTO,
   percentageYielded: 8.7,
   data: [
