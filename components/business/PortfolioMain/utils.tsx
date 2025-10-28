@@ -5,13 +5,15 @@ import ProfitTag from '@/components/common/ProfitTag/ProfitTag';
 import { ColumnDef } from '@/components/common/Table/types';
 import { ComponentColors } from '@/constants/Colors';
 import { dSize } from '@/constants/dimensions';
-import { ActionsData, CryptoData, PropertyStatus, RealEstateData } from '@/lib/types/market';
+import { ActionsData, CryptoData, PortfolioData, PropertyStatus, RealEstateData } from '@/lib/types/market';
+import { GetPortfolioResponse } from '@/lib/types/portfolio';
 import { formatPercentageValue, formatUsdValue } from '@/utils/format';
 import cn from 'classnames';
 import { TFunction } from 'i18next';
 import { Text, View } from 'react-native';
 
 import { PortfolioInfoTab } from './components/PortfolioTabs/components/PortfolioTab';
+import { PIE_CHART_COLORS } from './constants';
 
 const getStatusIcon = (status: PropertyStatus) => {
   switch (status) {
@@ -25,7 +27,7 @@ const getStatusIcon = (status: PropertyStatus) => {
 export const getColumns = (
   activeTab: PortfolioInfoTab,
   tPortfolio: TFunction
-): ColumnDef<RealEstateData | ActionsData>[] => {
+): ColumnDef<RealEstateData | ActionsData | CryptoData>[] => {
   const headerClassName = 'text-md font-medium text-white';
 
   if (activeTab === PortfolioInfoTab.REAL_ESTATE) {
@@ -42,10 +44,10 @@ export const getColumns = (
 const getActionsColumns = (
   headerClassName: string,
   tPortfolio: TFunction
-): ColumnDef<ActionsData | RealEstateData>[] => {
+): ColumnDef<ActionsData | RealEstateData | CryptoData>[] => {
   return [
     {
-      accessorKey: 'name',
+      accessorKey: 'ticker',
       header: () => <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('asset')}</Text>,
       columnClassName: 'items-start justify-center'
     },
@@ -61,7 +63,7 @@ const getActionsColumns = (
         <Text className={cn(headerClassName, 'text-center text-xl')}>{tPortfolio('yieldValue')}</Text>
       ),
       cell: (row: RealEstateData | ActionsData | CryptoData, cellClassName: string) => (
-        <Text className={cellClassName}>{formatUsdValue((row as ActionsData).yieldValue, 0)}</Text>
+        <Text className={cellClassName}>{formatUsdValue((row as ActionsData).yieldValue, 2)}</Text>
       )
     },
     {
@@ -80,7 +82,7 @@ const getActionsColumns = (
 const getRealEstateColumns = (
   headerClassName: string,
   tPortfolio: TFunction
-): ColumnDef<ActionsData | RealEstateData>[] => {
+): ColumnDef<ActionsData | RealEstateData | CryptoData>[] => {
   return [
     {
       accessorKey: 'name',
@@ -170,3 +172,25 @@ const getCryptoColumns = (
     }
   ];
 };
+
+export function mapPortfolioToActionsData(portfolio: GetPortfolioResponse): PortfolioData {
+  const { stocks } = portfolio;
+
+  return {
+    type: PortfolioInfoTab.ACTIONS,
+    percentageYielded: stocks.yieldPercentage,
+    data: stocks.investedAssets.map((stock, index) => ({
+      id: stock.contractId,
+      name: stock.name,
+      quantity: stock.quantity,
+      yieldValue: stock.totalYield,
+      yieldPercentage: stock.yieldPercentage,
+      totalInvested: stock.totalInvested,
+      className: `bg-pie-chart-color-${(index % PIE_CHART_COLORS.length) + 1}`,
+      totalValuePerInvestment: stock.totalValuePerInvestment,
+      percentageOfTotalValue: stock.percentageOfTotalValue,
+      ticker: stock.ticker,
+      contractId: stock.contractId
+    }))
+  };
+}

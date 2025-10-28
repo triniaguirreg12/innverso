@@ -1,12 +1,11 @@
 import Table from '@/components/common/Table';
 import { ColumnDef } from '@/components/common/Table/types';
-
-import { ActionsData, PortfolioData, RealEstateData } from '../../constants';
+import { ActionsData, CryptoData, PortfolioData, RealEstateData } from '@/lib/types/market';
 
 export interface PortfolioSummarySectionProps {
   data: PortfolioData['data'];
-  columns: ColumnDef<RealEstateData | ActionsData>[];
-  onRowTap?: (row: RealEstateData | ActionsData) => void;
+  columns: ColumnDef<RealEstateData | ActionsData | CryptoData>[];
+  onRowTap?: (row: RealEstateData | ActionsData | CryptoData) => void;
 }
 
 export default function PortfolioSummarySection({ data, columns, onRowTap }: PortfolioSummarySectionProps) {
