@@ -30,6 +30,7 @@ export default function PurchaseConfirmationScreen() {
       pathname: Screens.DASHBOARD
     });
   }, []);
+
   if (purchaseStatus === PurchaseStatus.ERROR) {
     return (
       <BackgroundWrapper background={background}>

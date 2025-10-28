@@ -3,6 +3,7 @@ import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import Button from '@/components/common/Button';
 import { CurrencyInput } from '@/components/common/CurrencyInput';
+import QuantitySelector from '@/components/common/QuantitySelector';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
@@ -16,19 +17,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 export default function BuyStockActionsScreen() {
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
   const { id, name, symbol, lastPrice } = useLocalSearchParams();
-  const [usdAmount, setUsdAmount] = useState(0.0);
+  const [quantity, setQuantity] = useState(1);
 
   const parsedLastPrice = useMemo(() => {
     return lastPrice ? Number(lastPrice) : 0;
   }, [lastPrice]);
 
-  const handleAmountChange = useCallback((newAmount: number) => {
-    setUsdAmount(newAmount);
-  }, []);
-
-  const equivalentQuantity = useMemo(() => {
-    return parsedLastPrice > 0 ? usdAmount / parsedLastPrice : 0;
-  }, [usdAmount, parsedLastPrice]);
+  const totalValue = useMemo(() => {
+    return parsedLastPrice * quantity;
+  }, [parsedLastPrice, quantity]);
 
   const handleCalculateFeeOnPress = useCallback(() => {
     router.push({
@@ -37,13 +34,18 @@ export default function BuyStockActionsScreen() {
         id: id,
         name: name,
         ticker: symbol,
-        quantity: equivalentQuantity,
-        totalValue: usdAmount
+        quantity: quantity,
+        totalValue: totalValue,
+        lastPrice: parsedLastPrice
       }
     });
-  }, [id, name, symbol, equivalentQuantity, usdAmount]);
+  }, [id, name, symbol, quantity, totalValue, parsedLastPrice]);
 
   const currentBalance = useStocksBalance();
+
+  const maxQuantity = useMemo(() => {
+    return Math.floor(Number(currentBalance) / parsedLastPrice);
+  }, [currentBalance, parsedLastPrice]);
 
   return (
     <BackgroundWrapper background={background}>
@@ -58,18 +60,11 @@ export default function BuyStockActionsScreen() {
               {tMarket('buyTickerDetail', { ticker: `${name} - ${symbol}` })}
             </Text>
           </View>
-          <View className="mb-7 flex-col items-center justify-between">
-            <CurrencyInput
-              value={usdAmount}
-              onChangeValue={handleAmountChange}
-              placeholder="0.00"
-              currency="USD"
-              minValue={0}
-            />
-            <Text className="text-center text-xl font-normal text-primary-400">
-              {tMarket('aproxQuantity', {
-                quantity: Number(equivalentQuantity).toLocaleString(),
-                symbol: symbol
+          <View className="mb-4 flex-col items-center justify-between">
+            <QuantitySelector value={quantity} onValueChange={setQuantity} min={1} max={maxQuantity} />
+            <Text className="mt-5 text-center text-xl font-normal text-primary-400">
+              {tMarket('aproxUsd', {
+                amount: Number(totalValue).toLocaleString()
               })}
             </Text>
           </View>
@@ -84,7 +79,7 @@ export default function BuyStockActionsScreen() {
             className="py-5"
             title={tMarket('calculateFee')}
             onPress={handleCalculateFeeOnPress}
-            disabled={usdAmount <= 0}
+            disabled={quantity <= 0}
           />
         </View>
       </SafeAreaView>
