@@ -12,7 +12,7 @@ export const ComponentColors = {
   progressBar: '#4B4B4B',
   progressBarUnfilled: '#E5E5E5',
   backgroundGrey: '#F0F0F0',
-  disabledButtonGrey: '#E5E5E5',
+  disabledButtonGrey: '#34343452',
   enabledButtonGrey: '#343434',
   blueBayoux: '#4B5F6F',
   shark: '#25292D',
