@@ -6,6 +6,6 @@ import { createQuery } from 'react-query-kit';
 export const usePortfolio = createQuery<GetPortfolioResponse, void, ApiErrorResponse<GetPortfolioResponse>>({
   queryKey: ['/portfolio'],
   fetcher: () => getPortfolio(),
-  staleTime: 0, // Always consider data stale - force refetch
+  staleTime: 0,
   refetchOnMount: true
 });

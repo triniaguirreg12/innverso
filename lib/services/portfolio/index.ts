@@ -2,9 +2,7 @@ import api from '@/config/api';
 import { GetPortfolioResponse } from '@/lib/types/portfolio';
 
 export const getPortfolio = async () => {
-  // Add timestamp to prevent HTTP caching
-  const timestamp = new Date().getTime();
-  const response = await api.get<GetPortfolioResponse>(`/portfolio?_t=${timestamp}`);
+  const response = await api.get<GetPortfolioResponse>(`/portfolio`);
 
   if (response.ok && response.data) {
     return response.data;
