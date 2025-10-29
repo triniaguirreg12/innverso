@@ -3,6 +3,8 @@ import { BuyRealEstateRequestVariables, BuyRealEstateResponse } from '@/lib/type
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ApiErrorResponse } from 'apisauce';
 
+import { handleServerResponse } from '../handleServerResponse';
+
 export function useBuyRealEstate() {
   const queryClient = useQueryClient();
 
@@ -12,15 +14,8 @@ export function useBuyRealEstate() {
     BuyRealEstateRequestVariables
   >({
     mutationKey: ['buyRealEstate'],
-    mutationFn: async (variables: BuyRealEstateRequestVariables) => {
-      const response = await buyRealEstate(variables);
-
-      if (response.ok && response.data) {
-        return response.data;
-      }
-
-      throw new Error(response.problem || 'Failed to buy real estate');
-    },
+    mutationFn: (variables: BuyRealEstateRequestVariables) =>
+      buyRealEstate(variables).then(handleServerResponse),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/real-estate/holdings'] });
     }

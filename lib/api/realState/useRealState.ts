@@ -9,6 +9,8 @@ import { getNextPageParam } from '@/utils/pagination';
 import type { ApiErrorResponse } from 'apisauce';
 import { createInfiniteQuery, createQuery } from 'react-query-kit';
 
+import { handleServerResponse } from '../handleServerResponse';
+
 export const useInfiniteProperties = createInfiniteQuery<
   GetPropertiesResponse,
   GetPropertiesRequestVariables,
@@ -19,7 +21,7 @@ export const useInfiniteProperties = createInfiniteQuery<
     return getProperties({
       ...variables,
       offset: pageParam ?? 0
-    });
+    }).then(handleServerResponse);
   },
   getNextPageParam: lastPage => getNextPageParam(lastPage.pagination),
   initialPageParam: 0
@@ -31,5 +33,5 @@ export const useProperty = createQuery<
   ApiErrorResponse<GetPropertyByIdResponse>
 >({
   queryKey: ['/real-estate/properties/:id'],
-  fetcher: variables => getProperty(variables)
+  fetcher: variables => getProperty(variables).then(handleServerResponse)
 });
