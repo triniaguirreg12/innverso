@@ -7,9 +7,11 @@ import InformationList from '@/components/common/InformationLine/InformationList
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import WarningDisclaimer from '@/components/common/WarningDisclaimer';
 import { cardShadow, translucentShadowColor } from '@/constants/Colors';
+import { PurchaseSource, PurchaseStatus } from '@/constants/purchase';
 import { Screens } from '@/constants/screens';
 import { TOKEN_CONFIRMATION_INFORMATION_LINES } from '@/constants/tokens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { useBuyRealEstate } from '@/lib/api/realState/useBuyRealEstate';
 import { useBalance } from '@/lib/store';
 import { formatUsdValue } from '@/utils/format';
 import { getTokenInformationLines } from '@/utils/realEstate';
@@ -21,8 +23,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function BuyRealEstateTokensConfirmationScreen() {
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
-  const { realEstateItem, quantity, totalValue } = useLocalSearchParams();
+  const { realEstateItem, quantity, totalValue, id } = useLocalSearchParams();
   const { subtractFromCurrentBalance, addToPortfolioBalance } = useBalance();
+  const { mutate: buyRealEstateMutation, isPending } = useBuyRealEstate();
 
   const parsedRealEstateItem = useMemo(() => {
     try {
@@ -46,26 +49,15 @@ export default function BuyRealEstateTokensConfirmationScreen() {
     return totalValue ? Number(totalValue) : 0;
   }, [totalValue]);
 
-  // MOCK DATA
-  const transactionFee = useMemo(() => {
-    return parsedTotalValue * 0.025;
-  }, [parsedTotalValue]);
-
-  const total = useMemo(() => {
-    return parsedTotalValue + transactionFee;
-  }, [parsedTotalValue, transactionFee]);
-
   const tokenInformationLines = useMemo(() => {
     return getTokenInformationLines(
       parsedRealEstateItem,
       tMarket,
       TOKEN_CONFIRMATION_INFORMATION_LINES,
       parsedTotalValue,
-      parsedQuantity,
-      transactionFee,
-      total
+      parsedQuantity
     );
-  }, [parsedRealEstateItem, tMarket, parsedTotalValue, parsedQuantity, transactionFee, total]);
+  }, [parsedRealEstateItem, tMarket, parsedTotalValue, parsedQuantity]);
 
   const confirmationTitleText = useMemo(() => {
     return tMarket('purchaseConfirmationDescription', {
@@ -75,16 +67,46 @@ export default function BuyRealEstateTokensConfirmationScreen() {
   }, [tMarket, parsedTotalValue, parsedRealEstateItem]);
 
   const handleBuyTokensOnPress = useCallback(() => {
-    subtractFromCurrentBalance(total);
-    addToPortfolioBalance(parsedTotalValue);
-    router.push({
-      pathname: Screens.PURCHASE_CONFIRMATIONS,
-      params: {
-        confirmationTitleText: confirmationTitleText,
-        confirmationDescriptionText: tMarket('tokenWarningDisclaimer')
+    buyRealEstateMutation(
+      {
+        realEstateId: Number(id),
+        fractionsQuantity: parsedQuantity
+      },
+      {
+        onSuccess: () => {
+          subtractFromCurrentBalance(parsedTotalValue);
+          addToPortfolioBalance(parsedTotalValue);
+          router.push({
+            pathname: Screens.PURCHASE_CONFIRMATIONS,
+            params: {
+              status: PurchaseStatus.SUCCESS,
+              source: PurchaseSource.REAL_ESTATE,
+              confirmationTitleText: confirmationTitleText,
+              confirmationDescriptionText: tMarket('tokenWarningDisclaimer')
+            }
+          });
+        },
+        onError: () => {
+          router.push({
+            pathname: Screens.PURCHASE_CONFIRMATIONS,
+            params: {
+              status: PurchaseStatus.ERROR,
+              source: PurchaseSource.REAL_ESTATE
+            }
+          });
+        }
       }
-    });
-  }, [confirmationTitleText, total]);
+    );
+  }, [
+    realEstateItem,
+    buyRealEstateMutation,
+    parsedQuantity,
+    parsedTotalValue,
+    confirmationTitleText,
+    subtractFromCurrentBalance,
+    addToPortfolioBalance,
+    tMarket
+  ]);
 
   return (
     <BackgroundWrapper background={background}>
@@ -100,7 +122,12 @@ export default function BuyRealEstateTokensConfirmationScreen() {
           <WarningDisclaimer Icon={WarningIcon} message={tMarket('tokenWarningDisclaimer')} />
         </SafeAreaScrollView>
         <View className="flex-1 justify-end px-7 pb-4">
-          <Button className="py-5" title={tMarket('confirmPurchase')} onPress={handleBuyTokensOnPress} />
+          <Button
+            className="py-5"
+            title={isPending ? tMarket('processingPurchase') : tMarket('confirmPurchase')}
+            onPress={handleBuyTokensOnPress}
+            disabled={isPending}
+          />
         </View>
       </SafeAreaView>
     </BackgroundWrapper>

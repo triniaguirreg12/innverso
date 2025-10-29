@@ -1,5 +1,7 @@
 import api from '@/config/api';
 import {
+  BuyRealEstateRequestVariables,
+  BuyRealEstateResponse,
   GetPropertiesRequestVariables,
   GetPropertiesResponse,
   GetPropertyByIdRequestVariables,
@@ -33,4 +35,17 @@ export const getProperty = async (variables: GetPropertyByIdRequestVariables) =>
   }
 
   throw new Error(response.problem || 'Failed to fetch property');
+};
+
+export const buyRealEstate = async ({ realEstateId, fractionsQuantity }: BuyRealEstateRequestVariables) => {
+  const response = await api.post<BuyRealEstateResponse>('/real-estate/holdings', {
+    realEstateId,
+    fractionsQuantity
+  });
+
+  if (response.ok && response.data) {
+    return response;
+  }
+
+  throw new Error(response.problem || 'Failed to buy real estate');
 };
