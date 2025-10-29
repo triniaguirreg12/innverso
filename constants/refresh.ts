@@ -1,0 +1,3 @@
+export const DEFAULT_PULL_THRESHOLD = -80;
+export const DEFAULT_PULL_THRESHOLD_REFRESH = 80;
+export const DEFAULT_LOADER_HEIGHT = 60;
