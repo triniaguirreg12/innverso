@@ -19,7 +19,7 @@ import {
   PORTFOLIO_CRYPTO_MOCKED_PIE_CHART_DATA,
   PORTFOLIO_REAL_ESTATE_MOCKED_PIE_CHART_DATA
 } from './constants';
-import { getColumns, mapPortfolioToActionsData } from './utils';
+import { getColumns, mapPortfolioToActionsData, mapPortfolioToRealEstateData } from './utils';
 
 export default function PortfolioMain() {
   const [activeTab, setTab] = useState<PortfolioInfoTab>(PortfolioInfoTab.ACTIONS);
@@ -35,10 +35,10 @@ export default function PortfolioMain() {
 
   const currentData = useMemo(() => {
     if (activeTab === PortfolioInfoTab.CRYPTO) return PORTFOLIO_CRYPTO_MOCKED_PIE_CHART_DATA;
-    if (activeTab === PortfolioInfoTab.REAL_ESTATE) return PORTFOLIO_REAL_ESTATE_MOCKED_PIE_CHART_DATA;
 
     if (portfolio) {
-      return mapPortfolioToActionsData(portfolio);
+      if (activeTab === PortfolioInfoTab.REAL_ESTATE) return mapPortfolioToRealEstateData(portfolio);
+      if (activeTab === PortfolioInfoTab.ACTIONS) return mapPortfolioToActionsData(portfolio);
     }
 
     return PORTFOLIO_ACCIONES_MOCKED_PIE_CHART_DATA;
@@ -66,7 +66,7 @@ export default function PortfolioMain() {
     }
   };
 
-  if (isLoading && activeTab === PortfolioInfoTab.ACTIONS) {
+  if (isLoading && [PortfolioInfoTab.ACTIONS, PortfolioInfoTab.REAL_ESTATE].includes(activeTab)) {
     return (
       <View className="flex-1 pb-10">
         <PortfolioTabs activeTab={activeTab} onTabChange={setTab} />
@@ -78,7 +78,10 @@ export default function PortfolioMain() {
   return (
     <View className="flex-1 pb-10">
       <PortfolioTabs activeTab={activeTab} onTabChange={setTab} />
-      <PullToRefreshWrapper onRefresh={handleRefresh} enabled={activeTab === PortfolioInfoTab.ACTIONS}>
+      <PullToRefreshWrapper
+        onRefresh={handleRefresh}
+        enabled={[PortfolioInfoTab.ACTIONS, PortfolioInfoTab.REAL_ESTATE].includes(activeTab)}
+      >
         <PieChartSection data={currentData.data} percentageYielded={currentData.percentageYielded} />
         <PortfolioSummarySection data={currentData.data} columns={columns} onRowTap={onRowTap} />
         <TokensInformationSection show={currentData.type === PortfolioInfoTab.REAL_ESTATE} />
