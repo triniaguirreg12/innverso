@@ -1,3 +1,4 @@
+import { handleServerResponse } from '@/lib/api/handleServerResponse';
 import { getStockByPeriodGraph, getStocksByTickers } from '@/lib/services/stocks';
 import { GetStocksInfoByPeriodResponse } from '@/lib/types/actions';
 import {

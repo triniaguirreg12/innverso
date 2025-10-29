@@ -18,21 +18,9 @@ export const TOKEN_CONFIRMATION_INFORMATION_LINES: TokenInformationLineConfig[] 
     getParams: data => (data.quantity ? { quantity: data.quantity } : null)
   },
   {
-    label: 'totalEstimatedValue',
-    value: 'amountUsd',
-    valueColor: 'neutral-900',
-    getParams: data => (data.totalValue ? { amount: formatUsdValue(data.totalValue) } : null)
-  },
-  {
-    label: 'transactionFee',
-    value: 'amountUsd',
-    valueColor: 'neutral-900',
-    getParams: data => (data.transactionFee ? { amount: formatUsdValue(data.transactionFee) } : null)
-  },
-  {
     label: 'total',
     value: 'amountUsd',
     valueColor: 'neutral-900',
-    getParams: data => (data.total ? { amount: formatUsdValue(data.total) } : null)
+    getParams: data => (data.totalValue ? { amount: formatUsdValue(data.totalValue) } : null)
   }
 ];

@@ -140,3 +140,12 @@ export interface TokenTransactionProps extends RealEstateItemPropsData {
   transactionFee: number;
   total: number;
 }
+
+export interface BuyRealEstateResponse {
+  success: boolean;
+}
+
+export interface BuyRealEstateRequestVariables {
+  realEstateId: number;
+  fractionsQuantity: number;
+}

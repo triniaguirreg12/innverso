@@ -1,4 +1,5 @@
 import api from '@/config/api';
+import { handleServerResponse } from '@/lib/api/handleServerResponse';
 import { GetStocksInfoByPeriodResponse } from '@/lib/types/actions';
 import {
   GetStockByPeriodGraphRequestVariables,
@@ -21,14 +22,11 @@ export const getStocksByTickers = async ({
   };
 
   const response = await api.get<GetStocksInfoResponse>('/stocks-obtainer', params);
+  const data = handleServerResponse(response);
 
-  if (response.ok && response.data) {
-    return {
-      data: transformBackendStocksResponse(response.data)
-    };
-  }
-
-  throw new Error(response.problem || 'Failed to fetch stocks');
+  return {
+    data: transformBackendStocksResponse(data)
+  };
 };
 
 export const getStockByPeriodGraph = async ({
@@ -39,23 +37,13 @@ export const getStockByPeriodGraph = async ({
     `/stocks-obtainer/${conId}/periods/${periodType}`
   );
 
-  if (response.ok && response.data) {
-    return response.data;
-  }
-  throw new Error(response.problem || 'Failed to fetch stock by period graph');
+  return handleServerResponse(response);
 };
 
-export const buyStocks = async ({ contractId, quantity, price, side }: StocksRequestVariables) => {
-  const response = await api.post<StocksResponse>('/stocks', {
+export const buyStocks = async ({ contractId, quantity, price, side }: StocksRequestVariables) =>
+  await api.post<StocksResponse>('/stocks', {
     contractId,
     quantity,
     price,
     side
   });
-
-  if (response.ok && response.data) {
-    return response;
-  }
-
-  throw new Error(response.problem || 'Failed to buy stocks');
-};

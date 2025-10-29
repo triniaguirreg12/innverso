@@ -60,6 +60,10 @@ export default function BuyRealEstateTokensScreen() {
 
   const currentBalance = useCurrentBalance();
 
+  const maxQuantity = useMemo(() => {
+    return Math.floor(Number(currentBalance) / (parsedRealEstateItem?.pricePerFraction ?? 0));
+  }, [currentBalance, parsedRealEstateItem?.pricePerFraction]);
+
   return (
     <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
@@ -69,7 +73,12 @@ export default function BuyRealEstateTokensScreen() {
             {tMarket('buyTokensDescription')}
           </Text>
           <View className="items-center">
-            <QuantitySelector value={quantity} onValueChange={handleQuantityChange} min={1} max={999} />
+            <QuantitySelector
+              value={quantity}
+              onValueChange={handleQuantityChange}
+              min={1}
+              max={maxQuantity}
+            />
           </View>
           <View
             className="mb-2 w-full flex-col space-y-5 rounded-2xl p-3"
