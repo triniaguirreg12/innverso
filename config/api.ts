@@ -16,12 +16,15 @@ const createApi = () => {
   });
 
   newApi.addRequestTransform(request => {
-    if (request.headers) {
-      request.headers[HEADERS.AUTHORIZATION] = `Bearer ${authActions.getAccessToken() || ''}`;
-    } else {
-      request.headers = {
-        [HEADERS.AUTHORIZATION]: `Bearer ${authActions.getAccessToken() || ''}`
-      };
+    const token = authActions.getAccessToken();
+    if (token) {
+      if (request.headers) {
+        request.headers[HEADERS.AUTHORIZATION] = `Bearer ${token}`;
+      } else {
+        request.headers = {
+          [HEADERS.AUTHORIZATION]: `Bearer ${token}`
+        };
+      }
     }
   });
 

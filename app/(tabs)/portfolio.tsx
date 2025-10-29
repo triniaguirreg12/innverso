@@ -7,6 +7,7 @@ import { TAB_BAR_HEIGHT } from '@/constants/dimensions';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function PortfolioScreen() {
@@ -15,12 +16,9 @@ export default function PortfolioScreen() {
     <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1">
         <PrimaryAppBar title={tCommon('portfolio')} buildDefaultLeading={false} />
-        <SafeAreaScrollView
-          contentContainerClassName="px-5 pt-5 space-y-4"
-          contentContainerStyle={{ paddingBottom: TAB_BAR_HEIGHT }}
-        >
+        <View className="flex-1 px-5 pt-5" style={{ paddingBottom: TAB_BAR_HEIGHT }}>
           <PortfolioMain />
-        </SafeAreaScrollView>
+        </View>
       </SafeAreaView>
     </BackgroundWrapper>
   );
