@@ -31,7 +31,7 @@ interface PullToRefreshProps extends Omit<ScrollViewProps, 'bounces'> {
   pullThreshold?: number;
   pullThresholdRefresh?: number;
   loaderHeight?: number;
-  useNativeRefreshControl?: boolean; // Option to use native RefreshControl on Android
+  useNativeRefreshControl?: boolean;
 }
 
 export default function PullToRefreshWrapper({
@@ -54,7 +54,6 @@ export default function PullToRefreshWrapper({
   const onScrollEndDragRef = useRef(onScrollEndDragProp);
   const scrollViewRef = useRef<ScrollView>(null);
 
-  // Android-specific: Track if we're in a pull gesture
   const [isPulling, setIsPulling] = useState(false);
 
   useEffect(() => {
@@ -106,7 +105,6 @@ export default function PullToRefreshWrapper({
 
       if (enabled && !refreshing) {
         if (Platform.OS === 'android') {
-          // Android-specific handling
           if (atTop && offsetY < 0) {
             const distance = Math.abs(offsetY);
             setPullDistance(distance);
@@ -139,7 +137,6 @@ export default function PullToRefreshWrapper({
 
       if (enabled && !refreshing) {
         if (Platform.OS === 'android') {
-          // Android-specific: Check if we pulled enough and we're at the top
           if (isPulling && pullDistance >= pullThresholdRefresh && isAtTop) {
             handleRefresh();
           } else {
@@ -186,14 +183,13 @@ export default function PullToRefreshWrapper({
       ? {
           overScrollMode: 'always' as const,
           nestedScrollEnabled: false,
-          bounces: false // Android doesn't support bounces the same way
+          bounces: false
         }
       : {
           bounces: true,
           alwaysBounceVertical: true
         };
 
-  // If using native RefreshControl, simplify the implementation
   if (useNativeRefreshControl && enabled) {
     return (
       <ScrollView
@@ -203,8 +199,8 @@ export default function PullToRefreshWrapper({
           <RefreshControl
             refreshing={refreshing}
             onRefresh={handleRefresh}
-            colors={['#ffffff']} // Android
-            tintColor="#ffffff" // iOS
+            colors={['#ffffff']}
+            tintColor="#ffffff"
             progressBackgroundColor="transparent"
           />
         }
