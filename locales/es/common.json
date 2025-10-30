@@ -5,5 +5,21 @@
   "marketScreen": "Pantalla de mercado",
   "portfolioScreen": "Pantalla de portafolio",
   "transactions": "Transacciones",
-  "date": "Fecha"
+  "date": "Fecha",
+  "welcome": "Bienvenid@ a",
+  "register": "Registrate Gratis",
+  "alreadyHaveAnAccount": "Ya tengo una cuenta",
+  "logIn": "Iniciar Sesión",
+  "welcomeToInnverso": "¡Bienvenid@ a Innverso!",
+  "phoneNumber": "Número de teléfono",
+  "phoneNumberPlaceholder": "Número de teléfono",
+  "phoneNumberError": "Por favor ingresa un número válido",
+  "continue": "Continuar",
+  "sendingOtp": "Enviando OTP...",
+  "verifyYourPhone": "Verifica tu teléfono",
+  "otpDescription": "Por favor ingresa el código que te enviamos por mensaje de Whatsapp.",
+  "otpNotReceived": "¿No has recibido tu código?",
+  "resendOtp": "Reenviar código",
+  "verifyingOtp": "Validando código...",
+  "invalidOtp": "Código inválido. Por favor intenta de nuevo."
 }

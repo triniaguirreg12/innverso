@@ -4,6 +4,7 @@ declare module '@env' {
   export const EXPO_PUBLIC_TEST_USER_ID: string;
   export const EXPO_PUBLIC_TEST_CLIENT_ID: string;
   export const EXPO_PUBLIC_TEST_CLIENT_SECRET: string;
+  export const EXPO_PUBLIC_PARTNER_ID: string;
 }
 
 declare global {
@@ -14,6 +15,7 @@ declare global {
       EXPO_PUBLIC_TEST_USER_ID: string;
       EXPO_PUBLIC_TEST_CLIENT_ID: string;
       EXPO_PUBLIC_TEST_CLIENT_SECRET: string;
+      EXPO_PUBLIC_PARTNER_ID: string;
     }
   }
 }

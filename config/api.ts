@@ -16,7 +16,7 @@ const createApi = () => {
   });
 
   newApi.addRequestTransform(request => {
-    const isAuthEndpoint = request.url?.includes('/auth/login');
+    const isAuthEndpoint = request.url === '/auth/otp';
 
     if (isAuthEndpoint) {
       return;
