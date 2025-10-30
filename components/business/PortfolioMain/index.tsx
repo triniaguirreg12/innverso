@@ -45,7 +45,15 @@ export default function PortfolioMain() {
   }, [activeTab, portfolio]);
 
   const onRowTap = (row: RealEstateData | ActionsData | CryptoData) => {
-    if (activeTab === PortfolioInfoTab.REAL_ESTATE) return;
+    if (activeTab === PortfolioInfoTab.REAL_ESTATE) {
+      return router.push({
+        pathname: Screens.MARKET_REAL_ESTATE_DETAILS,
+        params: {
+          propertyId: row.id.toString()
+        }
+      });
+    }
+
     if (activeTab === PortfolioInfoTab.ACTIONS) {
       router.push({
         pathname: Screens.ACTIONS_DETAILS,
