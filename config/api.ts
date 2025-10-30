@@ -16,6 +16,12 @@ const createApi = () => {
   });
 
   newApi.addRequestTransform(request => {
+    const isAuthEndpoint = request.url?.includes('/auth/login');
+
+    if (isAuthEndpoint) {
+      return;
+    }
+
     const token = authActions.getAccessToken();
     if (token) {
       if (request.headers) {
