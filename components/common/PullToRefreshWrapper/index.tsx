@@ -6,7 +6,15 @@ import {
   DEFAULT_PULL_THRESHOLD_REFRESH
 } from '@/constants/refresh';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { NativeScrollEvent, NativeSyntheticEvent, ScrollView, ScrollViewProps, View } from 'react-native';
+import {
+  NativeScrollEvent,
+  NativeSyntheticEvent,
+  Platform,
+  RefreshControl,
+  ScrollView,
+  ScrollViewProps,
+  View
+} from 'react-native';
 import Animated, {
   Easing,
   cancelAnimation,
@@ -23,6 +31,7 @@ interface PullToRefreshProps extends Omit<ScrollViewProps, 'bounces'> {
   pullThreshold?: number;
   pullThresholdRefresh?: number;
   loaderHeight?: number;
+  useNativeRefreshControl?: boolean;
 }
 
 export default function PullToRefreshWrapper({
@@ -32,15 +41,20 @@ export default function PullToRefreshWrapper({
   pullThreshold = DEFAULT_PULL_THRESHOLD,
   pullThresholdRefresh = DEFAULT_PULL_THRESHOLD_REFRESH,
   loaderHeight = DEFAULT_LOADER_HEIGHT,
+  useNativeRefreshControl = Platform.OS === 'android',
   onScroll: onScrollProp,
   onScrollEndDrag: onScrollEndDragProp,
   ...scrollViewProps
 }: PullToRefreshProps) {
   const [refreshing, setRefreshing] = useState(false);
   const [pullDistance, setPullDistance] = useState(0);
+  const [isAtTop, setIsAtTop] = useState(true);
   const rotation = useSharedValue(0);
   const onScrollRef = useRef(onScrollProp);
   const onScrollEndDragRef = useRef(onScrollEndDragProp);
+  const scrollViewRef = useRef<ScrollView>(null);
+
+  const [isPulling, setIsPulling] = useState(false);
 
   useEffect(() => {
     onScrollRef.current = onScrollProp;
@@ -75,18 +89,39 @@ export default function PullToRefreshWrapper({
     } finally {
       setRefreshing(false);
       setPullDistance(0);
+      setIsPulling(false);
     }
-  }, [enabled, onRefresh, refreshing, setRefreshing, setPullDistance]);
+  }, [enabled, onRefresh, refreshing]);
 
   const onScroll = useCallback(
     (event: NativeSyntheticEvent<NativeScrollEvent>) => {
       const offsetY = event.nativeEvent.contentOffset.y;
+      const contentHeight = event.nativeEvent.contentSize.height;
+      const scrollViewHeight = event.nativeEvent.layoutMeasurement.height;
 
-      if (offsetY < 0 && !refreshing && enabled) {
-        const distance = Math.abs(offsetY);
-        setPullDistance(distance);
-      } else if (offsetY >= 0) {
-        setPullDistance(0);
+      // Track if we're at the top of the scroll view
+      const atTop = offsetY <= 0;
+      setIsAtTop(atTop);
+
+      if (enabled && !refreshing) {
+        if (Platform.OS === 'android') {
+          if (atTop && offsetY < 0) {
+            const distance = Math.abs(offsetY);
+            setPullDistance(distance);
+            setIsPulling(true);
+          } else if (offsetY >= 0) {
+            setPullDistance(0);
+            setIsPulling(false);
+          }
+        } else {
+          // iOS handling (original logic)
+          if (offsetY < 0) {
+            const distance = Math.abs(offsetY);
+            setPullDistance(distance);
+          } else if (offsetY >= 0) {
+            setPullDistance(0);
+          }
+        }
       }
 
       if (onScrollRef.current) {
@@ -100,17 +135,38 @@ export default function PullToRefreshWrapper({
     (event: NativeSyntheticEvent<NativeScrollEvent>) => {
       const offsetY = event.nativeEvent.contentOffset.y;
 
-      if (offsetY < pullThreshold && !refreshing && enabled) {
-        handleRefresh();
-      } else {
-        setPullDistance(0);
+      if (enabled && !refreshing) {
+        if (Platform.OS === 'android') {
+          if (isPulling && pullDistance >= pullThresholdRefresh && isAtTop) {
+            handleRefresh();
+          } else {
+            setPullDistance(0);
+            setIsPulling(false);
+          }
+        } else {
+          // iOS handling (original logic)
+          if (offsetY < pullThreshold) {
+            handleRefresh();
+          } else {
+            setPullDistance(0);
+          }
+        }
       }
 
       if (onScrollEndDragRef.current) {
         onScrollEndDragRef.current(event);
       }
     },
-    [refreshing, enabled, pullThreshold, handleRefresh]
+    [
+      refreshing,
+      enabled,
+      pullThreshold,
+      handleRefresh,
+      isPulling,
+      pullDistance,
+      pullThresholdRefresh,
+      isAtTop
+    ]
   );
 
   const animatedStyle = useAnimatedStyle(() => ({
@@ -121,13 +177,50 @@ export default function PullToRefreshWrapper({
   const loaderOpacity = refreshing ? 1 : Math.min(pullDistance / pullThresholdRefresh, 1);
   const loaderScale = refreshing ? 1 : Math.min((pullDistance / pullThresholdRefresh) * 1, 1);
 
+  // Platform-specific ScrollView props
+  const scrollViewPlatformProps =
+    Platform.OS === 'android'
+      ? {
+          overScrollMode: 'always' as const,
+          nestedScrollEnabled: false,
+          bounces: false
+        }
+      : {
+          bounces: true,
+          alwaysBounceVertical: true
+        };
+
+  if (useNativeRefreshControl && enabled) {
+    return (
+      <ScrollView
+        ref={scrollViewRef}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={handleRefresh}
+            colors={['#ffffff']}
+            tintColor="#ffffff"
+            progressBackgroundColor="transparent"
+          />
+        }
+        onScroll={onScrollProp}
+        onScrollEndDrag={onScrollEndDragProp}
+        {...scrollViewProps}
+      >
+        {children}
+      </ScrollView>
+    );
+  }
+
   return (
     <ScrollView
+      ref={scrollViewRef}
       showsVerticalScrollIndicator={false}
       scrollEventThrottle={16}
       onScroll={onScroll}
       onScrollEndDrag={onScrollEndDrag}
-      bounces={true}
+      {...scrollViewPlatformProps}
       {...scrollViewProps}
     >
       {showLoader && (

@@ -173,6 +173,49 @@ const getCryptoColumns = (
   ];
 };
 
+const PIE_CHART_COLOR_CLASSNAMES = [
+  'bg-pie-chart-color-1',
+  'bg-pie-chart-color-2',
+  'bg-pie-chart-color-3',
+  'bg-pie-chart-color-4',
+  'bg-pie-chart-color-5',
+  'bg-pie-chart-color-6'
+];
+
+export function mapPortfolioToRealEstateData(portfolio: GetPortfolioResponse): PortfolioData {
+  const { realEstate } = portfolio;
+
+  return {
+    type: PortfolioInfoTab.REAL_ESTATE,
+    percentageYielded: realEstate.yieldPercentage * 100,
+    data: realEstate.investedAssets.map((asset, index) => ({
+      id: asset.id,
+      name: asset.name,
+      quantity: asset.quantity,
+      fractions: asset.quantity,
+      expectedReturn: `${asset.yieldPercentage * 100}%`,
+      yieldValue: asset.totalYield,
+      yieldPercentage: asset.yieldPercentage,
+      status: getRealEstateStatus(asset.status) ?? PropertyStatus.HOLDING,
+      totalInvested: asset.totalInvested,
+      className: PIE_CHART_COLOR_CLASSNAMES[index % PIE_CHART_COLOR_CLASSNAMES.length],
+      totalValuePerInvestment: asset.totalInvested + asset.totalYield,
+      percentageOfTotalValue: asset.percentageOfTotalValue,
+      ticker: asset.ticker,
+      contractId: asset.id
+    }))
+  };
+}
+
+const getRealEstateStatus = (status: string): PropertyStatus | undefined => {
+  switch (status) {
+    case 'createdAndFinancing':
+      return PropertyStatus.HOLDING;
+    case 'financed':
+      return PropertyStatus.FINANCED;
+  }
+};
+
 export function mapPortfolioToActionsData(portfolio: GetPortfolioResponse): PortfolioData {
   const { stocks } = portfolio;
 
@@ -186,7 +229,7 @@ export function mapPortfolioToActionsData(portfolio: GetPortfolioResponse): Port
       yieldValue: stock.totalYield,
       yieldPercentage: stock.yieldPercentage,
       totalInvested: stock.totalInvested,
-      className: `bg-pie-chart-color-${(index % PIE_CHART_COLORS.length) + 1}`,
+      className: PIE_CHART_COLOR_CLASSNAMES[index % PIE_CHART_COLOR_CLASSNAMES.length],
       totalValuePerInvestment: stock.totalValuePerInvestment,
       percentageOfTotalValue: stock.percentageOfTotalValue,
       ticker: stock.ticker,
