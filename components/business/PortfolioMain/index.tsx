@@ -76,7 +76,7 @@ export default function PortfolioMain() {
   }
 
   return (
-    <View className="flex-1 pb-10">
+    <View className="flex-1 pb-1">
       <PortfolioTabs activeTab={activeTab} onTabChange={setTab} />
       <PullToRefreshWrapper onRefresh={handleRefresh} enabled={activeTab === PortfolioInfoTab.ACTIONS}>
         <PieChartSection data={currentData.data} percentageYielded={currentData.percentageYielded} />
