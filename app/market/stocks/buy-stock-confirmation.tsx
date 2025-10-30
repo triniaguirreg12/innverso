@@ -40,15 +40,6 @@ export default function BuyStockTokensConfirmationScreen() {
     return totalValue ? Number(totalValue) : 0;
   }, [totalValue]);
 
-  // MOCK DATA
-  const transactionFee = useMemo(() => {
-    return parsedTotalValue * 0.02;
-  }, [parsedTotalValue]);
-
-  const total = useMemo(() => {
-    return parsedTotalValue + transactionFee;
-  }, [parsedTotalValue, transactionFee]);
-
   const tokenInformationLines = useMemo(() => {
     return getStockInformationLines(
       id as string,
@@ -58,18 +49,16 @@ export default function BuyStockTokensConfirmationScreen() {
       tMarket,
       STOCK_CONFIRMATION_INFORMATION_LINES,
       parsedTotalValue,
-      parsedQuantity,
-      transactionFee,
-      total
+      parsedQuantity
     );
-  }, [id, name, ticker, parsedLastPrice, tMarket, parsedTotalValue, parsedQuantity, transactionFee, total]);
+  }, [id, name, ticker, parsedLastPrice, tMarket, parsedTotalValue, parsedQuantity]);
 
   const confirmationTitleText = useMemo(() => {
     return tMarket('purchaseConfirmationDescription', {
       amount: formatUsdValue(parsedTotalValue),
       active: `${name} (${ticker})`
     });
-  }, [tMarket, total, name]);
+  }, [tMarket, parsedTotalValue, name]);
 
   const handleBuyTokensOnPress = useCallback(() => {
     buyStocksMutation(
@@ -81,7 +70,7 @@ export default function BuyStockTokensConfirmationScreen() {
       },
       {
         onSuccess: () => {
-          subtractFromStocksBalance(total);
+          subtractFromStocksBalance(parsedTotalValue);
           addToPortfolioBalance(parsedTotalValue);
           router.push({
             pathname: Screens.PURCHASE_CONFIRMATIONS,
@@ -110,7 +99,6 @@ export default function BuyStockTokensConfirmationScreen() {
     buyStocksMutation,
     parsedQuantity,
     parsedLastPrice,
-    total,
     parsedTotalValue,
     confirmationTitleText,
     subtractFromStocksBalance,
