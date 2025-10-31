@@ -34,6 +34,19 @@ const createApi = () => {
     }
   });
 
+  newApi.addResponseTransform(response => {
+    if (response.status === 401) {
+      const isAuthEndpoint =
+        response.config?.url === '/auth/otp' || response.config?.url === '/auth/otp/validate';
+
+      if (!isAuthEndpoint) {
+        import('@/lib/services/auth/auth').then(({ logout }) => {
+          logout();
+        });
+      }
+    }
+  });
+
   return newApi;
 };
 

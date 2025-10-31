@@ -15,11 +15,9 @@ export default function Index() {
   const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
 
   const { data: isUserAuthenticated, isLoading: isLoadingUser } = useCheckAuth();
-
   useEffect(() => {
-    console.log('isUserAuthenticated', isUserAuthenticated);
-    if (isUserAuthenticated) {
-      router.push({
+    if (!isLoadingUser && isUserAuthenticated) {
+      router.replace({
         pathname: Screens.DASHBOARD
       });
     }
@@ -34,6 +32,14 @@ export default function Index() {
       pathname: Screens.AUTH_LOGIN
     });
   }, []);
+
+  if (isLoadingUser || isUserAuthenticated) {
+    return (
+      <BackgroundWrapper background={background}>
+        <></>
+      </BackgroundWrapper>
+    );
+  }
 
   return (
     <BackgroundWrapper background={background}>

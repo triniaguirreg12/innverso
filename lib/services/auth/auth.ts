@@ -1,7 +1,6 @@
 import api from '@/config/api';
-import { handleServerResponse } from '@/lib/api/handleServerResponse';
+import { Screens } from '@/constants/screens';
 import { saveTokens } from '@/lib/services/auth/tokenStorage';
-import { authActions } from '@/lib/store/authStore';
 import { balanceActions } from '@/lib/store/balanceStore';
 import {
   CheckUserAuthenticatedResponse,
@@ -12,6 +11,7 @@ import {
   VerifyOtpRequestVariables,
   VerifyOtpResponse
 } from '@/lib/types/login';
+import { router } from 'expo-router';
 
 import { clearTokens } from './tokenStorage';
 
@@ -40,7 +40,9 @@ export const loginForPartners = async ({
 export function logout(): void {
   try {
     clearTokens();
-    balanceActions.clearBalances();
+    router.replace({
+      pathname: Screens.AUTH_INDEX
+    });
   } catch (error) {
     throw new Error('Failed to logout');
   }
@@ -85,6 +87,7 @@ export const verifyOtp = async ({
 export const checkAuth = async (): Promise<CheckUserAuthenticatedResponse | null> => {
   const response = await api.get<CheckUserAuthenticatedResponse>(`/users/current`);
   if (response.status === 401) {
+    logout();
     return null;
   }
 
