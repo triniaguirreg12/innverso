@@ -5,13 +5,25 @@ import Button from '@/components/common/Button';
 import { dSizeX8_75 } from '@/constants/dimensions';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { useCheckAuth } from '@/lib/api/login/useLogin';
 import { router } from 'expo-router';
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 
 export default function Index() {
   const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
+
+  const { data: isUserAuthenticated, isLoading: isLoadingUser } = useCheckAuth();
+
+  useEffect(() => {
+    console.log('isUserAuthenticated', isUserAuthenticated);
+    if (isUserAuthenticated) {
+      router.push({
+        pathname: Screens.DASHBOARD
+      });
+    }
+  }, [isLoadingUser, isUserAuthenticated]);
 
   const handleRegisterOnPress = useCallback(() => {
     console.log('register');

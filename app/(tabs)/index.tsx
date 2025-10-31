@@ -2,19 +2,14 @@ import background from '@/assets/images/background-1.png';
 import BalanceContainer from '@/components/business/Dashboard/Balance/BalanceContainer';
 import HomeHeader from '@/components/business/Dashboard/HomeHeader/HomeHeader';
 import PortfolioSummary from '@/components/business/Dashboard/Portfolio/PortfolioSummary';
-import SkeletonDashboard from '@/components/business/Dashboard/Skeleton/SkeletonDashboard';
 import TransactionsContainer from '@/components/business/Dashboard/Transactions/TransactionsContainer';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { TAB_BAR_HEIGHT } from '@/constants/dimensions';
-import { useAuth } from '@/hooks/useAuth';
-import { useNavigation } from 'expo-router';
-import React, { useEffect } from 'react';
+import React from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function HomeScreen() {
-  const navigation = useNavigation();
-
   return (
     <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">

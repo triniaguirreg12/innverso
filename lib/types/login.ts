@@ -32,3 +32,7 @@ export interface VerifyOtpRequestVariables {
 export interface VerifyOtpResponse {
   success: boolean;
 }
+
+export interface CheckUserAuthenticatedResponse {
+  isAuthenticated: boolean;
+}

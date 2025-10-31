@@ -1,5 +1,6 @@
-import { sendOtp, verifyOtp } from '@/lib/services/auth/auth';
+import { checkAuth, sendOtp, verifyOtp } from '@/lib/services/auth/auth';
 import type {
+  CheckUserAuthenticatedResponse,
   SendOtpRequestVariables,
   SendOtpResponse,
   VerifyOtpRequestVariables,
@@ -7,6 +8,7 @@ import type {
 } from '@/lib/types/login';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { ApiErrorResponse } from 'apisauce';
+import { createQuery } from 'react-query-kit';
 
 export function useSendOtp() {
   const queryClient = useQueryClient();
@@ -31,3 +33,12 @@ export function useVerifyOtp() {
     }
   });
 }
+
+export const useCheckAuth = createQuery<
+  CheckUserAuthenticatedResponse | null,
+  void,
+  ApiErrorResponse<CheckUserAuthenticatedResponse>
+>({
+  queryKey: ['/users/current'],
+  fetcher: () => checkAuth()
+});

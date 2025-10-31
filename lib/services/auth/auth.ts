@@ -1,8 +1,10 @@
 import api from '@/config/api';
+import { handleServerResponse } from '@/lib/api/handleServerResponse';
 import { saveTokens } from '@/lib/services/auth/tokenStorage';
 import { authActions } from '@/lib/store/authStore';
 import { balanceActions } from '@/lib/store/balanceStore';
 import {
+  CheckUserAuthenticatedResponse,
   LoginRequestVariables,
   LoginResponse,
   SendOtpRequestVariables,
@@ -10,9 +12,6 @@ import {
   VerifyOtpRequestVariables,
   VerifyOtpResponse
 } from '@/lib/types/login';
-import { BuyRealEstateResponse } from '@/lib/types/realEstate';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { ApiErrorResponse } from 'apisauce';
 
 import { clearTokens } from './tokenStorage';
 
@@ -81,4 +80,17 @@ export const verifyOtp = async ({
     return response.data;
   }
   throw new Error(response.problem || 'Failed to verify OTP');
+};
+
+export const checkAuth = async (): Promise<CheckUserAuthenticatedResponse | null> => {
+  const response = await api.get<CheckUserAuthenticatedResponse>(`/users/current`);
+  if (response.status === 401) {
+    return null;
+  }
+
+  if (response.ok && response.data) {
+    return response.data;
+  }
+
+  return null;
 };
