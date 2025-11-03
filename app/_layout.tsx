@@ -1,4 +1,5 @@
 import background from '@/assets/images/background-1.png';
+import { AuthLoadingSkeleton } from '@/components/common/AuthLoadingSkeleton';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import { SplashVideo } from '@/components/common/SplashVideo';
 import { ComponentColors } from '@/constants/Colors';
@@ -14,7 +15,6 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
-import Animated, { FadeIn } from 'react-native-reanimated';
 
 import '../global.css';
 
@@ -66,7 +66,7 @@ function RootLayoutContent() {
   if (!hasHydrated || isLoading) {
     return (
       <BackgroundWrapper background={background}>
-        <></>
+        <AuthLoadingSkeleton />
       </BackgroundWrapper>
     );
   }
@@ -84,18 +84,17 @@ function RootLayoutNav({ isSignedIn }: { isSignedIn: boolean }) {
   return (
     <View className="flex-1 bg-cod-gray">
       <StatusBar style="dark" />
-      <Animated.View
+      <View
         style={{
           flex: 1,
           backgroundColor: ComponentColors.codGray
         }}
-        entering={FadeIn.duration(800)}
       >
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Screen name="index" options={{ headerShown: false }} redirect={isSignedIn} />
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} redirect={!isSignedIn} />
         </Stack>
-      </Animated.View>
+      </View>
     </View>
   );
 }
