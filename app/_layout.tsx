@@ -1,5 +1,8 @@
+import background from '@/assets/images/background-1.png';
+import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import { SplashVideo } from '@/components/common/SplashVideo';
 import { ComponentColors } from '@/constants/Colors';
+import { useCheckAuth } from '@/lib/api/login';
 import '@/lib/i18n';
 import { initializeTestBalanceStoreData } from '@/lib/store/utils';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
@@ -20,13 +23,14 @@ export const unstable_settings = {
   initialRouteName: '(tabs)'
 };
 
+const queryClient = new QueryClient();
+
 export default function RootLayout() {
   const [isAppReady, setIsAppReady] = useState(false);
   const [loaded, error] = useFonts({
     SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
     ...FontAwesome.font
   });
-  const queryClient = new QueryClient();
 
   useEffect(() => {
     if (Platform.OS === 'android') {
@@ -44,12 +48,28 @@ export default function RootLayout() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <RootLayoutNav />
+      <RootLayoutContent />
     </QueryClientProvider>
   );
 }
 
-function RootLayoutNav() {
+function RootLayoutContent() {
+  const { data: isUserAuthenticated, isLoading } = useCheckAuth();
+  if (isLoading) {
+    console.log('Showing loading screen (isLoading: true)');
+    return (
+      <BackgroundWrapper background={background}>
+        <></>
+      </BackgroundWrapper>
+    );
+  }
+
+  const isSignedIn = isUserAuthenticated?.isAuthenticated ?? false;
+
+  return <RootLayoutNav isSignedIn={isSignedIn} />;
+}
+
+function RootLayoutNav({ isSignedIn }: { isSignedIn: boolean }) {
   useEffect(() => {
     initializeTestBalanceStoreData();
   }, []);
@@ -65,7 +85,8 @@ function RootLayoutNav() {
         entering={FadeIn.duration(800)}
       >
         <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="index" options={{ headerShown: false }} redirect={isSignedIn} />
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} redirect={!isSignedIn} />
         </Stack>
       </Animated.View>
     </View>

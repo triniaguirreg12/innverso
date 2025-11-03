@@ -87,13 +87,12 @@ export const verifyOtp = async ({
 export const checkAuth = async (): Promise<CheckUserAuthenticatedResponse | null> => {
   const response = await api.get<CheckUserAuthenticatedResponse>(`/users/current`);
   if (response.status === 401) {
-    logout();
-    return null;
+    return { isAuthenticated: false };
   }
 
   if (response.ok && response.data) {
-    return response.data;
+    return { isAuthenticated: true };
   }
 
-  return null;
+  return { isAuthenticated: false };
 };

@@ -1,4 +1,4 @@
-import { HEADERS } from '@/constants/api';
+import { AUTH_ENDPOINTS, HEADERS } from '@/constants/api';
 import { authActions } from '@/lib/store';
 import { create } from 'apisauce';
 import Constants from 'expo-constants';
@@ -36,8 +36,7 @@ const createApi = () => {
 
   newApi.addResponseTransform(response => {
     if (response.status === 401) {
-      const isAuthEndpoint =
-        response.config?.url === '/auth/otp' || response.config?.url === '/auth/otp/validate';
+      const isAuthEndpoint = AUTH_ENDPOINTS.includes(response.config?.url || '');
 
       if (!isAuthEndpoint) {
         import('@/lib/services/auth/auth').then(({ logout }) => {
