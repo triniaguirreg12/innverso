@@ -1,8 +1,17 @@
 import api from '@/config/api';
+import { Screens } from '@/constants/screens';
 import { saveTokens } from '@/lib/services/auth/tokenStorage';
-import { authActions } from '@/lib/store/authStore';
 import { balanceActions } from '@/lib/store/balanceStore';
-import { LoginRequestVariables, LoginResponse } from '@/lib/types/login';
+import {
+  CheckUserAuthenticatedResponse,
+  LoginRequestVariables,
+  LoginResponse,
+  SendOtpRequestVariables,
+  SendOtpResponse,
+  VerifyOtpRequestVariables,
+  VerifyOtpResponse
+} from '@/lib/types/login';
+import { router } from 'expo-router';
 
 import { clearTokens } from './tokenStorage';
 
@@ -31,8 +40,59 @@ export const loginForPartners = async ({
 export function logout(): void {
   try {
     clearTokens();
-    balanceActions.clearBalances();
+    router.replace({
+      pathname: Screens.AUTH_INDEX
+    });
   } catch (error) {
     throw new Error('Failed to logout');
   }
 }
+
+export const sendOtp = async ({
+  phoneNumber,
+  language,
+  partnerId
+}: SendOtpRequestVariables): Promise<SendOtpResponse> => {
+  const response = await api.post<SendOtpResponse, SendOtpRequestVariables>(`/auth/otp`, {
+    phone: phoneNumber,
+    language,
+    partnerId
+  });
+
+  if (response.ok && response.data) {
+    saveTokens({
+      accessToken: response.data?.access_token || ''
+    });
+    return response.data;
+  }
+
+  throw new Error(response.problem || 'Failed to send OTP');
+};
+
+export const verifyOtp = async ({
+  otp,
+  partnerId
+}: VerifyOtpRequestVariables): Promise<VerifyOtpResponse> => {
+  const response = await api.post<VerifyOtpResponse, VerifyOtpRequestVariables>(`/auth/otp/validate`, {
+    otp,
+    partner_id: partnerId
+  });
+
+  if (response.ok && response.data) {
+    return response.data;
+  }
+  throw new Error(response.problem || 'Failed to verify OTP');
+};
+
+export const checkAuth = async (): Promise<CheckUserAuthenticatedResponse | null> => {
+  const response = await api.get<CheckUserAuthenticatedResponse>(`/users/current`);
+  if (response.status === 401) {
+    return { isAuthenticated: false };
+  }
+
+  if (response.ok && response.data) {
+    return { isAuthenticated: true };
+  }
+
+  return { isAuthenticated: false };
+};

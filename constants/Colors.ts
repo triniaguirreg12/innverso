@@ -17,6 +17,9 @@ export const ComponentColors = {
   blueBayoux: '#4B5F6F',
   shark: '#25292D',
   codGray: '#1C1C1C',
+  grayPhoneBackground: '#4A4A4A05',
+  grayPhoneBorder: '#4A4A4A',
+  transparent: 'transparent',
   primary: {
     50: '#EDEFF1',
     100: '#C7CDD2',

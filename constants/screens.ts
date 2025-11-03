@@ -15,5 +15,8 @@ export const Screens = {
   STOCK_CONFIRMATION: '/market/stocks/buy-stock-confirmation',
   BUY_STOCK_ACTIONS: '/market/stocks/buy-stock-actions',
   BUY_CRYPTO_ACTIONS: '/market/crypto/buy-crypto-tokens',
-  BUY_CRYPTO_TOKENS_CONFIRMATION: '/market/crypto/buy-crypto-tokens-confirmation'
+  BUY_CRYPTO_TOKENS_CONFIRMATION: '/market/crypto/buy-crypto-tokens-confirmation',
+  AUTH_INDEX: '/',
+  AUTH_LOGIN: '/auth/login',
+  AUTH_VERIFY_OTP: '/auth/verify-otp'
 } as const satisfies Record<string, Href>;
