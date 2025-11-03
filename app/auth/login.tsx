@@ -7,7 +7,6 @@ import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useSendOtp } from '@/lib/api/login/useLogin';
 import i18n from '@/lib/i18n';
-import { sendOtp } from '@/lib/services/auth/auth';
 import { useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -36,19 +35,20 @@ export default function LoginScreen() {
 
     const dialCode = selectedCountry.idd.root + (selectedCountry.idd.suffixes[0] || '');
     const fullPhoneNumber = `${dialCode}${inputValue}`;
-
+    const formattedPhoneNumber = fullPhoneNumber.replaceAll(' ', '');
     try {
       await sendOtp({
-        phoneNumber: fullPhoneNumber.replaceAll(' ', ''),
+        phoneNumber: formattedPhoneNumber,
         language: i18n.language,
         partnerId: process.env.EXPO_PUBLIC_PARTNER_ID || ''
       });
 
-      router.push({ pathname: Screens.AUTH_VERIFY_OTP });
+      await new Promise(resolve => setTimeout(resolve, 100));
+      router.push({ pathname: Screens.AUTH_VERIFY_OTP, params: { phoneNumber: formattedPhoneNumber } });
     } catch (error) {
-      console.error('Error sending OTP:', error);
+      throw new Error('Error sending OTP', { cause: error });
     }
-  }, [inputValue, selectedCountry, router]);
+  }, [inputValue, selectedCountry, router, sendOtp]);
 
   const isPhoneValid =
     selectedCountry && inputValue ? isValidPhoneNumber(inputValue, selectedCountry) : false;

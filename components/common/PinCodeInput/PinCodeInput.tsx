@@ -40,7 +40,7 @@ export function PinCodeInput({ length = 6, onChanged, error, value: externalValu
   const borderColor = error ? ComponentColors.red : ComponentColors.grayPhoneBorder;
 
   return (
-    <View className="w-full">
+    <View className="w-full items-center">
       <CodeField
         ref={ref}
         {...props}

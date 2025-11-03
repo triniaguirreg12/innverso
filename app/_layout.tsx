@@ -4,6 +4,7 @@ import { SplashVideo } from '@/components/common/SplashVideo';
 import { ComponentColors } from '@/constants/Colors';
 import { useCheckAuth } from '@/lib/api/login';
 import '@/lib/i18n';
+import { authActions } from '@/lib/store';
 import { initializeTestBalanceStoreData } from '@/lib/store/utils';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -54,9 +55,15 @@ export default function RootLayout() {
 }
 
 function RootLayoutContent() {
+  const [hasHydrated, setHasHydrated] = useState(false);
   const { data: isUserAuthenticated, isLoading } = useCheckAuth();
-  if (isLoading) {
-    console.log('Showing loading screen (isLoading: true)');
+
+  useEffect(() => {
+    const timeout = setTimeout(() => setHasHydrated(true), 100);
+    return () => clearTimeout(timeout);
+  }, []);
+
+  if (!hasHydrated || isLoading) {
     return (
       <BackgroundWrapper background={background}>
         <></>

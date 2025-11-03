@@ -14,3 +14,5 @@ export const STATUS_CODES = {
 };
 
 export const AUTH_ENDPOINTS = ['/auth/otp', '/auth/otp/validate', '/users/current'];
+
+export const RESEND_OTP_TIMEOUT_SECONDS = 60;

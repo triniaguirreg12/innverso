@@ -29,7 +29,8 @@ export function useVerifyOtp() {
     mutationKey: ['verifyOtp'],
     mutationFn: (variables: VerifyOtpRequestVariables) => verifyOtp(variables),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['/auth/verify-otp'] });
+      // Invalidate auth check query to trigger re-check after successful OTP verification
+      queryClient.invalidateQueries({ queryKey: ['/users/current'] });
     }
   });
 }

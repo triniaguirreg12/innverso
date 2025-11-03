@@ -20,6 +20,7 @@
   "otpDescription": "Por favor ingresa el código que te enviamos por mensaje de Whatsapp.",
   "otpNotReceived": "¿No has recibido tu código?",
   "resendOtp": "Reenviar código",
+  "codeSent": "Código enviado",
   "verifyingOtp": "Validando código...",
   "invalidOtp": "Código inválido. Por favor intenta de nuevo."
 }
