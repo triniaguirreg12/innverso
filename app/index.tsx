@@ -14,7 +14,9 @@ export default function Index() {
   const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
 
   const handleRegisterOnPress = useCallback(() => {
-    console.log('register');
+    router.push({
+      pathname: Screens.AUTH_ONBOARDING_SELECT_COUNTRY
+    });
   }, []);
 
   const handleAlreadyHaveAnAccountOnPress = useCallback(() => {

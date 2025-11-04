@@ -1,0 +1,243 @@
+import background from '@/assets/images/background-1.png';
+import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
+import BackgroundWrapper from '@/components/common/BackgroundWrapper';
+import Button from '@/components/common/Button';
+import CountryPickerComponent from '@/components/common/CountryPicker';
+import { BaseInput } from '@/components/common/Input/BaseInput';
+import { ComponentColors } from '@/constants/Colors';
+import { Screens } from '@/constants/screens';
+import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { useSearchPlace } from '@/lib/api/geolocation';
+import type { SearchedPlace } from '@/lib/types/geolocation';
+import { useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
+import { ICountry } from 'react-native-country-select';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+export default function OperationalAddressScreen() {
+  const [selectedCountry, setSelectedCountry] = useState<ICountry | null>(null);
+  const [streetAddress, setStreetAddress] = useState('');
+  const [apartment, setApartment] = useState('');
+  const [hasSelectedFromList, setHasSelectedFromList] = useState(false);
+  const [searchedPlaces, setSearchedPlaces] = useState<SearchedPlace[]>([]);
+  const [showSearchResults, setShowSearchResults] = useState(false);
+  const router = useRouter();
+
+  const { t: tAuth } = useTranslation(TRANSLATIONS_NAMESPACES.AUTH);
+  const { mutateAsync: searchPlacesMutation, isPending: isSearching } = useSearchPlace();
+
+  const clearSearch = useCallback(() => {
+    setSearchedPlaces([]);
+    setShowSearchResults(false);
+  }, []);
+
+  const handleSelectCountry = useCallback(
+    (country: ICountry) => {
+      setSelectedCountry(country);
+      setStreetAddress('');
+      clearSearch();
+      setHasSelectedFromList(false);
+    },
+    [clearSearch]
+  );
+
+  const handleSearch = useCallback(
+    async (query: string) => {
+      if (!selectedCountry || query.length < 3) {
+        clearSearch();
+        return;
+      }
+
+      try {
+        const response = await searchPlacesMutation({
+          query,
+          region: selectedCountry.cca2
+        });
+
+        if (response.results && response.results.length > 0) {
+          setSearchedPlaces(response.results);
+          setShowSearchResults(true);
+        } else {
+          setSearchedPlaces([]);
+          setShowSearchResults(true);
+        }
+      } catch (error) {
+        console.error('Error searching places:', error);
+        setSearchedPlaces([]);
+        setShowSearchResults(false);
+      }
+    },
+    [selectedCountry, searchPlacesMutation, clearSearch]
+  );
+
+  const selectAddressFromList = useCallback(
+    (place: SearchedPlace) => {
+      setStreetAddress(place.description);
+      clearSearch();
+      setHasSelectedFromList(true);
+    },
+    [clearSearch]
+  );
+
+  const handleStreetAddressChange = useCallback(
+    (text: string) => {
+      setStreetAddress(text);
+      setHasSelectedFromList(false);
+
+      if (text.length === 0) {
+        clearSearch();
+      }
+    },
+    [clearSearch]
+  );
+
+  const handleClearAddress = useCallback(() => {
+    setStreetAddress('');
+    clearSearch();
+    setHasSelectedFromList(false);
+  }, [clearSearch]);
+
+  const handleContinue = useCallback(() => {
+    if (!selectedCountry || !streetAddress || !hasSelectedFromList) return;
+
+    const addressData = {
+      country: selectedCountry.name.common,
+      country_code: selectedCountry.cca2,
+      street: streetAddress,
+      apartment: apartment
+    };
+
+    // TODO: What to do with the address???
+    console.log('Address data to save:', addressData);
+    router.push({
+      pathname: Screens.AUTH_VERIFY_OTP
+    });
+  }, [selectedCountry, streetAddress, apartment, hasSelectedFromList, router]);
+
+  const isFormValid = selectedCountry && streetAddress && hasSelectedFromList;
+
+  return (
+    <BackgroundWrapper background={background}>
+      <SafeAreaView className="flex-1 bg-transparent">
+        <PrimaryAppBar buildDefaultLeading={false} title={tAuth('createAccount')} />
+
+        <ScrollView className="flex-1 bg-transparent px-5 pb-10 pt-4">
+          <Text className="mb-2 text-2xl font-bold text-white">{tAuth('selectCountryAndAddress')}</Text>
+          <Text className="mb-6 text-base text-gray-400">{tAuth('selectCountryAndAddressSubtitle')}</Text>
+
+          <View className="gap-y-3">
+            <View>
+              <Text className="mb-2 text-sm text-gray-400">{tAuth('country')}</Text>
+              <CountryPickerComponent
+                selectedCountry={selectedCountry}
+                onChangeSelectedCountry={handleSelectCountry}
+              />
+            </View>
+
+            <View>
+              <Text className="text-sm text-gray-400">{tAuth('streetAndNumber')}</Text>
+              <BaseInput
+                className="py-2"
+                hint={tAuth('streetAndNumber')}
+                value={streetAddress}
+                onChangeText={handleStreetAddressChange}
+                roundedSize="lg"
+                enabled={!!selectedCountry && !hasSelectedFromList}
+                debounceAction={handleSearch}
+                debounceDelay={500}
+                suffixIcon={
+                  hasSelectedFromList && streetAddress ? (
+                    <Pressable onPress={handleClearAddress}>
+                      <Text className="text-lg text-white">✕</Text>
+                    </Pressable>
+                  ) : null
+                }
+              />
+
+              {showSearchResults && (
+                <View
+                  style={{
+                    backgroundColor: ComponentColors.tertiary[500],
+                    borderRadius: 12,
+                    marginTop: 8,
+                    paddingTop: 12,
+                    paddingHorizontal: 12
+                  }}
+                >
+                  {searchedPlaces.length > 0 ? (
+                    <>
+                      <Text className="mb-1 text-sm text-gray-400">{tAuth('selectYourAddress')}</Text>
+                      <View
+                        style={{
+                          height: searchedPlaces.length > 3 ? 180 : searchedPlaces.length * 60
+                        }}
+                      >
+                        <ScrollView>
+                          {searchedPlaces.map(place => (
+                            <Pressable
+                              key={place.id}
+                              onPress={() => selectAddressFromList(place)}
+                              style={{
+                                borderRadius: 12,
+                                borderWidth: 1,
+                                borderColor: ComponentColors.tertiary[500],
+                                marginBottom: 8,
+                                flexDirection: 'row',
+                                alignItems: 'center'
+                              }}
+                            >
+                              <Text className="mr-2 text-base">📍</Text>
+                              <Text className="flex-1 text-base text-white" numberOfLines={2}>
+                                {place.description}
+                              </Text>
+                            </Pressable>
+                          ))}
+                        </ScrollView>
+                      </View>
+                    </>
+                  ) : (
+                    <View className="pb-6">
+                      <Text className="text-sm text-gray-400">{tAuth('zeroResultsAddress')}</Text>
+                    </View>
+                  )}
+                </View>
+              )}
+
+              {isSearching && (
+                <View className="mt-2">
+                  <ActivityIndicator color={ComponentColors.white} />
+                </View>
+              )}
+
+              {!hasSelectedFromList && streetAddress.length > 0 && !isSearching && !showSearchResults && (
+                <Text className="mt-1 text-sm text-red-500">{tAuth('pleaseSelectFromList')}</Text>
+              )}
+            </View>
+
+            <View>
+              <Text className="text-sm text-gray-400">{tAuth('apartmentOptional')}</Text>
+              <BaseInput
+                className="py-2"
+                hint={tAuth('apartmentOptional')}
+                value={apartment}
+                onChangeText={setApartment}
+                roundedSize="lg"
+              />
+            </View>
+          </View>
+        </ScrollView>
+
+        <View className="px-5 pb-5">
+          <Button
+            className="py-3"
+            onPress={handleContinue}
+            title={tAuth('continue')}
+            disabled={!isFormValid}
+          />
+        </View>
+      </SafeAreaView>
+    </BackgroundWrapper>
+  );
+}

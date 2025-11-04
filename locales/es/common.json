@@ -22,5 +22,7 @@
   "resendOtp": "Reenviar código",
   "codeSent": "Código enviado",
   "verifyingOtp": "Validando código...",
-  "invalidOtp": "Código inválido. Por favor intenta de nuevo."
+  "invalidOtp": "Código inválido. Por favor intenta de nuevo.",
+  "selectCountry": "Selecciona tu país",
+  "searchCountry": "Buscar país"
 }

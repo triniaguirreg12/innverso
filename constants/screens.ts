@@ -18,5 +18,9 @@ export const Screens = {
   BUY_CRYPTO_TOKENS_CONFIRMATION: '/market/crypto/buy-crypto-tokens-confirmation',
   AUTH_INDEX: '/',
   AUTH_LOGIN: '/auth/login',
-  AUTH_VERIFY_OTP: '/auth/verify-otp'
+  AUTH_VERIFY_OTP: '/auth/verify-otp',
+  AUTH_ONBOARDING_START: '/auth/onboarding/start',
+  AUTH_ONBOARDING_SELECT_COUNTRY: '/auth/onboarding/select-country',
+  AUTH_ONBOARDING_ENTER_EMAIL: '/auth/onboarding/enter-email',
+  AUTH_ONBOARDING_OPERATIONAL_ADDRESS: '/auth/onboarding/operational-address'
 } as const satisfies Record<string, Href>;

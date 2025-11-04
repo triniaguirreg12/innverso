@@ -1,0 +1,1 @@
+export { useSearchPlace } from './useSearchPlace';
