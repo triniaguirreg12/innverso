@@ -24,5 +24,9 @@
   "verifyingOtp": "Validando código...",
   "invalidOtp": "Código inválido. Por favor intenta de nuevo.",
   "selectCountry": "Selecciona tu país",
-  "searchCountry": "Buscar país"
+  "searchCountry": "Buscar país",
+  "loading": "Cargando...",
+  "error": "Error",
+  "somethingWentWrong": "Algo salió mal. Por favor intenta de nuevo.",
+  "close": "Cerrar"
 }

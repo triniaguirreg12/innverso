@@ -9,11 +9,13 @@ import CountrySelect, { ICountry } from 'react-native-country-select';
 interface CountryPickerComponentProps {
   selectedCountry: ICountry | null;
   onChangeSelectedCountry: (country: ICountry) => void;
+  disabled?: boolean;
 }
 
 export default function CountryPickerComponent({
   selectedCountry,
-  onChangeSelectedCountry
+  onChangeSelectedCountry,
+  disabled = false
 }: CountryPickerComponentProps) {
   const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
   const [showPicker, setShowPicker] = useState(false);
@@ -29,9 +31,10 @@ export default function CountryPickerComponent({
   return (
     <>
       <Pressable
-        onPress={() => setShowPicker(true)}
+        onPress={() => !disabled && setShowPicker(true)}
+        disabled={disabled}
         style={{
-          backgroundColor: ComponentColors.grayPhoneBackground,
+          backgroundColor: disabled ? ComponentColors.tertiary[500] : ComponentColors.grayPhoneBackground,
           borderRadius: dSizeX0_75,
           borderWidth: 0.6,
           paddingVertical: dSizeX0_625,
@@ -39,7 +42,8 @@ export default function CountryPickerComponent({
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'space-between',
-          paddingHorizontal: 12
+          paddingHorizontal: 12,
+          opacity: disabled ? 0.6 : 1
         }}
       >
         <View className="flex-1 flex-row items-center">
@@ -51,10 +55,10 @@ export default function CountryPickerComponent({
               </Text>
             </>
           ) : (
-            <Text className="text-country-placeholder text-lg">{tCommon('selectCountry')}</Text>
+            <Text className="text-lg text-country-placeholder">{tCommon('selectCountry')}</Text>
           )}
         </View>
-        <Text className="text-country-placeholder text-lg">▼</Text>
+        {!disabled && <Text className="text-lg text-country-placeholder">▼</Text>}
       </Pressable>
 
       <CountrySelect
@@ -63,7 +67,7 @@ export default function CountryPickerComponent({
         onSelect={handleCountrySelect}
         theme="dark"
         modalType="popup"
-        visibleCountries={['US', 'MX', 'CO', 'AR', 'CL', 'EC', 'VE', 'BO']}
+        visibleCountries={['US', 'MX', 'CO', 'AR', 'CL', 'PE']}
         language="spa"
         searchPlaceholder={tCommon('searchCountry')}
         showAlphabetFilter={false}

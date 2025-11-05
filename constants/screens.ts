@@ -22,5 +22,8 @@ export const Screens = {
   AUTH_ONBOARDING_START: '/auth/onboarding/start',
   AUTH_ONBOARDING_SELECT_COUNTRY: '/auth/onboarding/select-country',
   AUTH_ONBOARDING_ENTER_EMAIL: '/auth/onboarding/enter-email',
-  AUTH_ONBOARDING_OPERATIONAL_ADDRESS: '/auth/onboarding/operational-address'
+  AUTH_ONBOARDING_OPERATIONAL_ADDRESS: '/auth/onboarding/operational-address',
+  AUTH_ONBOARDING_VERIFY_IDENTITY: '/auth/onboarding/verify-identity',
+  AUTH_ONBOARDING_VERIFF_WEBVIEW: '/auth/onboarding/veriff-webview',
+  AUTH_ONBOARDING_PROCESSING_VERIFICATION: '/auth/onboarding/processing-verification'
 } as const satisfies Record<string, Href>;

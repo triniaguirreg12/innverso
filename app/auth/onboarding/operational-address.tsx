@@ -9,15 +9,22 @@ import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useSearchPlace } from '@/lib/api/geolocation';
 import type { SearchedPlace } from '@/lib/types/geolocation';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
-import { ICountry } from 'react-native-country-select';
+import { ICountry, getCountryByCca2 } from 'react-native-country-select';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function OperationalAddressScreen() {
-  const [selectedCountry, setSelectedCountry] = useState<ICountry | null>(null);
+  const { countryCode } = useLocalSearchParams<{ countryCode: string }>();
+  const [selectedCountry, setSelectedCountry] = useState<ICountry | null>(() => {
+    if (countryCode) {
+      const country = getCountryByCca2(countryCode);
+      return country || null;
+    }
+    return null;
+  });
   const [streetAddress, setStreetAddress] = useState('');
   const [apartment, setApartment] = useState('');
   const [hasSelectedFromList, setHasSelectedFromList] = useState(false);
@@ -112,7 +119,7 @@ export default function OperationalAddressScreen() {
     // TODO: What to do with the address???
     console.log('Address data to save:', addressData);
     router.push({
-      pathname: Screens.AUTH_VERIFY_OTP
+      pathname: Screens.AUTH_ONBOARDING_VERIFY_IDENTITY
     });
   }, [selectedCountry, streetAddress, apartment, hasSelectedFromList, router]);
 
@@ -133,6 +140,7 @@ export default function OperationalAddressScreen() {
               <CountryPickerComponent
                 selectedCountry={selectedCountry}
                 onChangeSelectedCountry={handleSelectCountry}
+                disabled={!!countryCode}
               />
             </View>
 

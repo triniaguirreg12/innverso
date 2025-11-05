@@ -14,7 +14,11 @@ import { Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function OtpScreen() {
-  const { phoneNumber, isRegister } = useLocalSearchParams<{ phoneNumber: string; isRegister: string }>();
+  const { phoneNumber, isRegister, countryCode } = useLocalSearchParams<{
+    phoneNumber: string;
+    isRegister: string;
+    countryCode: string;
+  }>();
   const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
   const { mutateAsync: verifyOtp, isPending } = useVerifyOtp();
   const { refetch: refetchAuth } = useCheckAuth();
@@ -50,7 +54,10 @@ export default function OtpScreen() {
       if (response.success) {
         await refetchAuth();
         await new Promise(resolve => setTimeout(resolve, 100));
-        router.replace(isRegister ? Screens.AUTH_ONBOARDING_ENTER_EMAIL : Screens.DASHBOARD);
+        router.replace({
+          pathname: isRegister ? Screens.AUTH_ONBOARDING_ENTER_EMAIL : Screens.DASHBOARD,
+          params: { countryCode }
+        });
       } else {
         setOtpError(tCommon('invalidOtp'));
       }

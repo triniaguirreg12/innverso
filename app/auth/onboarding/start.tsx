@@ -11,14 +11,19 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
-import { ICountry, isValidPhoneNumber } from 'react-native-international-phone-number';
+import { ICountry, getCountryByCca2, isValidPhoneNumber } from 'react-native-international-phone-number';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function StartRegisterScreen() {
-  const [selectedCountry, setSelectedCountry] = useState<null | ICountry>(null);
   const [inputValue, setInputValue] = useState<string>('');
-  const { countryCode: operationalCountryCode } = useLocalSearchParams();
-
+  const { countryCode: operationalCountryCode } = useLocalSearchParams<{ countryCode: string }>();
+  const [selectedCountry, setSelectedCountry] = useState<ICountry | null>(() => {
+    if (operationalCountryCode) {
+      const country = getCountryByCca2(operationalCountryCode);
+      return country || null;
+    }
+    return null;
+  });
   const router = useRouter();
 
   const { t: tAuth } = useTranslation(TRANSLATIONS_NAMESPACES.AUTH);
@@ -48,7 +53,7 @@ export default function StartRegisterScreen() {
       await new Promise(resolve => setTimeout(resolve, 100));
       router.push({
         pathname: Screens.AUTH_VERIFY_OTP,
-        params: { isRegister: 'true', phoneNumber: formattedPhoneNumber }
+        params: { isRegister: 'true', phoneNumber: formattedPhoneNumber, countryCode: operationalCountryCode }
       });
     } catch (error) {
       throw new Error('Error starting registration', { cause: error });
@@ -70,6 +75,7 @@ export default function StartRegisterScreen() {
               onChangePhoneNumber={handleInputValue}
               selectedCountry={selectedCountry}
               onChangeSelectedCountry={handleSelectedCountry}
+              defaultCountryCode={operationalCountryCode}
             />
           </View>
         </View>

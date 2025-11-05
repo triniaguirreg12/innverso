@@ -5,7 +5,7 @@ import Button from '@/components/common/Button';
 import { BaseInput } from '@/components/common/Input/BaseInput';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
@@ -14,14 +14,16 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 export default function EnterEmailScreen() {
   const [email, setEmail] = useState('');
   const router = useRouter();
+  const { countryCode } = useLocalSearchParams<{ countryCode: string }>();
 
   const { t: tAuth } = useTranslation(TRANSLATIONS_NAMESPACES.AUTH);
 
   const handleContinue = useCallback(() => {
     router.push({
-      pathname: Screens.AUTH_ONBOARDING_OPERATIONAL_ADDRESS
+      pathname: Screens.AUTH_ONBOARDING_OPERATIONAL_ADDRESS,
+      params: { countryCode }
     });
-  }, [router]);
+  }, [router, countryCode]);
 
   return (
     <BackgroundWrapper background={background}>

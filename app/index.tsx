@@ -15,7 +15,7 @@ export default function Index() {
 
   const handleRegisterOnPress = useCallback(() => {
     router.push({
-      pathname: Screens.AUTH_ONBOARDING_SELECT_COUNTRY
+      pathname: Screens.AUTH_ONBOARDING_SELECT_COUNTRY // TODO: change to proper order path... (AUTH_ONBOARDING_SELECT_COUNTRY)
     });
   }, []);
 

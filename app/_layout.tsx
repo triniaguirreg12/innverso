@@ -57,7 +57,7 @@ export default function RootLayout() {
 function RootLayoutContent() {
   const [hasHydrated, setHasHydrated] = useState(false);
   const { data: isUserAuthenticated, isLoading } = useCheckAuth();
-
+  authActions.clearTokens();
   useEffect(() => {
     const timeout = setTimeout(() => setHasHydrated(true), 100);
     return () => clearTimeout(timeout);

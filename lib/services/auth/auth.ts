@@ -11,6 +11,12 @@ import {
   VerifyOtpRequestVariables,
   VerifyOtpResponse
 } from '@/lib/types/login';
+import {
+  KYCVerifiedInformation,
+  RequestVerificationRequestVariables,
+  RequestVerificationResponse
+} from '@/lib/types/verification';
+import { ApiResponse } from 'apisauce';
 import { router } from 'expo-router';
 
 import { clearTokens } from './tokenStorage';
@@ -96,3 +102,11 @@ export const checkAuth = async (): Promise<CheckUserAuthenticatedResponse | null
 
   return { isAuthenticated: false };
 };
+
+export const requestVerificationSession = async (
+  variables: RequestVerificationRequestVariables
+): Promise<ApiResponse<RequestVerificationResponse, RequestVerificationRequestVariables>> =>
+  await api.post<RequestVerificationResponse, RequestVerificationRequestVariables>(`/kyc/link`, variables);
+
+export const requestKYCStatus = async (): Promise<ApiResponse<KYCVerifiedInformation>> =>
+  await api.get<KYCVerifiedInformation>(`/kyc/status`);
