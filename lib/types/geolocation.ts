@@ -39,8 +39,8 @@ export interface PlaceDetailsRequestVariables {
 }
 
 export interface AddressComponent {
-  longText?: string;
-  shortText?: string;
+  long_name?: string;
+  short_name?: string;
   types?: string[];
 }
 
@@ -69,3 +69,42 @@ export interface SearchPlacesTransformedResponse {
   results: SearchedPlace[];
 }
 
+export interface GetLocationByIdRequestVariables {
+  placeId: string;
+}
+
+export interface GetCoordinatesRequestVariables {
+  address: string;
+}
+
+export interface Location {
+  lat: number;
+  lng: number;
+}
+
+export interface Geometry {
+  location?: Location;
+  locationType?: string;
+  viewport?: {
+    northeast?: Location;
+    southwest?: Location;
+  };
+}
+
+export interface GeocodingResult {
+  placeId?: string;
+  geometry?: Geometry;
+  types?: string[];
+  address_components?: AddressComponent[];
+  postal_code_localities?: string[];
+  partial_match?: boolean;
+  formatted_address?: string;
+}
+
+export interface CoordinatesResponse {
+  results: GeocodingResult[];
+}
+
+export interface ExtractedLocationData {
+  zipCode: string;
+}

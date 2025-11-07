@@ -1,5 +1,7 @@
-import { searchPlaces } from '@/lib/services/geolocation';
+import { getCoordinatesFromAddress, searchPlaces } from '@/lib/services/geolocation';
 import type {
+  ExtractedLocationData,
+  GetCoordinatesRequestVariables,
   SearchPlacesRequestVariables,
   SearchPlacesResponse,
   SearchPlacesTransformedResponse
@@ -15,5 +17,12 @@ export function useSearchPlace() {
   >({
     mutationKey: ['searchPlace'],
     mutationFn: (variables: SearchPlacesRequestVariables) => searchPlaces(variables)
+  });
+}
+
+export function useGetCoordinatesFromAddress() {
+  return useMutation<ExtractedLocationData, Error, GetCoordinatesRequestVariables>({
+    mutationKey: ['getCoordinatesFromAddress'],
+    mutationFn: (variables: GetCoordinatesRequestVariables) => getCoordinatesFromAddress(variables)
   });
 }

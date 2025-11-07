@@ -9,6 +9,7 @@ import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useUpdateSoftUser } from '@/lib/api/auth';
 import { useSearchPlace } from '@/lib/api/geolocation';
+import { useGetCoordinatesFromAddress } from '@/lib/api/geolocation/useSearchPlace';
 import { authActions } from '@/lib/store';
 import type { ParsedAddress, SearchedPlace } from '@/lib/types/geolocation';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -41,6 +42,8 @@ export default function OperationalAddressScreen() {
   const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
   const { mutateAsync: searchPlacesMutation, isPending: isSearching } = useSearchPlace();
   const { mutateAsync: updateSoftUser, isPending: isUpdating } = useUpdateSoftUser();
+  const { mutateAsync: getCoordinatesFromAddress, isPending: isGettingCoordinates } =
+    useGetCoordinatesFromAddress();
 
   const clearSearch = useCallback(() => {
     setSearchedPlaces([]);
@@ -131,14 +134,29 @@ export default function OperationalAddressScreen() {
   }, []);
 
   const selectAddressFromList = useCallback(
-    (place: SearchedPlace) => {
+    async (place: SearchedPlace) => {
       setStreetAddress(place.description);
       setSelectedPlace(place);
       clearSearch();
       setHasSelectedFromList(true);
-      setParsedAddress(parseAddressFromPlace(place));
+
+      const parsed = parseAddressFromPlace(place);
+      setParsedAddress(parsed);
+
+      try {
+        const coordinatesData = await getCoordinatesFromAddress({
+          address: place.description
+        });
+
+        setParsedAddress({
+          ...parsed,
+          postalCode: coordinatesData.zipCode || parsed.postalCode
+        });
+      } catch (error) {
+        console.error('Error getting coordinates:', error);
+      }
     },
-    [clearSearch, parseAddressFromPlace]
+    [clearSearch, parseAddressFromPlace, getCoordinatesFromAddress]
   );
 
   const handleStreetAddressChange = useCallback(
@@ -292,7 +310,7 @@ export default function OperationalAddressScreen() {
                 </View>
               )}
 
-              {isSearching && (
+              {(isSearching || isGettingCoordinates) && (
                 <View className="mt-2">
                   <ActivityIndicator color={ComponentColors.white} />
                 </View>

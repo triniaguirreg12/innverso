@@ -1,6 +1,10 @@
 import api from '@/config/api';
 import { handleServerResponse } from '@/lib/api/handleServerResponse';
 import type {
+  CoordinatesResponse,
+  ExtractedLocationData,
+  GetCoordinatesRequestVariables,
+  GetLocationByIdRequestVariables,
   SearchPlacesRequestVariables,
   SearchPlacesResponse,
   SearchPlacesTransformedResponse,
@@ -51,5 +55,30 @@ export const searchPlaces = async (
 
   return {
     results
+  };
+};
+
+export const getCoordinatesFromAddress = async (
+  variables: GetCoordinatesRequestVariables
+): Promise<ExtractedLocationData> => {
+  const { address } = variables;
+  const response = await api.get<CoordinatesResponse>(`/payment_gateway/coordinates?address=${address}`);
+
+  const data = handleServerResponse(response);
+
+  if (!data.results || data.results.length === 0) {
+    throw new Error('No results found for the provided address');
+  }
+
+  const firstResult = data.results[0];
+
+  const zipCodeComponent = firstResult.address_components?.find(component =>
+    component.types?.includes('postal_code')
+  );
+
+  const zipCode = zipCodeComponent?.long_name ?? '';
+
+  return {
+    zipCode
   };
 };
