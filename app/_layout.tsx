@@ -3,7 +3,7 @@ import { AuthLoadingSkeleton } from '@/components/common/AuthLoadingSkeleton';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import { SplashVideo } from '@/components/common/SplashVideo';
 import { ComponentColors } from '@/constants/Colors';
-import { useCheckAuth } from '@/lib/api/login';
+import { useCheckAuth } from '@/lib/api/auth';
 import '@/lib/i18n';
 import { authActions } from '@/lib/store';
 import { initializeTestBalanceStoreData } from '@/lib/store/utils';
@@ -15,6 +15,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
+import ToastProvider from 'toastify-react-native';
 
 import '../global.css';
 
@@ -82,19 +83,22 @@ function RootLayoutNav({ isSignedIn }: { isSignedIn: boolean }) {
   }, []);
 
   return (
-    <View className="flex-1 bg-cod-gray">
-      <StatusBar style="dark" />
-      <View
-        style={{
-          flex: 1,
-          backgroundColor: ComponentColors.codGray
-        }}
-      >
-        <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="index" options={{ headerShown: false }} redirect={isSignedIn} />
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} redirect={!isSignedIn} />
-        </Stack>
+    <>
+      <View className="flex-1 bg-cod-gray">
+        <StatusBar style="dark" />
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: ComponentColors.codGray
+          }}
+        >
+          <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="index" options={{ headerShown: false }} redirect={isSignedIn} />
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} redirect={!isSignedIn} />
+          </Stack>
+        </View>
       </View>
-    </View>
+      <ToastProvider />
+    </>
   );
 }

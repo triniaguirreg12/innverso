@@ -5,7 +5,7 @@ import Button from '@/components/common/Button';
 import PhoneInputComponent from '@/components/common/PhoneInput/PhoneInput';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { useSendOtp } from '@/lib/api/login/useLogin';
+import { useSendOtp } from '@/lib/api/auth/useLogin';
 import i18n from '@/lib/i18n';
 import { useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';

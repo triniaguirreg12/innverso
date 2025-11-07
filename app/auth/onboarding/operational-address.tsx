@@ -7,14 +7,17 @@ import { BaseInput } from '@/components/common/Input/BaseInput';
 import { ComponentColors } from '@/constants/Colors';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { useUpdateSoftUser } from '@/lib/api/auth';
 import { useSearchPlace } from '@/lib/api/geolocation';
-import type { SearchedPlace } from '@/lib/types/geolocation';
+import { authActions } from '@/lib/store';
+import type { ParsedAddress, SearchedPlace } from '@/lib/types/geolocation';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 import { ICountry, getCountryByCca2 } from 'react-native-country-select';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Toast } from 'toastify-react-native';
 
 export default function OperationalAddressScreen() {
   const { countryCode } = useLocalSearchParams<{ countryCode: string }>();
@@ -30,10 +33,14 @@ export default function OperationalAddressScreen() {
   const [hasSelectedFromList, setHasSelectedFromList] = useState(false);
   const [searchedPlaces, setSearchedPlaces] = useState<SearchedPlace[]>([]);
   const [showSearchResults, setShowSearchResults] = useState(false);
+  const [selectedPlace, setSelectedPlace] = useState<SearchedPlace | null>(null);
+  const [parsedAddress, setParsedAddress] = useState<ParsedAddress | null>(null);
   const router = useRouter();
 
   const { t: tAuth } = useTranslation(TRANSLATIONS_NAMESPACES.AUTH);
+  const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
   const { mutateAsync: searchPlacesMutation, isPending: isSearching } = useSearchPlace();
+  const { mutateAsync: updateSoftUser, isPending: isUpdating } = useUpdateSoftUser();
 
   const clearSearch = useCallback(() => {
     setSearchedPlaces([]);
@@ -79,13 +86,59 @@ export default function OperationalAddressScreen() {
     [selectedCountry, searchPlacesMutation, clearSearch]
   );
 
+  const parseAddressFromPlace = useCallback((place: SearchedPlace): ParsedAddress => {
+    const street = place.mainText || '';
+
+    const secondaryParts = (place.secondaryText || '')
+      .split(',')
+      .map(s => s.trim())
+      .filter(Boolean);
+
+    let city = '';
+    let region = '';
+    let postalCode = '';
+    let country = '';
+
+    if (secondaryParts.length === 2) {
+      city = secondaryParts[0];
+      country = secondaryParts[1];
+
+      region = secondaryParts[0];
+    } else if (secondaryParts.length >= 3) {
+      city = secondaryParts[0];
+
+      const statePart = secondaryParts[1];
+      const stateMatch = statePart.match(/^([A-Z]{2})\s+(\d{5})$/);
+      if (stateMatch) {
+        region = stateMatch[1];
+        postalCode = stateMatch[2];
+      } else {
+        region = statePart;
+      }
+
+      country = secondaryParts[2];
+    }
+
+    const parsed = {
+      street,
+      city,
+      region,
+      postalCode,
+      country
+    };
+
+    return parsed;
+  }, []);
+
   const selectAddressFromList = useCallback(
     (place: SearchedPlace) => {
       setStreetAddress(place.description);
+      setSelectedPlace(place);
       clearSearch();
       setHasSelectedFromList(true);
+      setParsedAddress(parseAddressFromPlace(place));
     },
-    [clearSearch]
+    [clearSearch, parseAddressFromPlace]
   );
 
   const handleStreetAddressChange = useCallback(
@@ -102,26 +155,52 @@ export default function OperationalAddressScreen() {
 
   const handleClearAddress = useCallback(() => {
     setStreetAddress('');
+    setSelectedPlace(null);
+    setParsedAddress(null);
     clearSearch();
     setHasSelectedFromList(false);
   }, [clearSearch]);
 
-  const handleContinue = useCallback(() => {
-    if (!selectedCountry || !streetAddress || !hasSelectedFromList) return;
+  const handleContinue = useCallback(async () => {
+    if (!selectedCountry || !streetAddress || !hasSelectedFromList || !parsedAddress) return;
 
-    const addressData = {
-      country: selectedCountry.name.common,
-      country_code: selectedCountry.cca2,
-      street: streetAddress,
-      apartment: apartment
-    };
+    try {
+      const { street, city, region, postalCode } = parsedAddress;
 
-    // TODO: What to do with the address???
-    console.log('Address data to save:', addressData);
-    router.push({
-      pathname: Screens.AUTH_ONBOARDING_VERIFY_IDENTITY
-    });
-  }, [selectedCountry, streetAddress, apartment, hasSelectedFromList, router]);
+      authActions.setOperationAddress({
+        country: selectedCountry.cca2,
+        region: region,
+        city: city,
+        address: street,
+        zipCode: postalCode || '',
+        apartment: apartment || ''
+      });
+
+      await updateSoftUser({
+        country_code: selectedCountry.cca2,
+        region: region,
+        city: city,
+        street: street,
+        postal_code: postalCode || undefined,
+        apartment: apartment || undefined
+      });
+
+      router.push({
+        pathname: Screens.AUTH_ONBOARDING_VERIFY_IDENTITY
+      });
+    } catch (error) {
+      Toast.error(tAuth('errorSavingAddress'));
+    }
+  }, [
+    selectedCountry,
+    streetAddress,
+    apartment,
+    hasSelectedFromList,
+    parsedAddress,
+    router,
+    updateSoftUser,
+    tAuth
+  ]);
 
   const isFormValid = selectedCountry && streetAddress && hasSelectedFromList;
 
@@ -241,8 +320,8 @@ export default function OperationalAddressScreen() {
           <Button
             className="py-3"
             onPress={handleContinue}
-            title={tAuth('continue')}
-            disabled={!isFormValid}
+            title={isUpdating ? tCommon('loading') : tAuth('continue')}
+            disabled={!isFormValid || isUpdating}
           />
         </View>
       </SafeAreaView>

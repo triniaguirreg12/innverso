@@ -27,6 +27,8 @@
   "searchCountry": "Buscar país",
   "loading": "Cargando...",
   "error": "Error",
+  "warning": "Advertencia",
+  "ok": "Aceptar",
   "somethingWentWrong": "Algo salió mal. Por favor intenta de nuevo.",
   "close": "Cerrar"
 }

@@ -1,7 +1,14 @@
 import api from '@/config/api';
+import { REQUEST_ID_HEADER } from '@/constants/auth';
 import { Screens } from '@/constants/screens';
 import { saveTokens } from '@/lib/services/auth/tokenStorage';
+import { authActions } from '@/lib/store';
 import { balanceActions } from '@/lib/store/balanceStore';
+import {
+  CreateSoftUserRequestVariables,
+  SoftUserResponse,
+  UpdateSoftUserRequestVariables
+} from '@/lib/types/auth';
 import {
   CheckUserAuthenticatedResponse,
   LoginRequestVariables,
@@ -110,3 +117,125 @@ export const requestVerificationSession = async (
 
 export const requestKYCStatus = async (): Promise<ApiResponse<KYCVerifiedInformation>> =>
   await api.get<KYCVerifiedInformation>(`/kyc/status`);
+
+export const createSoftUser = async ({
+  phoneNumber,
+  countryCode,
+  partnerId
+}: CreateSoftUserRequestVariables): Promise<ApiResponse<void>> => {
+  try {
+    const requestBody = {
+      phone: phoneNumber,
+      country_code: countryCode,
+      partner_id: partnerId
+    };
+
+    const response = await api.post<void>(`/soft_users`, requestBody);
+
+    const requestId = response.headers?.[REQUEST_ID_HEADER];
+    if (requestId) {
+      authActions.setRequestId(requestId);
+    }
+
+    if (response.status === 201) {
+      authActions.setCountryCode(countryCode);
+      return response;
+    } else if (response.status === 409) {
+      throw new Error(
+        JSON.stringify({
+          type: 'phoneAlreadyExists',
+          message: 'Phone number already exists',
+          status: response.status,
+          data: response.data
+        })
+      );
+    } else {
+      throw new Error(
+        JSON.stringify({
+          type: 'customLogicError',
+          message: `Unexpected status: ${response.status}`,
+          problem: response.problem,
+          status: response.status,
+          data: response.data
+        })
+      );
+    }
+  } catch (error: any) {
+    if (
+      error.message &&
+      (error.message.includes('phoneAlreadyExists') || error.message.includes('customLogicError'))
+    ) {
+      throw error;
+    }
+
+    throw new Error(
+      JSON.stringify({
+        type: 'networkError',
+        message: 'Failed to create soft user',
+        originalError: error.message || String(error)
+      })
+    );
+  }
+};
+
+export const getSoftUserMe = async (): Promise<ApiResponse<SoftUserResponse>> => {
+  const response = await api.get<SoftUserResponse>(`/soft_users/me`, {
+    partner_id: process.env.EXPO_PUBLIC_PARTNER_ID || ''
+  });
+
+  const requestIdHeader = response.headers?.[REQUEST_ID_HEADER];
+  if (requestIdHeader) {
+    authActions.setRequestId(requestIdHeader);
+  }
+
+  return response;
+};
+
+export const patchSoftUserMe = async (
+  data: UpdateSoftUserRequestVariables
+): Promise<ApiResponse<SoftUserResponse>> => {
+  try {
+    const response = await api.patch<SoftUserResponse>(`/soft_users/me`, {
+      ...data,
+      partner_id: process.env.EXPO_PUBLIC_PARTNER_ID || ''
+    });
+    const requestIdHeader = response.headers?.[REQUEST_ID_HEADER];
+    if (requestIdHeader) {
+      authActions.setRequestId(requestIdHeader);
+    }
+
+    if (response.status === 200) {
+      return response;
+    } else if (response.status === 409) {
+      throw new Error(
+        JSON.stringify({
+          type: 'emailConflict',
+          message: 'Email already exists',
+          statusCode: 409
+        })
+      );
+    } else if (!response.ok) {
+      throw new Error(
+        JSON.stringify({
+          type: 'customLogicError',
+          message: 'Status is not 200',
+          status: response.status,
+          problem: response.problem
+        })
+      );
+    }
+
+    return response;
+  } catch (error: any) {
+    if (error.message && error.message.includes('emailConflict')) {
+      throw error;
+    }
+    throw new Error(
+      JSON.stringify({
+        type: 'patchSoftUserError',
+        message: 'Failed to update soft user',
+        originalError: error.message
+      })
+    );
+  }
+};

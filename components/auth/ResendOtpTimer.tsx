@@ -1,6 +1,6 @@
 import { RESEND_OTP_TIMEOUT_SECONDS } from '@/constants/api';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { useSendOtp } from '@/lib/api/login/useLogin';
+import { useSendOtp } from '@/lib/api/auth/useLogin';
 import i18n from '@/lib/i18n';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';

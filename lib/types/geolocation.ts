@@ -30,6 +30,35 @@ export interface SearchedPlace {
   id: string;
   description: string;
   placeId: string;
+  mainText?: string;
+  secondaryText?: string;
+}
+
+export interface PlaceDetailsRequestVariables {
+  placeId: string;
+}
+
+export interface AddressComponent {
+  longText?: string;
+  shortText?: string;
+  types?: string[];
+}
+
+export interface PlaceDetails {
+  addressComponents?: AddressComponent[];
+  formattedAddress?: string;
+}
+
+export interface PlaceDetailsResponse {
+  addressComponents?: AddressComponent[];
+}
+
+export interface ParsedAddress {
+  street: string;
+  city: string;
+  region: string;
+  postalCode: string;
+  country: string;
 }
 
 export interface SearchPlacesResponse {

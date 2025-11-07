@@ -6,7 +6,7 @@ import Button from '@/components/common/Button';
 import { PinCodeInput } from '@/components/common/PinCodeInput/PinCodeInput';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { useCheckAuth, useVerifyOtp } from '@/lib/api/login/useLogin';
+import { useCheckAuth, useVerifyOtp } from '@/lib/api/auth/useLogin';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';

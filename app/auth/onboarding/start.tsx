@@ -5,7 +5,8 @@ import Button from '@/components/common/Button';
 import PhoneInputComponent from '@/components/common/PhoneInput/PhoneInput';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { useSendOtp } from '@/lib/api/login/useLogin';
+import { useSendOtp } from '@/lib/api/auth/useLogin';
+import { useCreateSoftUser } from '@/lib/api/auth/useSoftUser';
 import i18n from '@/lib/i18n';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
@@ -13,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import { ICountry, getCountryByCca2, isValidPhoneNumber } from 'react-native-international-phone-number';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Toast } from 'toastify-react-native';
 
 export default function StartRegisterScreen() {
   const [inputValue, setInputValue] = useState<string>('');
@@ -27,7 +29,7 @@ export default function StartRegisterScreen() {
   const router = useRouter();
 
   const { t: tAuth } = useTranslation(TRANSLATIONS_NAMESPACES.AUTH);
-
+  const { mutateAsync: createSoftUser, isPending: isRequestingSoftUser } = useCreateSoftUser();
   const { mutateAsync: sendOtp, isPending } = useSendOtp();
   const handleInputValue = useCallback((phoneNumber: string) => {
     setInputValue(phoneNumber);
@@ -38,12 +40,18 @@ export default function StartRegisterScreen() {
   }, []);
 
   const handleSendRegisterStart = useCallback(async () => {
-    if (!selectedCountry || !inputValue) return;
+    if (!selectedCountry || !inputValue || !operationalCountryCode) return;
 
     const dialCode = selectedCountry.idd.root + (selectedCountry.idd.suffixes[0] || '');
     const fullPhoneNumber = `${dialCode}${inputValue}`;
     const formattedPhoneNumber = fullPhoneNumber.replaceAll(' ', '');
     try {
+      await createSoftUser({
+        phoneNumber: formattedPhoneNumber,
+        countryCode: operationalCountryCode,
+        partnerId: process.env.EXPO_PUBLIC_PARTNER_ID || ''
+      });
+
       await sendOtp({
         phoneNumber: formattedPhoneNumber,
         language: i18n.language,
@@ -55,10 +63,24 @@ export default function StartRegisterScreen() {
         pathname: Screens.AUTH_VERIFY_OTP,
         params: { isRegister: 'true', phoneNumber: formattedPhoneNumber, countryCode: operationalCountryCode }
       });
-    } catch (error) {
-      throw new Error('Error starting registration', { cause: error });
+    } catch (error: any) {
+      try {
+        const errorData = JSON.parse(error.message);
+        if (errorData.type === 'phoneAlreadyExists') {
+          Toast.error(tAuth('phoneAlreadyExists'));
+          return;
+        }
+        if (errorData.type === 'customLogicError' && errorData.data?.message) {
+          Toast.error(errorData.data.message);
+          return;
+        }
+        Toast.error(errorData.message || tAuth('phoneAlreadyExists'));
+        return;
+      } catch (e) {
+        Toast.error(error.message || tAuth('registrationError'));
+      }
     }
-  }, [inputValue, selectedCountry, router]);
+  }, [inputValue, selectedCountry, operationalCountryCode, router, createSoftUser, sendOtp, tAuth]);
 
   const isPhoneValid =
     selectedCountry && inputValue ? isValidPhoneNumber(inputValue, selectedCountry) : false;
@@ -83,8 +105,8 @@ export default function StartRegisterScreen() {
           <Button
             className="py-3"
             onPress={handleSendRegisterStart}
-            title={isPending ? tAuth('sendingOtp') : tAuth('continue')}
-            disabled={!isPhoneValid || isPending}
+            title={isPending || isRequestingSoftUser ? tAuth('sendingOtp') : tAuth('continue')}
+            disabled={!isPhoneValid || isPending || isRequestingSoftUser || !operationalCountryCode}
           />
         </View>
       </SafeAreaView>

@@ -1,6 +1,6 @@
 import api from '@/config/api';
 import { handleServerResponse } from '@/lib/api/handleServerResponse';
-import {
+import type {
   SearchPlacesRequestVariables,
   SearchPlacesResponse,
   SearchPlacesTransformedResponse,
@@ -21,8 +21,8 @@ export const searchPlaces = async (
 
   const data = handleServerResponse(response);
 
-  const results: SearchedPlace[] = (data.results || [])
-    .map(result => {
+  const results = (data.results || [])
+    .map((result): SearchedPlace | null => {
       const prediction = result.placePrediction;
       if (!prediction) return null;
 
@@ -38,7 +38,9 @@ export const searchPlaces = async (
       return {
         id: prediction.placeId || '',
         description: description,
-        placeId: prediction.placeId || ''
+        placeId: prediction.placeId || '',
+        mainText: prediction.structuredFormat?.mainText?.text,
+        secondaryText: prediction.structuredFormat?.secondaryText?.text
       };
     })
     .filter((item): item is SearchedPlace => {
@@ -48,6 +50,6 @@ export const searchPlaces = async (
     });
 
   return {
-    results: results
+    results
   };
 };
