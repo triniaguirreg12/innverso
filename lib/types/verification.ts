@@ -1,5 +1,6 @@
 export interface RequestVerificationRequestVariables {
   skipChecks?: boolean;
+  partnerId?: string;
 }
 
 export interface RequestVerificationResponse {

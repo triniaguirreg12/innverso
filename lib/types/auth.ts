@@ -18,6 +18,7 @@ export interface UpdateSoftUserRequestVariables {
   tax_id_number?: string;
   documentation_type?: string;
   document?: string;
+  partner_id?: string;
 }
 
 export enum SoftUserStatus {

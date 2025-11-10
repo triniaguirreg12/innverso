@@ -24,7 +24,10 @@ export default function VerifyIdentityScreen() {
     try {
       setIsVerifying(true);
 
-      const response = await requestVerification({ skipChecks: true });
+      const response = await requestVerification({
+        skipChecks: true,
+        partnerId: process.env.EXPO_PUBLIC_PARTNER_ID || ''
+      });
       console.log('Verification URL:', response?.verification?.url);
       if (!response?.verification?.url) {
         throw new Error('No verification URL received from backend');

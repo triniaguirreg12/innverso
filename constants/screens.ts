@@ -25,5 +25,7 @@ export const Screens = {
   AUTH_ONBOARDING_OPERATIONAL_ADDRESS: '/auth/onboarding/operational-address',
   AUTH_ONBOARDING_VERIFY_IDENTITY: '/auth/onboarding/verify-identity',
   AUTH_ONBOARDING_VERIFF_WEBVIEW: '/auth/onboarding/veriff-webview',
-  AUTH_ONBOARDING_PROCESSING_VERIFICATION: '/auth/onboarding/processing-verification'
+  AUTH_ONBOARDING_PROCESSING_VERIFICATION: '/auth/onboarding/processing-verification',
+  AUTH_ONBOARDING_PERSONAL_INFORMATION: '/auth/onboarding/personal-information',
+  WELCOME_SCREEN: '/auth/welcome'
 } as const satisfies Record<string, Href>;

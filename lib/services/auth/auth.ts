@@ -239,3 +239,6 @@ export const patchSoftUserMe = async (
     );
   }
 };
+
+export const convertToFullUser = async (): Promise<ApiResponse<void>> =>
+  await api.post<void>(`/soft_users/full_user`);

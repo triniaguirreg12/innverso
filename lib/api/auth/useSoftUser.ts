@@ -1,5 +1,5 @@
 import { handleServerResponse } from '@/lib/api/handleServerResponse';
-import { createSoftUser, getSoftUserMe, patchSoftUserMe } from '@/lib/services/auth/auth';
+import { convertToFullUser, createSoftUser, getSoftUserMe, patchSoftUserMe } from '@/lib/services/auth/auth';
 import {
   CreateSoftUserRequestVariables,
   SoftUserResponse,
@@ -42,6 +42,18 @@ export function useUpdateSoftUser() {
   >({
     mutationKey: ['updateSoftUser'],
     mutationFn: (variables: UpdateSoftUserRequestVariables) => patchSoftUserMe(variables),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['softUser'] });
+    }
+  });
+}
+
+export function useConvertToFullUser() {
+  const queryClient = useQueryClient();
+
+  return useMutation<ApiResponse<void>, ApiErrorResponse<void>, void>({
+    mutationKey: ['convertToFullUser'],
+    mutationFn: () => convertToFullUser(),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['softUser'] });
     }
