@@ -32,7 +32,7 @@ export default function EnterEmailScreen() {
     if (!isEmailValid) return;
 
     try {
-      await updateSoftUser({ email: email.trim() });
+      await updateSoftUser({ email: email.trim(), country_code: countryCode });
 
       router.push({
         pathname: Screens.AUTH_ONBOARDING_OPERATIONAL_ADDRESS,
