@@ -240,5 +240,13 @@ export const patchSoftUserMe = async (
   }
 };
 
-export const convertToFullUser = async (): Promise<ApiResponse<void>> =>
-  await api.post<void>(`/soft_users/full_user`);
+export const convertToFullUser = async ({ partnerId }: { partnerId: string }): Promise<ApiResponse<void>> =>
+  await api.post<void>(
+    `/soft_users/full_user`,
+    {
+      partner_id: partnerId
+    },
+    {
+      timeout: 40000
+    }
+  );

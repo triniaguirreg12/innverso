@@ -51,9 +51,9 @@ export function useUpdateSoftUser() {
 export function useConvertToFullUser() {
   const queryClient = useQueryClient();
 
-  return useMutation<ApiResponse<void>, ApiErrorResponse<void>, void>({
+  return useMutation<ApiResponse<void>, ApiErrorResponse<void>, { partnerId: string }>({
     mutationKey: ['convertToFullUser'],
-    mutationFn: () => convertToFullUser(),
+    mutationFn: ({ partnerId }: { partnerId: string }) => convertToFullUser({ partnerId }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['softUser'] });
     }

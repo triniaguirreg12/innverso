@@ -18,14 +18,29 @@ export interface UpdateSoftUserRequestVariables {
   tax_id_number?: string;
   documentation_type?: string;
   document?: string;
+  document_country_code?: string;
   partner_id?: string;
 }
 
-export enum SoftUserStatus {
-  PENDING = 'pending',
-  ACTIVE = 'active',
-  INACTIVE = 'inactive',
-  SUSPENDED = 'suspended'
+export enum SoftUserKYCStatus {
+  APPROVED = 'approved',
+  REJECTED = 'rejected',
+  RESUBMISSION_REQUESTED = 'resubmission_requested',
+  EXPIRED = 'expired',
+  ABANDONED = 'abandoned',
+  REVIEW = 'review'
+}
+
+export interface SoftUserSession {
+  id: string;
+  status: SoftUserKYCStatus;
+  attempt_id: string;
+  country: string;
+  document_number: string;
+  expiration_date: string;
+  issuing_date: string;
+  label: string;
+  person_id_number: string;
 }
 
 export interface SoftUserResponse {
@@ -47,6 +62,6 @@ export interface SoftUserResponse {
   is_full_user: boolean;
   balance: number;
   email?: string;
-  session?: SoftUserStatus;
   is_cfx_kyc_done: boolean;
+  session?: SoftUserSession;
 }

@@ -3,8 +3,8 @@ import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { useKYCStatus } from '@/lib/api/verification';
-import { KYCStatus } from '@/lib/types/verification';
+import { useSoftUserMe } from '@/lib/api/auth';
+import { SoftUserKYCStatus } from '@/lib/types/auth';
 import { useRouter } from 'expo-router';
 import LottieView from 'lottie-react-native';
 import { useEffect } from 'react';
@@ -17,22 +17,21 @@ export default function ProcessingVerificationScreen() {
   const { t: tAuth } = useTranslation(TRANSLATIONS_NAMESPACES.AUTH);
   const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
 
-  const { data: kycStatus, error } = useKYCStatus(true);
-  console.log('KYC status:', kycStatus);
+  const { data: softUser, error } = useSoftUserMe(true);
+  const kycStatus = softUser?.session?.status;
+  const kycAttemptId = softUser?.session?.attempt_id;
 
   useEffect(() => {
-    if (!kycStatus) return;
-    if (kycStatus.status === KYCStatus.APPROVED) {
-      console.log('KYC approved, navigating to dashboard');
-      router.replace(Screens.DASHBOARD);
+    if (!kycStatus || !kycAttemptId) return;
+    if (kycStatus === SoftUserKYCStatus.APPROVED) {
+      router.replace(Screens.AUTH_ONBOARDING_PERSONAL_INFORMATION);
       return;
     }
 
-    if (kycStatus.status === KYCStatus.DECLINED) {
-      console.log('KYC declined, reason:', kycStatus.reason_code);
+    if (kycStatus === SoftUserKYCStatus.REJECTED) {
       Alert.alert(
         tAuth('verificationDeclined'),
-        kycStatus.reason_code || tAuth('verificationDeclinedMessage'),
+        tAuth('verificationDeclinedMessage'),
         [
           {
             text: 'OK',
@@ -46,8 +45,7 @@ export default function ProcessingVerificationScreen() {
     }
 
     // Handle resubmission requested
-    if (kycStatus.status === KYCStatus.RESUBMISSION_REQUESTED) {
-      console.log('KYC resubmission requested');
+    if (kycStatus === SoftUserKYCStatus.RESUBMISSION_REQUESTED) {
       Alert.alert(tAuth('verificationResubmission'), tAuth('verificationResubmissionMessage'), [
         {
           text: 'OK',
@@ -59,7 +57,7 @@ export default function ProcessingVerificationScreen() {
       return;
     }
 
-    // Status is still SUBMITTED or REVIEW, continue polling
+    // Status is still REVIEW, continue waiting for the next status
   }, [kycStatus, router, tAuth]);
 
   useEffect(() => {

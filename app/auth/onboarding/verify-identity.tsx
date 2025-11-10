@@ -26,7 +26,7 @@ export default function VerifyIdentityScreen() {
 
       const response = await requestVerification({
         skipChecks: true,
-        partnerId: process.env.EXPO_PUBLIC_PARTNER_ID || ''
+        partner_id: process.env.EXPO_PUBLIC_PARTNER_ID || ''
       });
       console.log('Verification URL:', response?.verification?.url);
       if (!response?.verification?.url) {

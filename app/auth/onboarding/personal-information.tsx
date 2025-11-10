@@ -2,6 +2,7 @@ import background from '@/assets/images/background-1.png';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import Button from '@/components/common/Button';
+import CountryPickerComponent from '@/components/common/CountryPicker';
 import { BaseInput } from '@/components/common/Input/BaseInput';
 import { ComponentColors } from '@/constants/Colors';
 import { Screens } from '@/constants/screens';
@@ -13,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Toast } from 'toastify-react-native';
+import { ICountry } from 'react-native-country-select';
 
 interface DocumentType {
   id: string;
@@ -26,17 +28,22 @@ export default function PersonalInformationScreen() {
   const [selectedDocumentType, setSelectedDocumentType] = useState<DocumentType | null>(null);
   const [documentNumber, setDocumentNumber] = useState('');
   const [showDocumentTypePicker, setShowDocumentTypePicker] = useState(false);
+  const [selectedCountry, setSelectedCountry] = useState<ICountry | null>(null);
+  const handleSelectCountry = useCallback((country: ICountry) => {
+    setSelectedCountry(country);
+  }, []);
   const router = useRouter();
 
   const { t: tAuth } = useTranslation(TRANSLATIONS_NAMESPACES.AUTH);
   const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
 
   const DOCUMENT_TYPES: DocumentType[] = [
-    { id: 'passport', labelKey: 'documentTypePassport', value: 'passport' },
-    { id: 'national_id', labelKey: 'documentTypeNationalId', value: 'national_id' },
-    { id: 'drivers_license', labelKey: 'documentTypeDriversLicense', value: 'drivers_license' }
+    { id: 'PASSPORT', labelKey: 'documentTypePassport', value: 'PASSPORT' },
+    { id: 'ID_CARD', labelKey: 'documentTypeNationalId', value: 'ID_CARD' },
+    { id: 'DRIVERS_LICENSE', labelKey: 'documentTypeDriversLicense', value: 'DRIVERS_LICENSE' }
   ];
   const { mutateAsync: convertToFullUser, isPending: isConvertingToFullUser } = useConvertToFullUser();
+  const { mutateAsync: updateSoftUser, isPending: isUpdating } = useUpdateSoftUser();
 
   const handleSelectDocumentType = useCallback((docType: DocumentType) => {
     setSelectedDocumentType(docType);
@@ -44,10 +51,36 @@ export default function PersonalInformationScreen() {
   }, []);
 
   const handleContinue = useCallback(async () => {
-    if (!firstName || !lastName || !selectedDocumentType || !documentNumber) return;
+    if (!firstName || !lastName || !selectedDocumentType || !documentNumber || !selectedCountry || !selectedCountry.cca2) return;
 
     try {
-      await convertToFullUser();
+      console.log('Updating soft user with:', {
+        first_name: firstName,
+        last_name: lastName,
+        documentation_type: selectedDocumentType.value,
+        document: documentNumber,
+        document_country_code: selectedCountry.cca2,
+        tax_id_number: documentNumber,
+        partner_id: process.env.EXPO_PUBLIC_PARTNER_ID || ''
+      });
+
+      await updateSoftUser({
+        first_name: firstName,
+        last_name: lastName,
+        documentation_type: selectedDocumentType.value,
+        document: documentNumber,
+        document_country_code: selectedCountry.cca2,
+        // TODO: Add tax id number to the form
+        tax_id_number: documentNumber,
+      });
+
+      console.log('Converting to full user with:', {
+        partner_id: process.env.EXPO_PUBLIC_PARTNER_ID || ''
+      });
+
+      await convertToFullUser({ partnerId: process.env.EXPO_PUBLIC_PARTNER_ID || '' });
+
+      console.log('Pushing to welcome screen');
 
       router.push({
         pathname: Screens.WELCOME_SCREEN
@@ -55,7 +88,7 @@ export default function PersonalInformationScreen() {
     } catch (error) {
       Toast.error(tAuth('errorSavingPersonalInformation'));
     }
-  }, [firstName, lastName, selectedDocumentType, documentNumber, router, convertToFullUser, tAuth]);
+  }, [firstName, lastName, selectedDocumentType, documentNumber, router, convertToFullUser, updateSoftUser, tAuth]);
 
   const isFormValid = firstName && lastName && selectedDocumentType && documentNumber;
 
@@ -89,6 +122,16 @@ export default function PersonalInformationScreen() {
                 onChangeText={setLastName}
                 roundedSize="lg"
               />
+            </View>
+
+            <View>
+              <Text className="mb-2 text-sm text-gray-400">{tAuth('selectCountryForDocument')}</Text>
+              <View className="w-full">
+                <CountryPickerComponent
+                  selectedCountry={selectedCountry}
+                  onChangeSelectedCountry={handleSelectCountry} 
+                />
+              </View>
             </View>
 
             <View>
@@ -161,8 +204,8 @@ export default function PersonalInformationScreen() {
           <Button
             className="py-3"
             onPress={handleContinue}
-            title={isConvertingToFullUser ? tCommon('loading') : tAuth('continue')}
-            disabled={!isFormValid || isConvertingToFullUser}
+            title={isConvertingToFullUser || isUpdating ? tCommon('loading') : tAuth('continue')}
+            disabled={!isFormValid || isConvertingToFullUser || isUpdating}
           />
         </View>
       </SafeAreaView>
