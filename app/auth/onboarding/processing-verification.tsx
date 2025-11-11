@@ -81,10 +81,10 @@ export default function ProcessingVerificationScreen() {
 
         <View className="flex-1 items-center justify-center px-5">
           <LottieView
-            source={require('@/assets/lotties/success.json')}
+            source={require('@/assets/lotties/paperplane.json')}
             autoPlay
             loop
-            style={{ width: 200, height: 200 }}
+            style={{ width: 400, height: 400 }}
           />
 
           <View className="mt-8 gap-y-4">

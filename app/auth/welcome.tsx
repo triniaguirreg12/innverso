@@ -5,6 +5,7 @@ import { ComponentColors } from '@/constants/Colors';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useRouter } from 'expo-router';
+import LottieView from 'lottie-react-native';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
@@ -22,19 +23,12 @@ export default function WelcomeScreen() {
     <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
         <View className="flex-1 items-center justify-center px-5">
-          <View
-            style={{
-              width: 120,
-              height: 120,
-              borderRadius: 60,
-              backgroundColor: ComponentColors.green[500],
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginBottom: 32
-            }}
-          >
-            <Text style={{ fontSize: 64, color: ComponentColors.white }}>✓</Text>
-          </View>
+          <LottieView
+            source={require('@/assets/lotties/welcome.json')}
+            autoPlay
+            loop
+            style={{ width: 300, height: 300 }}
+          />
 
           <Text className="mb-4 text-center text-3xl font-bold text-white">{tAuth('welcomeTitle')}</Text>
 

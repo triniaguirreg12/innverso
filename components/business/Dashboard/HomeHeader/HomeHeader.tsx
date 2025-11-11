@@ -2,8 +2,10 @@ import BellIcon from '@/assets/svg/bell.svg';
 import SettingsIcon from '@/assets/svg/settings.svg';
 import { ComponentColors } from '@/constants/Colors';
 import { dSizeX0_5, dSizeX1_25, dSizeX1_5, dSizeX2_25, dSizeX5, dSizeX9 } from '@/constants/dimensions';
+import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useUser } from '@/lib/api/auth/useUser';
+import { useRouter } from 'expo-router';
 import { Skeleton } from 'moti/skeleton';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
@@ -11,6 +13,8 @@ import { Text, View } from 'react-native';
 export default function HomeHeader() {
   const { t: tDashboard } = useTranslation(TRANSLATIONS_NAMESPACES.DASHBOARD);
   const { data: user, isLoading } = useUser();
+  const router = useRouter();
+  
   return (
     <View className="flex-row items-center justify-between">
       {isLoading ? (
@@ -42,7 +46,7 @@ export default function HomeHeader() {
           color={ComponentColors.white}
         />
         <SettingsIcon
-          onPress={() => console.log('settings')}
+          onPress={() => router.push(Screens.SETTINGS)}
           height={dSizeX1_25}
           width={dSizeX1_25}
           color={ComponentColors.white}

@@ -1,16 +1,15 @@
 import background from '@/assets/images/background-1.png';
-import verifyIdImage from '@/assets/images/verify_id.png';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import Button from '@/components/common/Button';
-import { dSizeX16 } from '@/constants/dimensions';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useRequestVerification } from '@/lib/api/verification';
 import { useRouter } from 'expo-router';
+import LottieView from 'lottie-react-native';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Image, ScrollView, Text, View } from 'react-native';
+import { Alert, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function VerifyIdentityScreen() {
@@ -60,10 +59,11 @@ export default function VerifyIdentityScreen() {
           showsVerticalScrollIndicator={false}
         >
           <View className="flex-1 items-center justify-center px-5 py-8">
-            <Image
-              source={verifyIdImage}
-              style={{ width: dSizeX16, height: dSizeX16 }}
-              resizeMode="contain"
+            <LottieView
+              source={require('@/assets/lotties/identity.json')}
+              autoPlay
+              loop={false}
+              style={{ width: 300, height: 300 }}
             />
 
             <View className="mt-8 gap-y-5 px-4">

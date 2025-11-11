@@ -27,5 +27,9 @@ export const Screens = {
   AUTH_ONBOARDING_VERIFF_WEBVIEW: '/auth/onboarding/veriff-webview',
   AUTH_ONBOARDING_PROCESSING_VERIFICATION: '/auth/onboarding/processing-verification',
   AUTH_ONBOARDING_PERSONAL_INFORMATION: '/auth/onboarding/personal-information',
-  WELCOME_SCREEN: '/auth/welcome'
+  WELCOME_SCREEN: '/auth/welcome',
+  SETTINGS: '/settings'
 } as const satisfies Record<string, Href>;
+
+export const PROTECTED_ROUTES = ['(tabs)', 'market', 'actions', 'settings', 'portfolio'] as const;
+export const AUTH_ROUTES = ['auth'] as const;

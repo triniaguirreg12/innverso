@@ -10,5 +10,11 @@ export const useUser = createQuery<UserResponse, void, ApiErrorResponse<UserResp
   fetcher: async () => {
     const response = await getUser();
     return handleServerResponse(response);
+  },
+  retry: (failureCount, error: any) => {
+    if (error?.status === 401) {
+      return false;
+    }
+    return failureCount < 1;
   }
 });

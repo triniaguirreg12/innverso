@@ -22,7 +22,7 @@ export default function OtpScreen() {
   }>();
   const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
   const { mutateAsync: verifyOtp, isPending } = useVerifyOtp();
-  const { refetch: refetchUser } = useUser();
+  const { refetch: refetchUser } = useUser({ enabled: false });
   const [otpValue, setOtpValue] = useState('');
   const [otpError, setOtpError] = useState<string | undefined>();
 

@@ -17,14 +17,25 @@ import ToastProvider from 'toastify-react-native';
 
 import '../global.css';
 import { useUser } from '@/lib/api/auth/useUser';
+import { authActions, useIsAuthenticated } from '@/lib/store';
 
 export { ErrorBoundary } from 'expo-router';
 
 export const unstable_settings = {
-  initialRouteName: '(tabs)'
+  initialRouteName: 'index'
 };
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 60 * 5,
+      gcTime: 1000 * 60 * 10,
+      refetchOnWindowFocus: false,
+      refetchOnReconnect: false,
+      retry: 1
+    }
+  }
+});
 
 export default function RootLayout() {
   const [isAppReady, setIsAppReady] = useState(false);
@@ -55,22 +66,7 @@ export default function RootLayout() {
 }
 
 function RootLayoutContent() {
-  const [hasHydrated, setHasHydrated] = useState(false);
-  const { data: user, isLoading } = useUser();
-  useEffect(() => {
-    const timeout = setTimeout(() => setHasHydrated(true), 100);
-    return () => clearTimeout(timeout);
-  }, []);
-
-  if (!hasHydrated || isLoading) {
-    return (
-      <BackgroundWrapper background={background}>
-        <AuthLoadingSkeleton />
-      </BackgroundWrapper>
-    );
-  }
-
-  const isSignedIn = !!user?.id;
+  const isSignedIn = useIsAuthenticated();
 
   return <RootLayoutNav isSignedIn={isSignedIn} />;
 }
@@ -91,8 +87,14 @@ function RootLayoutNav({ isSignedIn }: { isSignedIn: boolean }) {
           }}
         >
           <Stack screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="index" options={{ headerShown: false }} redirect={isSignedIn} />
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            <Stack.Protected guard={!isSignedIn}>
+              <Stack.Screen name="index" />
+            </Stack.Protected>
+ 
+            <Stack.Protected guard={isSignedIn}>
+              <Stack.Screen name="(tabs)" />
+              <Stack.Screen name="settings" />
+            </Stack.Protected>
           </Stack>
         </View>
       </View>

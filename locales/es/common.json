@@ -30,5 +30,8 @@
   "warning": "Advertencia",
   "ok": "Aceptar",
   "somethingWentWrong": "Algo salió mal. Por favor intenta de nuevo.",
-  "close": "Cerrar"
+  "close": "Cerrar",
+  "settings": "Configuración",
+  "logout": "Cerrar Sesión",
+  "logoutConfirmation": "¿Estás seguro que deseas cerrar sesión?"
 }
