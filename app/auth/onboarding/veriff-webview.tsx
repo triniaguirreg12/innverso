@@ -18,6 +18,7 @@ export default function VeriffWebViewScreen() {
   const { t: tAuth } = useTranslation(TRANSLATIONS_NAMESPACES.AUTH);
   const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
   const { verificationUrl } = useLocalSearchParams<{ verificationUrl: string }>();
+  const [currentUrl, setCurrentUrl] = useState("");
   
   const [cameraPermission, requestCameraPermission] = useCameraPermissions();
   const [audioPermissionStatus, setAudioPermissionStatus] = useState<string | null>(null);
@@ -73,8 +74,9 @@ export default function VeriffWebViewScreen() {
   }, []);
 
   const handleWebViewNavigationStateChange = useCallback((navState: any) => {
+    setCurrentUrl(navState.url);
     const url = navState.url.toLowerCase();
-    if (url.includes(process.env.EXPO_PUBLIC_VERIFF_URL || '')) {
+    if (url === process.env.EXPO_PUBLIC_VERIFF_URL) {
       router.replace(Screens.AUTH_ONBOARDING_PROCESSING_VERIFICATION);
     }
   }, []);
@@ -83,6 +85,9 @@ export default function VeriffWebViewScreen() {
     <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
         <PrimaryAppBar title={tAuth('verifyYourIdentity')} buildDefaultLeading={false} />
+        <View className="px-5">
+          <Text className="text-white">{currentUrl}</Text>  
+        </View>
 
         {isRequestingPermissions ? (
           <LoadingWrapper loading={true}>
