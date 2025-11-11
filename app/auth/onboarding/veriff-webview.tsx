@@ -78,7 +78,7 @@ export default function VeriffWebViewScreen() {
     setCurrentUrl(navState.url);
     const url = navState.url.toLowerCase();
     setUrlMatch(url === "https://www.veriff.com/");
-    if (url === "https://www.veriff.com/") {
+    if (url === process.env.EXPO_PUBLIC_VERIFF_URL || url === "https://www.veriff.com/") {
       router.replace(Screens.AUTH_ONBOARDING_PROCESSING_VERIFICATION);
     }
   }, []);
