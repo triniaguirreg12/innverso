@@ -33,5 +33,7 @@
   "close": "Cerrar",
   "settings": "Configuración",
   "logout": "Cerrar Sesión",
-  "logoutConfirmation": "¿Estás seguro que deseas cerrar sesión?"
+  "logoutConfirmation": "¿Estás seguro que deseas cerrar sesión?",
+  "cancel": "Cancelar",
+  "retry": "Reintentar"
 }
