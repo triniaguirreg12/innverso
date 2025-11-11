@@ -15,7 +15,7 @@ import type { ParsedAddress, SearchedPlace } from '@/lib/types/geolocation';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Keyboard, Pressable, ScrollView, Text, TouchableWithoutFeedback, View } from 'react-native';
 import { ICountry, getCountryByCca2 } from 'react-native-country-select';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Toast } from 'toastify-react-native';
@@ -227,9 +227,11 @@ export default function OperationalAddressScreen() {
       <SafeAreaView className="flex-1 bg-transparent">
         <PrimaryAppBar buildDefaultLeading={false} title={tAuth('createAccount')} />
 
-        <ScrollView className="flex-1 bg-transparent px-5 pb-10 pt-4">
-          <Text className="mb-2 text-2xl font-bold text-white">{tAuth('selectCountryAndAddress')}</Text>
-          <Text className="mb-6 text-base text-gray-400">{tAuth('selectCountryAndAddressSubtitle')}</Text>
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+          <View className="flex-1">
+            <ScrollView className="flex-1 bg-transparent px-5 pb-10 pt-4">
+              <Text className="mb-2 text-2xl font-bold text-white">{tAuth('selectCountryAndAddress')}</Text>
+              <Text className="mb-6 text-base text-gray-400">{tAuth('selectCountryAndAddressSubtitle')}</Text>
 
           <View className="gap-y-3">
             <View>
@@ -332,16 +334,18 @@ export default function OperationalAddressScreen() {
               />
             </View>
           </View>
-        </ScrollView>
+            </ScrollView>
 
-        <View className="px-5 pb-5">
-          <Button
-            className="py-3"
-            onPress={handleContinue}
-            title={isUpdating ? tCommon('loading') : tAuth('continue')}
-            disabled={!isFormValid || isUpdating}
-          />
-        </View>
+            <View className="px-5 pb-5">
+              <Button
+                className="py-3"
+                onPress={handleContinue}
+                title={isUpdating ? tCommon('loading') : tAuth('continue')}
+                disabled={!isFormValid || isUpdating}
+              />
+            </View>
+          </View>
+        </TouchableWithoutFeedback>
       </SafeAreaView>
     </BackgroundWrapper>
   );

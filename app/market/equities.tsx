@@ -18,7 +18,7 @@ import { transformStocksToActionsData } from '@/utils/stock';
 import { router } from 'expo-router';
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { Keyboard, Text, TouchableWithoutFeedback, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function EquitiesScreen() {
@@ -68,32 +68,36 @@ export default function EquitiesScreen() {
   return (
     <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
-        <PrimaryAppBar title={tPortfolio('marketTitle')} />
-        <View className="flex-1 px-5 pt-4">
-          <View className="mb-4 space-y-4">
-            <Text className="mb-4 text-xl font-medium text-primary-50">{tPortfolio('equitiesTitle')}</Text>
-            <BaseInput
-              className="py-2"
-              value={searchInput}
-              onChangeText={setSearchInput}
-              hint={tPortfolio('searchPlaceholder')}
-              prefixIcon={
-                <SearchIcon width={dSizeX1_25} height={dSizeX1_25} color={ComponentColors.inputIcon} />
-              }
-              debounceDelay={500}
-              debounceAction={handleSearchDebounce}
-              debounceOnEmpty
-            />
-          </View>
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+          <View className="flex-1">
+            <PrimaryAppBar title={tPortfolio('marketTitle')} />
+            <View className="flex-1 px-5 pt-4">
+              <View className="mb-4 space-y-4">
+                <Text className="mb-4 text-xl font-medium text-primary-50">{tPortfolio('equitiesTitle')}</Text>
+                <BaseInput
+                  className="py-2"
+                  value={searchInput}
+                  onChangeText={setSearchInput}
+                  hint={tPortfolio('searchPlaceholder')}
+                  prefixIcon={
+                    <SearchIcon width={dSizeX1_25} height={dSizeX1_25} color={ComponentColors.inputIcon} />
+                  }
+                  debounceDelay={500}
+                  debounceAction={handleSearchDebounce}
+                  debounceOnEmpty
+                />
+              </View>
 
-          <SafeAreaScrollView className="flex-1">
-            {isLoading ? (
-              <SkeletonTable rows={5} showHeaders={true} columnsTitles={EQUITIES_TABLE_COLUMNS_TITLE} />
-            ) : (
-              <StockSummarySection data={currentData.data} columns={columns} onRowTap={onRowTap} />
-            )}
-          </SafeAreaScrollView>
-        </View>
+              <SafeAreaScrollView className="flex-1">
+                {isLoading ? (
+                  <SkeletonTable rows={5} showHeaders={true} columnsTitles={EQUITIES_TABLE_COLUMNS_TITLE} />
+                ) : (
+                  <StockSummarySection data={currentData.data} columns={columns} onRowTap={onRowTap} />
+                )}
+              </SafeAreaScrollView>
+            </View>
+          </View>
+        </TouchableWithoutFeedback>
       </SafeAreaView>
     </BackgroundWrapper>
   );

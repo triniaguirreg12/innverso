@@ -14,7 +14,7 @@ import { getCryptoInformationLines } from '@/utils/crypto';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { Keyboard, Text, TouchableWithoutFeedback, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function BuyCryptoTokensScreen() {
@@ -66,40 +66,44 @@ export default function BuyCryptoTokensScreen() {
   return (
     <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
-        <PrimaryAppBar title={tMarket('buyCrypto')} />
-        <SafeAreaScrollView contentContainerClassName="gap-y-5" className="flex-1 flex-col px-7 pt-4">
-          <Text className="text-center text-xl font-medium text-primary-50">
-            {tMarket('buySymbol', { symbol: symbol })}
-          </Text>
-          <View className="items-center">
-            <CurrencyInput
-              value={usdAmount}
-              onChangeValue={handleAmountChange}
-              placeholder="0.00"
-              currency="USD"
-              minValue={0}
-            />
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+          <View className="flex-1">
+            <PrimaryAppBar title={tMarket('buyCrypto')} />
+            <SafeAreaScrollView contentContainerClassName="gap-y-5" className="flex-1 flex-col px-7 pt-4">
+              <Text className="text-center text-xl font-medium text-primary-50">
+                {tMarket('buySymbol', { symbol: symbol })}
+              </Text>
+              <View className="items-center">
+                <CurrencyInput
+                  value={usdAmount}
+                  onChangeValue={handleAmountChange}
+                  placeholder="0.00"
+                  currency="USD"
+                  minValue={0}
+                />
+              </View>
+              <View
+                className="mb-2 w-full flex-col space-y-5 rounded-2xl p-3"
+                style={[{ backgroundColor: translucentShadowColor }, cardShadow]}
+              >
+                <InformationList lines={cryptoInformationLines} />
+              </View>
+              <View className="mb-4 items-center justify-center space-y-4">
+                <Text className="text-base font-normal text-primary-50">
+                  {tMarket('currentBalance', { balance: Number(currentBalance).toLocaleString() })}
+                </Text>
+              </View>
+            </SafeAreaScrollView>
+            <View className="flex-1 justify-end px-7 pb-4">
+              <Button
+                className="py-5"
+                title={tMarket('calculateFee')}
+                onPress={handleCalculateFeeOnPress}
+                disabled={usdAmount <= 0}
+              />
+            </View>
           </View>
-          <View
-            className="mb-2 w-full flex-col space-y-5 rounded-2xl p-3"
-            style={[{ backgroundColor: translucentShadowColor }, cardShadow]}
-          >
-            <InformationList lines={cryptoInformationLines} />
-          </View>
-          <View className="mb-4 items-center justify-center space-y-4">
-            <Text className="text-base font-normal text-primary-50">
-              {tMarket('currentBalance', { balance: Number(currentBalance).toLocaleString() })}
-            </Text>
-          </View>
-        </SafeAreaScrollView>
-        <View className="flex-1 justify-end px-7 pb-4">
-          <Button
-            className="py-5"
-            title={tMarket('calculateFee')}
-            onPress={handleCalculateFeeOnPress}
-            disabled={usdAmount <= 0}
-          />
-        </View>
+        </TouchableWithoutFeedback>
       </SafeAreaView>
     </BackgroundWrapper>
   );

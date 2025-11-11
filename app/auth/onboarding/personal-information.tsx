@@ -11,7 +11,7 @@ import { useConvertToFullUser, useUpdateSoftUser } from '@/lib/api/auth';
 import { useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Keyboard, Pressable, ScrollView, Text, TouchableWithoutFeedback, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Toast } from 'toastify-react-native';
 import { ICountry } from 'react-native-country-select';
@@ -97,9 +97,11 @@ export default function PersonalInformationScreen() {
       <SafeAreaView className="flex-1 bg-transparent">
         <PrimaryAppBar buildDefaultLeading={false} title={tAuth('createAccount')} />
 
-        <ScrollView className="flex-1 bg-transparent px-5 pb-10 pt-4">
-          <Text className="mb-2 text-2xl font-bold text-white">{tAuth('personalInformation')}</Text>
-          <Text className="mb-6 text-base text-gray-400">{tAuth('personalInformationSubtitle')}</Text>
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+          <View className="flex-1">
+            <ScrollView className="flex-1 bg-transparent px-5 pb-10 pt-4">
+              <Text className="mb-2 text-2xl font-bold text-white">{tAuth('personalInformation')}</Text>
+              <Text className="mb-6 text-base text-gray-400">{tAuth('personalInformationSubtitle')}</Text>
 
           <View className="gap-y-3">
             <View>
@@ -198,16 +200,18 @@ export default function PersonalInformationScreen() {
               />
             </View>
           </View>
-        </ScrollView>
+            </ScrollView>
 
-        <View className="px-5 pb-5">
-          <Button
-            className="py-3"
-            onPress={handleContinue}
-            title={isConvertingToFullUser || isUpdating ? tCommon('loading') : tAuth('continue')}
-            disabled={!isFormValid || isConvertingToFullUser || isUpdating}
-          />
-        </View>
+            <View className="px-5 pb-5">
+              <Button
+                className="py-3"
+                onPress={handleContinue}
+                title={isConvertingToFullUser || isUpdating ? tCommon('loading') : tAuth('continue')}
+                disabled={!isFormValid || isConvertingToFullUser || isUpdating}
+              />
+            </View>
+          </View>
+        </TouchableWithoutFeedback>
       </SafeAreaView>
     </BackgroundWrapper>
   );

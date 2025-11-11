@@ -11,7 +11,7 @@ import i18n from '@/lib/i18n';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { Keyboard, Text, TouchableWithoutFeedback, View } from 'react-native';
 import { ICountry, getCountryByCca2, isValidPhoneNumber } from 'react-native-international-phone-number';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Toast } from 'toastify-react-native';
@@ -88,27 +88,31 @@ export default function StartRegisterScreen() {
   return (
     <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
-        <PrimaryAppBar title={tAuth('createAccount')} />
-        <View className="flex-1 items-center gap-y-6 bg-transparent px-5 pb-10 pt-4">
-          <Text className="text-2xl font-medium text-white">{tAuth('enterPhoneNumber')}</Text>
-          <View className="w-full">
-            <PhoneInputComponent
-              inputValue={inputValue}
-              onChangePhoneNumber={handleInputValue}
-              selectedCountry={selectedCountry}
-              onChangeSelectedCountry={handleSelectedCountry}
-              defaultCountryCode={operationalCountryCode}
-            />
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+          <View className="flex-1">
+            <PrimaryAppBar title={tAuth('createAccount')} />
+            <View className="flex-1 items-center gap-y-6 bg-transparent px-5 pb-10 pt-4">
+              <Text className="text-2xl font-medium text-white">{tAuth('enterPhoneNumber')}</Text>
+              <View className="w-full">
+                <PhoneInputComponent
+                  inputValue={inputValue}
+                  onChangePhoneNumber={handleInputValue}
+                  selectedCountry={selectedCountry}
+                  onChangeSelectedCountry={handleSelectedCountry}
+                  defaultCountryCode={operationalCountryCode}
+                />
+              </View>
+            </View>
+            <View className="w-full gap-y-4 px-5 pb-5">
+              <Button
+                className="py-3"
+                onPress={handleSendRegisterStart}
+                title={isPending || isRequestingSoftUser ? tAuth('sendingOtp') : tAuth('continue')}
+                disabled={!isPhoneValid || isPending || isRequestingSoftUser || !operationalCountryCode}
+              />
+            </View>
           </View>
-        </View>
-        <View className="w-full gap-y-4 px-5 pb-5">
-          <Button
-            className="py-3"
-            onPress={handleSendRegisterStart}
-            title={isPending || isRequestingSoftUser ? tAuth('sendingOtp') : tAuth('continue')}
-            disabled={!isPhoneValid || isPending || isRequestingSoftUser || !operationalCountryCode}
-          />
-        </View>
+        </TouchableWithoutFeedback>
       </SafeAreaView>
     </BackgroundWrapper>
   );

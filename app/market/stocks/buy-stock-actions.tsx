@@ -11,7 +11,7 @@ import { useStocksBalance } from '@/lib/store';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { Keyboard, Text, TouchableWithoutFeedback, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function BuyStockActionsScreen() {
@@ -50,38 +50,42 @@ export default function BuyStockActionsScreen() {
   return (
     <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
-        <PrimaryAppBar title={tMarket('buyStock')} />
-        <SafeAreaScrollView className="flex-1 flex-col px-7 pt-4">
-          <View className="mb-10 flex-col items-start justify-between">
-            <Text className="text-left text-xl font-medium text-primary-50">
-              {tMarket('buyTicker', { ticker: symbol })}
-            </Text>
-            <Text className="text-left text-xl font-medium text-primary-50">
-              {tMarket('buyTickerDetail', { ticker: `${name} - ${symbol}` })}
-            </Text>
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+          <View className="flex-1">
+            <PrimaryAppBar title={tMarket('buyStock')} />
+            <SafeAreaScrollView className="flex-1 flex-col px-7 pt-4">
+              <View className="mb-10 flex-col items-start justify-between">
+                <Text className="text-left text-xl font-medium text-primary-50">
+                  {tMarket('buyTicker', { ticker: symbol })}
+                </Text>
+                <Text className="text-left text-xl font-medium text-primary-50">
+                  {tMarket('buyTickerDetail', { ticker: `${name} - ${symbol}` })}
+                </Text>
+              </View>
+              <View className="mb-4 flex-col items-center justify-between">
+                <QuantitySelector value={quantity} onValueChange={setQuantity} min={1} max={maxQuantity} />
+                <Text className="mt-5 text-center text-xl font-normal text-primary-400">
+                  {tMarket('aproxUsd', {
+                    amount: Number(totalValue).toLocaleString()
+                  })}
+                </Text>
+              </View>
+              <View className="mb-4 items-center justify-center space-y-4">
+                <Text className="text-base font-normal text-primary-50">
+                  {tMarket('currentBalanceForStocks', { balance: Number(currentBalance).toLocaleString() })}
+                </Text>
+              </View>
+            </SafeAreaScrollView>
+            <View className="px-7 pb-4">
+              <Button
+                className="py-5"
+                title={tMarket('calculateFee')}
+                onPress={handleCalculateFeeOnPress}
+                disabled={quantity <= 0}
+              />
+            </View>
           </View>
-          <View className="mb-4 flex-col items-center justify-between">
-            <QuantitySelector value={quantity} onValueChange={setQuantity} min={1} max={maxQuantity} />
-            <Text className="mt-5 text-center text-xl font-normal text-primary-400">
-              {tMarket('aproxUsd', {
-                amount: Number(totalValue).toLocaleString()
-              })}
-            </Text>
-          </View>
-          <View className="mb-4 items-center justify-center space-y-4">
-            <Text className="text-base font-normal text-primary-50">
-              {tMarket('currentBalanceForStocks', { balance: Number(currentBalance).toLocaleString() })}
-            </Text>
-          </View>
-        </SafeAreaScrollView>
-        <View className="px-7 pb-4">
-          <Button
-            className="py-5"
-            title={tMarket('calculateFee')}
-            onPress={handleCalculateFeeOnPress}
-            disabled={quantity <= 0}
-          />
-        </View>
+        </TouchableWithoutFeedback>
       </SafeAreaView>
     </BackgroundWrapper>
   );
