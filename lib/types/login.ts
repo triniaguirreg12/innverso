@@ -36,3 +36,22 @@ export interface VerifyOtpResponse {
 export interface CheckUserAuthenticatedResponse {
   isAuthenticated: boolean;
 }
+
+export interface UserResponse {
+  id: string;
+  email: string;
+  phone: string;
+  country_code: string;
+  partner_id: string;
+  details: {
+    first_name: string;
+    last_name: string;
+    city: string;
+    street: string;
+    postal_code: string;
+    tax_id_number: string;
+    region: string;
+  };
+  created_at: string;
+  updated_at: string;
+}

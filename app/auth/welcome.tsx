@@ -13,7 +13,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 export default function WelcomeScreen() {
   const router = useRouter();
   const { t: tAuth } = useTranslation(TRANSLATIONS_NAMESPACES.AUTH);
-  const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
 
   const handleGoToDashboard = useCallback(() => {
     router.replace(Screens.DASHBOARD);

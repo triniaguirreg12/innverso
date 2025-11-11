@@ -15,6 +15,7 @@ import {
   LoginResponse,
   SendOtpRequestVariables,
   SendOtpResponse,
+  UserResponse,
   VerifyOtpRequestVariables,
   VerifyOtpResponse
 } from '@/lib/types/login';
@@ -98,7 +99,14 @@ export const verifyOtp = async ({
 };
 
 export const checkAuth = async (): Promise<CheckUserAuthenticatedResponse | null> => {
+  const accessToken = authActions.getAccessToken();
+
+  if (!accessToken) {
+    return { isAuthenticated: false };
+  }
+
   const response = await api.get<CheckUserAuthenticatedResponse>(`/users/current`);
+
   if (response.status === 401) {
     return { isAuthenticated: false };
   }
@@ -250,3 +258,6 @@ export const convertToFullUser = async ({ partnerId }: { partnerId: string }): P
       timeout: 40000
     }
   );
+
+export const getUser = async (): Promise<ApiResponse<UserResponse>> =>
+  await api.get<UserResponse>(`/users/current`);

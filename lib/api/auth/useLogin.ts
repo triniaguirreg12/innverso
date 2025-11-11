@@ -3,6 +3,7 @@ import type {
   CheckUserAuthenticatedResponse,
   SendOtpRequestVariables,
   SendOtpResponse,
+  UserResponse,
   VerifyOtpRequestVariables,
   VerifyOtpResponse
 } from '@/lib/types/login';

@@ -3,9 +3,7 @@ import { AuthLoadingSkeleton } from '@/components/common/AuthLoadingSkeleton';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import { SplashVideo } from '@/components/common/SplashVideo';
 import { ComponentColors } from '@/constants/Colors';
-import { useCheckAuth } from '@/lib/api/auth';
 import '@/lib/i18n';
-import { authActions } from '@/lib/store';
 import { initializeTestBalanceStoreData } from '@/lib/store/utils';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -18,6 +16,7 @@ import { Platform, View } from 'react-native';
 import ToastProvider from 'toastify-react-native';
 
 import '../global.css';
+import { useUser } from '@/lib/api/auth/useUser';
 
 export { ErrorBoundary } from 'expo-router';
 
@@ -57,8 +56,7 @@ export default function RootLayout() {
 
 function RootLayoutContent() {
   const [hasHydrated, setHasHydrated] = useState(false);
-  const { data: isUserAuthenticated, isLoading } = useCheckAuth();
-  authActions.clearTokens();
+  const { data: user, isLoading } = useUser();
   useEffect(() => {
     const timeout = setTimeout(() => setHasHydrated(true), 100);
     return () => clearTimeout(timeout);
@@ -72,7 +70,7 @@ function RootLayoutContent() {
     );
   }
 
-  const isSignedIn = isUserAuthenticated?.isAuthenticated ?? false;
+  const isSignedIn = !!user?.id;
 
   return <RootLayoutNav isSignedIn={isSignedIn} />;
 }
@@ -94,7 +92,7 @@ function RootLayoutNav({ isSignedIn }: { isSignedIn: boolean }) {
         >
           <Stack screenOptions={{ headerShown: false }}>
             <Stack.Screen name="index" options={{ headerShown: false }} redirect={isSignedIn} />
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} redirect={!isSignedIn} />
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           </Stack>
         </View>
       </View>

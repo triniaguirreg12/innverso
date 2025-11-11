@@ -6,7 +6,8 @@ import Button from '@/components/common/Button';
 import { PinCodeInput } from '@/components/common/PinCodeInput/PinCodeInput';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { useCheckAuth, useVerifyOtp } from '@/lib/api/auth/useLogin';
+import { useVerifyOtp } from '@/lib/api/auth/useLogin';
+import { useUser } from '@/lib/api/auth/useUser';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -21,7 +22,7 @@ export default function OtpScreen() {
   }>();
   const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
   const { mutateAsync: verifyOtp, isPending } = useVerifyOtp();
-  const { refetch: refetchAuth } = useCheckAuth();
+  const { refetch: refetchUser } = useUser();
   const [otpValue, setOtpValue] = useState('');
   const [otpError, setOtpError] = useState<string | undefined>();
 
@@ -52,7 +53,7 @@ export default function OtpScreen() {
       });
 
       if (response.success) {
-        await refetchAuth();
+        await refetchUser();
         await new Promise(resolve => setTimeout(resolve, 100));
         router.replace({
           pathname: isRegister ? Screens.AUTH_ONBOARDING_ENTER_EMAIL : Screens.DASHBOARD,
@@ -64,7 +65,7 @@ export default function OtpScreen() {
     } catch (error) {
       setOtpError(tCommon('invalidOtp'));
     }
-  }, [otpValue, verifyOtp, refetchAuth, tCommon]);
+  }, [otpValue, verifyOtp, refetchUser, tCommon]);
 
   const isButtonDisabled = isPending || otpValue.length !== 6;
 
