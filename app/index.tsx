@@ -15,7 +15,7 @@ export default function Index() {
 
   const handleRegisterOnPress = useCallback(() => {
     router.push({
-      pathname: Screens.AUTH_ONBOARDING_VERIFF_WEBVIEW
+      pathname: Screens.AUTH_ONBOARDING_SELECT_COUNTRY
     });
   }, []);
 

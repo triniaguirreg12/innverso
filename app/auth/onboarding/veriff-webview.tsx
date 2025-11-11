@@ -5,7 +5,7 @@ import LoadingWrapper from '@/components/common/LoadingWrapper';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { Audio } from 'expo-av';
-import { CameraView, useCameraPermissions } from 'expo-camera';
+import { useCameraPermissions } from 'expo-camera';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -27,10 +27,8 @@ export default function VeriffWebViewScreen() {
   useEffect(() => {
     (async () => {
       try {
-        // Request camera permission
         const cameraStatus = await requestCameraPermission();
         
-        // Request audio permission
         const audioStatus = await Audio.requestPermissionsAsync();
         setAudioPermissionStatus(audioStatus.status);
 
@@ -98,7 +96,7 @@ export default function VeriffWebViewScreen() {
           </View>
         ) : (
           <WebView
-            source={{ uri: "https://magic.veriff.me/v/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3NjI4OTQ2NjYsInNlc3Npb25faWQiOiI1NWViMTdjNi0xOWNjLTQ0NTYtODc2Mi0wZjI0MjFlZmI4OGIiLCJpaWQiOiJiOWZjNzRiZi00MTZkLTRhODEtYTI3MC1hYjJiNTZhN2QxMWEiLCJ2aWQiOiI5NDhkNjIwZi1iNWZiLTQ1NDQtYThjYy0zOWUyNjcyYTI3YTIiLCJjaWQiOiJmYWxjb24tMSIsImV4cCI6MTc2MzQ5OTQ2Nn0.i0y9CNAWJiMD8opCzA3JCFlZW57laXa9WIOFI7YPCsI" }}
+            source={{ uri: verificationUrl }}
             style={{ flex: 1 }}
             originWhitelist={['*']}
             onLoadStart={() => console.log('Veriff WebView loading started')}
