@@ -74,7 +74,7 @@ export default function VeriffWebViewScreen() {
 
   const handleWebViewNavigationStateChange = useCallback((navState: any) => {
     const url = navState.url.toLowerCase();
-    if (url === process.env.EXPO_PUBLIC_VERIFF_URL) {
+    if (url.includes(process.env.EXPO_PUBLIC_VERIFF_URL || '')) {
       router.replace(Screens.AUTH_ONBOARDING_PROCESSING_VERIFICATION);
     }
   }, []);
