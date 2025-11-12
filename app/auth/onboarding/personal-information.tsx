@@ -160,7 +160,7 @@ export default function PersonalInformationScreen() {
   }, [selectedCountry, tAuth]);
 
   const handleContinue = useCallback(async () => {
-    setTriggerValidations(true);
+    // setTriggerValidations(true);
     if (
       !firstName ||
       !lastName ||
