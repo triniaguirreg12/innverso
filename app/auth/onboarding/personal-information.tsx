@@ -172,19 +172,19 @@ export default function PersonalInformationScreen() {
       return;
     }
 
-    const docError = getIdRegexError(documentNumber, selectedCountry.cca2, selectedDocumentType.value);
-    if (docError) {
-      setDocumentNumberError(docError);
-      return;
-    }
+    // const docError = getIdRegexError(documentNumber, selectedCountry.cca2, selectedDocumentType.value);
+    // if (docError) {
+    //   setDocumentNumberError(docError);
+    //   return;
+    // }
 
-    if (taxIdNumber) {
-      const taxError = getTaxIdRegexError(taxIdNumber, selectedCountry.cca2);
-      if (taxError) {
-        setTaxIdNumberError(taxError);
-        return;
-      }
-    }
+    // if (taxIdNumber) {
+    //   const taxError = getTaxIdRegexError(taxIdNumber, selectedCountry.cca2);
+    //   if (taxError) {
+    //     setTaxIdNumberError(taxError);
+    //     return;
+    //   }
+    // }
 
     try {
       console.log('Updating soft user with:', {
