@@ -28,8 +28,10 @@ export const Screens = {
   AUTH_ONBOARDING_PROCESSING_VERIFICATION: '/auth/onboarding/processing-verification',
   AUTH_ONBOARDING_PERSONAL_INFORMATION: '/auth/onboarding/personal-information',
   WELCOME_SCREEN: '/auth/welcome',
-  SETTINGS: '/settings'
+  SETTINGS: '/settings',
+  DEPOSIT_METHODS: '/deposit',
+  DEPOSIT_QUOTE: '/deposit/quote'
 } as const satisfies Record<string, Href>;
 
-export const PROTECTED_ROUTES = ['(tabs)', 'market', 'actions', 'settings', 'portfolio'] as const;
+export const PROTECTED_ROUTES = ['(tabs)', 'market', 'actions', 'settings', 'portfolio', 'deposit'] as const;
 export const AUTH_ROUTES = ['auth'] as const;

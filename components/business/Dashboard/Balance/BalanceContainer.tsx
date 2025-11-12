@@ -2,8 +2,10 @@ import InfoModalIcon from '@/assets/svg/info-modal.svg';
 import InfoIcon from '@/assets/svg/info.svg';
 import { ComponentColors } from '@/constants/Colors';
 import { dSize } from '@/constants/dimensions';
+import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useCurrentBalance, useStocksBalance } from '@/lib/store';
+import { router } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
@@ -49,7 +51,11 @@ export default function BalanceContainer() {
         </Text>
         <View className="flex-row gap-x-3">
           <View className="flex-1">
-            <Button title={tDashboard('deposit')} intent="secondary" onPress={() => {}} />
+            <Button
+              title={tDashboard('deposit')}
+              intent="secondary"
+              onPress={() => router.push(Screens.DEPOSIT_METHODS)}
+            />
           </View>
           <View className="flex-1">
             <Button title={tDashboard('withdraw')} onPress={() => {}} />

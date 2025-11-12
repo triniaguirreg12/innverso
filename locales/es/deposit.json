@@ -1,0 +1,16 @@
+{
+  "depositTitle": "Depositar",
+  "selectMethod": "Selecciona un método de depósito",
+  "selectMethodDescription": "Elige cómo deseas depositar fondos en tu cuenta",
+  "bankDeposit": "Depósito bancario",
+  "bankDepositDescription": "Deposita fondos desde tu cuenta bancaria",
+  "quoteTitle": "Cotización de depósito",
+  "selectCurrency": "Selecciona la moneda",
+  "enterAmount": "Ingresa el monto",
+  "calculateQuote": "Calcular cotización",
+  "quoteResult": "Resultado de la cotización",
+  "youDeposit": "Depositarás",
+  "youReceive": "Recibirás",
+  "exchangeRate": "Tasa de cambio"
+}
+

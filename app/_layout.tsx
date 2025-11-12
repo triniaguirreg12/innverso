@@ -94,6 +94,7 @@ function RootLayoutNav({ isSignedIn }: { isSignedIn: boolean }) {
             <Stack.Protected guard={isSignedIn}>
               <Stack.Screen name="(tabs)" />
               <Stack.Screen name="settings" />
+              <Stack.Screen name="deposit" />
             </Stack.Protected>
           </Stack>
         </View>
