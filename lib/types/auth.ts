@@ -36,11 +36,13 @@ export interface SoftUserSession {
   status: SoftUserKYCStatus;
   attempt_id: string;
   country: string;
-  document_number: string;
-  expiration_date: string;
-  issuing_date: string;
+  documentNumber: string;
+  expirationDate: string;
+  issuingDate: string;
   label: string;
-  person_id_number: string;
+  personIdNumber: string;
+  firstName: string;
+  lastName: string;
 }
 
 export interface SoftUserResponse {

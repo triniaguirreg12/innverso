@@ -20,7 +20,7 @@ export default function ProcessingVerificationScreen() {
   const { data: softUser, error } = useSoftUserMe(true);
   const kycStatus = softUser?.session?.status;
   const kycAttemptId = softUser?.session?.attempt_id;
-
+  console.log('kycStatus', softUser, kycStatus, kycAttemptId);
   useEffect(() => {
     if (!kycStatus || !kycAttemptId) return;
     if (kycStatus === SoftUserKYCStatus.APPROVED) {
@@ -29,18 +29,14 @@ export default function ProcessingVerificationScreen() {
     }
 
     if (kycStatus === SoftUserKYCStatus.REJECTED) {
-      Alert.alert(
-        tAuth('verificationDeclined'),
-        tAuth('verificationDeclinedMessage'),
-        [
-          {
-            text: 'OK',
-            onPress: () => {
-              router.replace(Screens.AUTH_ONBOARDING_VERIFY_IDENTITY);
-            }
+      Alert.alert(tAuth('verificationDeclined'), tAuth('verificationDeclinedMessage'), [
+        {
+          text: 'OK',
+          onPress: () => {
+            router.replace(Screens.AUTH_ONBOARDING_VERIFY_IDENTITY);
           }
-        ]
-      );
+        }
+      ]);
       return;
     }
 
