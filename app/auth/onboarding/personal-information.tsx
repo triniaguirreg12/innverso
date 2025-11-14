@@ -135,23 +135,6 @@ export default function PersonalInformationScreen() {
     [tAuth]
   );
 
-  useEffect(() => {
-    if (triggerValidations && documentNumber && selectedCountry?.cca2) {
-      const error = getIdRegexError(documentNumber, selectedCountry.cca2, selectedDocumentType?.value || '');
-      setDocumentNumberError(error);
-    }
-  }, [documentNumber, selectedCountry, selectedDocumentType, triggerValidations, getIdRegexError]);
-
-  /**
-   * Validate tax ID number whenever it changes
-   */
-  useEffect(() => {
-    if (triggerValidations && taxIdNumber && selectedCountry?.cca2) {
-      const error = getTaxIdRegexError(taxIdNumber, selectedCountry.cca2);
-      setTaxIdNumberError(error);
-    }
-  }, [taxIdNumber, selectedCountry, triggerValidations, getTaxIdRegexError]);
-
   const getTaxIdLabel = useCallback((): string => {
     if (!selectedCountry?.cca2) return tAuth('taxIdNumber');
 
@@ -160,7 +143,7 @@ export default function PersonalInformationScreen() {
   }, [selectedCountry, tAuth]);
 
   const handleContinue = useCallback(async () => {
-    // setTriggerValidations(true);
+    setTriggerValidations(true);
     if (
       !firstName ||
       !lastName ||
@@ -172,19 +155,19 @@ export default function PersonalInformationScreen() {
       return;
     }
 
-    // const docError = getIdRegexError(documentNumber, selectedCountry.cca2, selectedDocumentType.value);
-    // if (docError) {
-    //   setDocumentNumberError(docError);
-    //   return;
-    // }
+    const docError = getIdRegexError(documentNumber, selectedCountry.cca2, selectedDocumentType.value);
+    if (docError) {
+      setDocumentNumberError(docError);
+      return;
+    }
 
-    // if (taxIdNumber) {
-    //   const taxError = getTaxIdRegexError(taxIdNumber, selectedCountry.cca2);
-    //   if (taxError) {
-    //     setTaxIdNumberError(taxError);
-    //     return;
-    //   }
-    // }
+    if (taxIdNumber) {
+      const taxError = getTaxIdRegexError(taxIdNumber, selectedCountry.cca2);
+      if (taxError) {
+        setTaxIdNumberError(taxError);
+        return;
+      }
+    }
 
     try {
       console.log('Updating soft user with:', {
@@ -407,27 +390,25 @@ export default function PersonalInformationScreen() {
                   </View>
                 </View>
 
-                {selectedDocumentType?.value !== 'ID_CARD' && (
-                  <View>
-                    <Text className="mb-2 text-sm text-gray-400">{getTaxIdLabel()}</Text>
-                    <BaseInput
-                      className="py-2"
-                      hint={getTaxIdLabel()}
-                      value={taxIdNumber}
-                      onChangeText={text => {
-                        setTaxIdNumber(text);
-                        if (triggerValidations) {
-                          setTaxIdNumberError('');
-                        }
-                      }}
-                      roundedSize="lg"
-                      maxLength={30}
-                    />
-                    {triggerValidations && taxIdNumberError && (
-                      <Text className="mt-1 text-sm text-red-500">{taxIdNumberError}</Text>
-                    )}
-                  </View>
-                )}
+                <View>
+                  <Text className="mb-2 text-sm text-gray-400">{getTaxIdLabel()}</Text>
+                  <BaseInput
+                    className="py-2"
+                    hint={getTaxIdLabel()}
+                    value={taxIdNumber}
+                    onChangeText={text => {
+                      setTaxIdNumber(text);
+                      if (triggerValidations) {
+                        setTaxIdNumberError('');
+                      }
+                    }}
+                    roundedSize="lg"
+                    maxLength={30}
+                  />
+                  {triggerValidations && taxIdNumberError && (
+                    <Text className="mt-1 text-sm text-red-500">{taxIdNumberError}</Text>
+                  )}
+                </View>
               </View>
             </ScrollView>
 
