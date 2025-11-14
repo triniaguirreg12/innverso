@@ -94,28 +94,6 @@ export default function PersonalInformationScreen() {
     setDocumentNumberError('');
   }, []);
 
-  const getIdRegexError = useCallback(
-    (idNumber: string, countryCode: string, docType: string): string => {
-      if (!idNumber || !countryCode) return '';
-
-      const countryConfig = DOCUMENTATION_BY_COUNTRY[countryCode];
-
-      if (!countryConfig) return '';
-
-      const idRegex = countryConfig.idRegex;
-
-      if (idNumber && idRegex) {
-        const regex = new RegExp(idRegex);
-        if (!regex.test(idNumber)) {
-          return tAuth('validateKycIdNumberInvalidError');
-        }
-      }
-
-      return '';
-    },
-    [tAuth]
-  );
-
   const getTaxIdRegexError = useCallback(
     (tributaryId: string, countryCode: string): string => {
       if (!tributaryId || !countryCode) return '';
@@ -152,12 +130,6 @@ export default function PersonalInformationScreen() {
       !selectedCountry ||
       !selectedCountry.cca2
     ) {
-      return;
-    }
-
-    const docError = getIdRegexError(documentNumber, selectedCountry.cca2, selectedDocumentType.value);
-    if (docError) {
-      setDocumentNumberError(docError);
       return;
     }
 
@@ -213,7 +185,6 @@ export default function PersonalInformationScreen() {
     router,
     convertToFullUser,
     updateSoftUser,
-    getIdRegexError,
     getTaxIdRegexError,
     tAuth
   ]);
