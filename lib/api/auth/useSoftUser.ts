@@ -25,7 +25,6 @@ export function useSoftUserMe(enabled: boolean = true) {
     queryKey: ['softUser'],
     queryFn: async () => {
       const response = await getSoftUserMe();
-      console.log('response', response.data);
       return handleServerResponse(response);
     },
     enabled,

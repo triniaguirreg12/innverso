@@ -42,9 +42,10 @@ export default function StartRegisterScreen() {
   const handleSendRegisterStart = useCallback(async () => {
     if (!selectedCountry || !inputValue || !operationalCountryCode) return;
 
-    const dialCode = selectedCountry.idd.root + (selectedCountry.idd.suffixes[0] || '');
+    const dialCode = selectedCountry.idd.root;
     const fullPhoneNumber = `${dialCode}${inputValue}`;
     const formattedPhoneNumber = fullPhoneNumber.replaceAll(' ', '');
+
     try {
       await createSoftUser({
         phoneNumber: formattedPhoneNumber,

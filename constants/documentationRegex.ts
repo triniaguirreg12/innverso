@@ -1,8 +1,3 @@
-/**
- * Documentation regex patterns by country
- * Based on country-specific document and tax ID requirements
- */
-
 interface DocumentationConfig {
   idType: string;
   idRegex: string;
@@ -81,9 +76,6 @@ export const DOCUMENTATION_BY_COUNTRY: Record<string, DocumentationConfig> = {
 
 export const GENERIC_TAX_ID_REGEX = '^[A-Za-z0-9]{2,30}$';
 
-/**
- * Get the tributary information for a specific country
- */
 export function getTributaryInformation(countryCode: string): {
   tributaryId: string;
   tributaryRegex: string;
@@ -93,20 +85,5 @@ export function getTributaryInformation(countryCode: string): {
   return {
     tributaryId: config?.tributaryId || '',
     tributaryRegex: config?.tributaryRegex || GENERIC_TAX_ID_REGEX
-  };
-}
-
-/**
- * Get the ID information for a specific country
- */
-export function getIdInformation(countryCode: string): {
-  idType: string;
-  idRegex: string;
-} {
-  const config = DOCUMENTATION_BY_COUNTRY[countryCode];
-
-  return {
-    idType: config?.idType || 'ID',
-    idRegex: config?.idRegex || ''
   };
 }
