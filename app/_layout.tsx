@@ -3,9 +3,7 @@ import { AuthLoadingSkeleton } from '@/components/common/AuthLoadingSkeleton';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import { SplashVideo } from '@/components/common/SplashVideo';
 import { ComponentColors } from '@/constants/Colors';
-import { useCheckAuth } from '@/lib/api/login';
 import '@/lib/i18n';
-import { authActions } from '@/lib/store';
 import { initializeTestBalanceStoreData } from '@/lib/store/utils';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -15,16 +13,29 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
+import ToastProvider from 'toastify-react-native';
 
 import '../global.css';
+import { useUser } from '@/lib/api/auth/useUser';
+import { authActions, useIsAuthenticated } from '@/lib/store';
 
 export { ErrorBoundary } from 'expo-router';
 
 export const unstable_settings = {
-  initialRouteName: '(tabs)'
+  initialRouteName: 'index'
 };
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 60 * 5,
+      gcTime: 1000 * 60 * 10,
+      refetchOnWindowFocus: false,
+      refetchOnReconnect: false,
+      retry: 1
+    }
+  }
+});
 
 export default function RootLayout() {
   const [isAppReady, setIsAppReady] = useState(false);
@@ -55,23 +66,7 @@ export default function RootLayout() {
 }
 
 function RootLayoutContent() {
-  const [hasHydrated, setHasHydrated] = useState(false);
-  const { data: isUserAuthenticated, isLoading } = useCheckAuth();
-
-  useEffect(() => {
-    const timeout = setTimeout(() => setHasHydrated(true), 100);
-    return () => clearTimeout(timeout);
-  }, []);
-
-  if (!hasHydrated || isLoading) {
-    return (
-      <BackgroundWrapper background={background}>
-        <AuthLoadingSkeleton />
-      </BackgroundWrapper>
-    );
-  }
-
-  const isSignedIn = isUserAuthenticated?.isAuthenticated ?? false;
+  const isSignedIn = useIsAuthenticated();
 
   return <RootLayoutNav isSignedIn={isSignedIn} />;
 }
@@ -82,19 +77,28 @@ function RootLayoutNav({ isSignedIn }: { isSignedIn: boolean }) {
   }, []);
 
   return (
-    <View className="flex-1 bg-cod-gray">
-      <StatusBar style="dark" />
-      <View
-        style={{
-          flex: 1,
-          backgroundColor: ComponentColors.codGray
-        }}
-      >
-        <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="index" options={{ headerShown: false }} redirect={isSignedIn} />
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} redirect={!isSignedIn} />
-        </Stack>
+    <>
+      <View className="flex-1 bg-cod-gray">
+        <StatusBar style="dark" />
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: ComponentColors.codGray
+          }}
+        >
+          <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Protected guard={!isSignedIn}>
+              <Stack.Screen name="index" />
+            </Stack.Protected>
+ 
+            <Stack.Protected guard={isSignedIn}>
+              <Stack.Screen name="(tabs)" />
+              <Stack.Screen name="settings" />
+            </Stack.Protected>
+          </Stack>
+        </View>
       </View>
-    </View>
+      <ToastProvider />
+    </>
   );
 }

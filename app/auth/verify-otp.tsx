@@ -6,18 +6,23 @@ import Button from '@/components/common/Button';
 import { PinCodeInput } from '@/components/common/PinCodeInput/PinCodeInput';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { useCheckAuth, useVerifyOtp } from '@/lib/api/login/useLogin';
+import { useVerifyOtp } from '@/lib/api/auth/useLogin';
+import { useUser } from '@/lib/api/auth/useUser';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { Keyboard, Text, TouchableWithoutFeedback, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function OtpScreen() {
-  const { phoneNumber } = useLocalSearchParams<{ phoneNumber: string }>();
+  const { phoneNumber, isRegister, countryCode } = useLocalSearchParams<{
+    phoneNumber: string;
+    isRegister: string;
+    countryCode: string;
+  }>();
   const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
   const { mutateAsync: verifyOtp, isPending } = useVerifyOtp();
-  const { refetch: refetchAuth } = useCheckAuth();
+  const { refetch: refetchUser } = useUser({ enabled: false });
   const [otpValue, setOtpValue] = useState('');
   const [otpError, setOtpError] = useState<string | undefined>();
 
@@ -48,48 +53,55 @@ export default function OtpScreen() {
       });
 
       if (response.success) {
-        await refetchAuth();
+        await refetchUser();
         await new Promise(resolve => setTimeout(resolve, 100));
-        router.replace(Screens.DASHBOARD);
+        router.replace({
+          pathname: isRegister ? Screens.AUTH_ONBOARDING_ENTER_EMAIL : Screens.DASHBOARD,
+          params: { countryCode }
+        });
       } else {
         setOtpError(tCommon('invalidOtp'));
       }
     } catch (error) {
       setOtpError(tCommon('invalidOtp'));
     }
-  }, [otpValue, verifyOtp, refetchAuth, tCommon]);
+  }, [otpValue, verifyOtp, refetchUser, tCommon]);
 
   const isButtonDisabled = isPending || otpValue.length !== 6;
 
   return (
     <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
-        <PrimaryAppBar title={tCommon('verifyYourPhone')} />
-        <View className="flex-1 items-center gap-y-6 bg-transparent px-5 pb-10 pt-4">
-          <Text className="text-2xl font-medium text-white">{tCommon('verifyYourPhone')}</Text>
-          <View className="w-full flex-col items-start gap-y-6 p-3 px-2">
-            <Text className="text-lg font-normal text-white">{tCommon('otpDescription')}</Text>
-            <PinCodeInput value={otpValue} onChanged={handleOtpChange} error={otpError} />
-          </View>
-          <View className="flex-col items-center gap-y-2">
-            <Text className="text-lg font-normal text-white">{tCommon('otpNotReceived')}</Text>
-            {phoneNumber && (
-              <ResendOtpTimer
-                phoneNumber={phoneNumber}
-                onResendSuccess={handleResendSuccess}
-                onError={handleResendError}
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+          <View className="flex-1">
+            <PrimaryAppBar title={tCommon('verifyYourPhone')} />
+            <View className="flex-1 items-center gap-y-6 bg-transparent px-5 pb-10 pt-4">
+              <Text className="text-2xl font-medium text-white">{tCommon('verifyYourPhone')}</Text>
+              <View className="w-full flex-col items-start gap-y-6 p-3 px-2">
+                <Text className="text-lg font-normal text-white">{tCommon('otpDescription')}</Text>
+                <PinCodeInput value={otpValue} onChanged={handleOtpChange} error={otpError} />
+              </View>
+              <View className="flex-col items-center gap-y-2">
+                <Text className="text-lg font-normal text-white">{tCommon('otpNotReceived')}</Text>
+                {phoneNumber && (
+                  <ResendOtpTimer
+                    phoneNumber={phoneNumber}
+                    onResendSuccess={handleResendSuccess}
+                    onError={handleResendError}
+                  />
+                )}
+              </View>
+            </View>
+            <View className="w-full gap-y-4 px-5 pb-5">
+              <Button
+                className="py-3"
+                onPress={handleVerifyOtp}
+                title={isPending ? tCommon('verifyingOtp') : tCommon('continue')}
+                disabled={isButtonDisabled}
               />
-            )}
+            </View>
           </View>
-        </View>
-        <View className="w-full gap-y-4 px-5 pb-5">
-          <Button
-            className="py-3"
-            onPress={handleVerifyOtp}
-            title={isPending ? tCommon('verifyingOtp') : tCommon('continue')}
-            disabled={isButtonDisabled}
-          />
-        </View>
+        </TouchableWithoutFeedback>
       </SafeAreaView>
     </BackgroundWrapper>
   );

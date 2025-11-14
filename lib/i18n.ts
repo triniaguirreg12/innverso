@@ -1,4 +1,5 @@
 import esActions from '@/locales/es/actions.json';
+import esAuth from '@/locales/es/auth.json';
 import esCommon from '@/locales/es/common.json';
 import esDashboard from '@/locales/es/dashboard.json';
 import esMarket from '@/locales/es/market.json';
@@ -12,7 +13,8 @@ const resources = {
     dashboard: esDashboard,
     market: esMarket,
     portfolio: esPortfolio,
-    actions: esActions
+    actions: esActions,
+    auth: esAuth
   }
 } as const;
 
@@ -22,7 +24,7 @@ void i18n.use(initReactI18next).init({
   resources,
   lng: 'es',
   fallbackLng: 'es',
-  ns: ['common', 'dashboard', 'market', 'portfolio'],
+  ns: ['common', 'dashboard', 'market', 'portfolio', 'auth'],
   defaultNS: 'common',
   interpolation: { escapeValue: false },
   react: { useSuspense: false }

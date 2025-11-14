@@ -10,13 +10,15 @@ type PhoneInputComponentProps = {
   onChangePhoneNumber: (phoneNumber: string) => void;
   selectedCountry: ICountry | null;
   onChangeSelectedCountry: (country: ICountry) => void;
+  defaultCountryCode?: string;
 };
 
 export default function PhoneInputComponent({
   inputValue,
   onChangePhoneNumber,
   selectedCountry,
-  onChangeSelectedCountry
+  onChangeSelectedCountry,
+  defaultCountryCode = 'US'
 }: PhoneInputComponentProps) {
   const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
   return (
@@ -25,7 +27,7 @@ export default function PhoneInputComponent({
       onChangePhoneNumber={onChangePhoneNumber}
       selectedCountry={selectedCountry}
       onChangeSelectedCountry={onChangeSelectedCountry}
-      defaultCountry="US"
+      defaultCountry={defaultCountryCode}
       placeholder={tCommon('phoneNumber')}
       popularCountries={['US', 'MX', 'CO', 'AR', 'CL', 'CR']}
       phoneInputStyles={{

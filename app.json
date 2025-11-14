@@ -13,7 +13,9 @@
       "simulator": true,
       "supportsTablet": true,
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "We need access to your camera to verify your identity",
+        "NSMicrophoneUsageDescription": "We need access to your microphone for identity verification"
       }
     },
     "android": {
@@ -22,7 +24,12 @@
         "backgroundColor": "#20282F"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.innverso.app"
+      "package": "com.innverso.app",
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "MODIFY_AUDIO_SETTINGS"
+      ]
     },
     "web": {
       "bundler": "metro",

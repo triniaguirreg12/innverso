@@ -25,13 +25,31 @@ export interface BalanceState {
 
 export interface AuthTokens {
   accessToken: string | null;
+  requestId: string | null;
+  countryCode: string | null;
+}
+
+export interface OperationAddress {
+  country: string;
+  region: string;
+  city: string;
+  address: string;
+  zipCode: string;
+  apartment?: string;
 }
 
 export interface AuthState {
   tokens: AuthTokens;
   isAuthenticated: boolean;
+  operationAddress: OperationAddress | null;
   setTokens: (tokens: AuthTokens) => void;
   setAccessToken: (accessToken: string) => void;
+  setRequestId: (requestId: string) => void;
+  setCountryCode: (countryCode: string) => void;
+  setOperationAddress: (address: OperationAddress) => void;
   clearTokens: () => void;
   getAccessToken: () => string | null;
+  getRequestId: () => string | null;
+  getCountryCode: () => string | null;
+  getOperationAddress: () => OperationAddress | null;
 }

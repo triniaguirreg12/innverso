@@ -18,5 +18,18 @@ export const Screens = {
   BUY_CRYPTO_TOKENS_CONFIRMATION: '/market/crypto/buy-crypto-tokens-confirmation',
   AUTH_INDEX: '/',
   AUTH_LOGIN: '/auth/login',
-  AUTH_VERIFY_OTP: '/auth/verify-otp'
+  AUTH_VERIFY_OTP: '/auth/verify-otp',
+  AUTH_ONBOARDING_START: '/auth/onboarding/start',
+  AUTH_ONBOARDING_SELECT_COUNTRY: '/auth/onboarding/select-country',
+  AUTH_ONBOARDING_ENTER_EMAIL: '/auth/onboarding/enter-email',
+  AUTH_ONBOARDING_OPERATIONAL_ADDRESS: '/auth/onboarding/operational-address',
+  AUTH_ONBOARDING_VERIFY_IDENTITY: '/auth/onboarding/verify-identity',
+  AUTH_ONBOARDING_VERIFF_WEBVIEW: '/auth/onboarding/veriff-webview',
+  AUTH_ONBOARDING_PROCESSING_VERIFICATION: '/auth/onboarding/processing-verification',
+  AUTH_ONBOARDING_PERSONAL_INFORMATION: '/auth/onboarding/personal-information',
+  WELCOME_SCREEN: '/auth/welcome',
+  SETTINGS: '/settings'
 } as const satisfies Record<string, Href>;
+
+export const PROTECTED_ROUTES = ['(tabs)', 'market', 'actions', 'settings', 'portfolio'] as const;
+export const AUTH_ROUTES = ['auth'] as const;

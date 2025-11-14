@@ -4,5 +4,6 @@ export const TRANSLATIONS_NAMESPACES = {
   PORTFOLIO: 'portfolio',
   MARKET: 'market',
   SETTINGS: 'settings',
-  ACTIONS: 'actions'
+  ACTIONS: 'actions',
+  AUTH: 'auth'
 };

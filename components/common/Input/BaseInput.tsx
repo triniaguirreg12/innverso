@@ -28,6 +28,7 @@ export function BaseInput({
   onChangeText,
   onFocus,
   onBlur,
+  roundedSize = 'full',
   ...textInputProps
 }: BaseInputProps) {
   const [internalText, setInternalText] = useState(value || '');
@@ -135,7 +136,7 @@ export function BaseInput({
       <TouchableOpacity
         activeOpacity={1}
         onPress={handleFocusPress}
-        className={`mt-2 flex-row items-center rounded-full bg-secondary-gray px-3 py-1`}
+        className={`mt-2 flex-row items-center rounded-${roundedSize} bg-secondary-gray px-3 py-1`}
       >
         {prefixIcon && (
           <TouchableOpacity

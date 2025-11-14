@@ -2,10 +2,12 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
-import type { AuthState, AuthTokens } from './types';
+import type { AuthState, AuthTokens, OperationAddress } from './types';
 
 const initialTokens: AuthTokens = {
-  accessToken: null
+  accessToken: null,
+  requestId: null,
+  countryCode: null
 };
 
 export const useAuthStore = create<AuthState>()(
@@ -13,6 +15,7 @@ export const useAuthStore = create<AuthState>()(
     (set, get) => ({
       tokens: initialTokens,
       isAuthenticated: false,
+      operationAddress: null,
 
       setTokens: (tokens: AuthTokens) =>
         set({
@@ -28,21 +31,43 @@ export const useAuthStore = create<AuthState>()(
           },
           isAuthenticated: true
         })),
-
+      setRequestId: (requestId: string) =>
+        set(state => ({
+          tokens: {
+            ...state.tokens,
+            requestId
+          }
+        })),
+      setCountryCode: (countryCode: string) =>
+        set(state => ({
+          tokens: {
+            ...state.tokens,
+            countryCode
+          }
+        })),
+      setOperationAddress: (address) =>
+        set({
+          operationAddress: address
+        }),
       clearTokens: () =>
         set({
           tokens: initialTokens,
-          isAuthenticated: false
+          isAuthenticated: false,
+          operationAddress: null
         }),
 
-      getAccessToken: () => get().tokens.accessToken
+      getAccessToken: () => get().tokens.accessToken,
+      getRequestId: () => get().tokens.requestId,
+      getCountryCode: () => get().tokens.countryCode,
+      getOperationAddress: () => get().operationAddress
     }),
     {
       name: 'auth-storage',
       storage: createJSONStorage(() => AsyncStorage),
       partialize: state => ({
         tokens: state.tokens,
-        isAuthenticated: state.isAuthenticated
+        isAuthenticated: state.isAuthenticated,
+        operationAddress: state.operationAddress
       })
     }
   )
@@ -54,7 +79,13 @@ export const useAccessToken = () => useAuthStore(state => state.tokens.accessTok
 export const authActions = {
   setTokens: (tokens: AuthTokens) => useAuthStore.getState().setTokens(tokens),
   setAccessToken: (accessToken: string) => useAuthStore.getState().setAccessToken(accessToken),
+  setRequestId: (requestId: string) => useAuthStore.getState().setRequestId(requestId),
   clearTokens: () => useAuthStore.getState().clearTokens(),
   getAccessToken: () => useAuthStore.getState().getAccessToken(),
-  isAuthenticated: () => useAuthStore.getState().isAuthenticated
+  getRequestId: () => useAuthStore.getState().getRequestId(),
+  isAuthenticated: () => useAuthStore.getState().isAuthenticated,
+  setCountryCode: (countryCode: string) => useAuthStore.getState().setCountryCode(countryCode),
+  getCountryCode: () => useAuthStore.getState().getCountryCode(),
+  setOperationAddress: (address: OperationAddress) => useAuthStore.getState().setOperationAddress(address),
+  getOperationAddress: () => useAuthStore.getState().getOperationAddress()
 };

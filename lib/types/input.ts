@@ -25,7 +25,7 @@ export interface BaseInputProps extends Omit<TextInputProps, 'style'> {
   enabled?: boolean;
   errorAvailable?: boolean;
   errorMessage?: string;
-
+  roundedSize?: 'full' | 'lg' | 'md' | 'sm';
   // Layout props
   maxLines?: number;
   minLines?: number;
