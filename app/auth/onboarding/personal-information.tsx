@@ -127,18 +127,17 @@ export default function PersonalInformationScreen() {
       !lastName ||
       !selectedDocumentType ||
       !documentNumber ||
+      !taxIdNumber ||
       !selectedCountry ||
       !selectedCountry.cca2
     ) {
       return;
     }
 
-    if (taxIdNumber) {
-      const taxError = getTaxIdRegexError(taxIdNumber, selectedCountry.cca2);
-      if (taxError) {
-        setTaxIdNumberError(taxError);
-        return;
-      }
+    const taxError = getTaxIdRegexError(taxIdNumber, selectedCountry.cca2);
+    if (taxError) {
+      setTaxIdNumberError(taxError);
+      return;
     }
 
     try {
@@ -189,7 +188,7 @@ export default function PersonalInformationScreen() {
     tAuth
   ]);
 
-  const isFormValid = firstName && lastName && selectedDocumentType && documentNumber;
+  const isFormValid = firstName && lastName && selectedDocumentType && documentNumber && taxIdNumber;
 
   const isDocumentPreFilled = Boolean(softUser?.session?.documentNumber && softUser?.session?.label);
   const isNamePreFilled = Boolean(softUser?.session?.firstName && softUser?.session?.lastName);
@@ -378,6 +377,9 @@ export default function PersonalInformationScreen() {
                   />
                   {triggerValidations && taxIdNumberError && (
                     <Text className="mt-1 text-sm text-red-500">{taxIdNumberError}</Text>
+                  )}
+                  {triggerValidations && !taxIdNumber && (
+                    <Text className="mt-1 text-sm text-red-500">{tAuth('requiredErrorMessage')}</Text>
                   )}
                 </View>
               </View>
