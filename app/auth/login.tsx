@@ -33,7 +33,7 @@ export default function LoginScreen() {
   const handleSendLogin = useCallback(async () => {
     if (!selectedCountry || !inputValue) return;
 
-    const dialCode = selectedCountry.idd.root + (selectedCountry.idd.suffixes[0] || '');
+    const dialCode = selectedCountry.idd.root;
     const fullPhoneNumber = `${dialCode}${inputValue}`;
     const formattedPhoneNumber = fullPhoneNumber.replaceAll(' ', '');
     try {

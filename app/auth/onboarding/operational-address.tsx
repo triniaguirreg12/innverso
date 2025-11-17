@@ -15,7 +15,15 @@ import type { ParsedAddress, SearchedPlace } from '@/lib/types/geolocation';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Keyboard, Pressable, ScrollView, Text, TouchableWithoutFeedback, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Keyboard,
+  Pressable,
+  ScrollView,
+  Text,
+  TouchableWithoutFeedback,
+  View
+} from 'react-native';
 import { ICountry, getCountryByCca2 } from 'react-native-country-select';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Toast } from 'toastify-react-native';
@@ -233,107 +241,107 @@ export default function OperationalAddressScreen() {
               <Text className="mb-2 text-2xl font-bold text-white">{tAuth('selectCountryAndAddress')}</Text>
               <Text className="mb-6 text-base text-gray-400">{tAuth('selectCountryAndAddressSubtitle')}</Text>
 
-          <View className="gap-y-3">
-            <View>
-              <Text className="mb-2 text-sm text-gray-400">{tAuth('country')}</Text>
-              <CountryPickerComponent
-                selectedCountry={selectedCountry}
-                onChangeSelectedCountry={handleSelectCountry}
-                disabled={!!countryCode}
-              />
-            </View>
+              <View className="gap-y-3">
+                <View>
+                  <Text className="mb-2 text-sm text-gray-400">{tAuth('country')}</Text>
+                  <CountryPickerComponent
+                    selectedCountry={selectedCountry}
+                    onChangeSelectedCountry={handleSelectCountry}
+                    disabled={!!countryCode}
+                  />
+                </View>
 
-            <View>
-              <Text className="text-sm text-gray-400">{tAuth('streetAndNumber')}</Text>
-              <BaseInput
-                className="py-2"
-                hint={tAuth('streetAndNumber')}
-                value={streetAddress}
-                onChangeText={handleStreetAddressChange}
-                roundedSize="lg"
-                enabled={!!selectedCountry && !hasSelectedFromList}
-                debounceAction={handleSearch}
-                debounceDelay={500}
-                suffixIcon={
-                  hasSelectedFromList && streetAddress ? (
-                    <Pressable onPress={handleClearAddress}>
-                      <Text className="text-lg text-white">✕</Text>
-                    </Pressable>
-                  ) : null
-                }
-              />
+                <View>
+                  <Text className="text-sm text-gray-400">{tAuth('streetAndNumber')}</Text>
+                  <BaseInput
+                    className="py-2"
+                    hint={tAuth('streetAndNumber')}
+                    value={streetAddress}
+                    onChangeText={handleStreetAddressChange}
+                    roundedSize="lg"
+                    enabled={!!selectedCountry && !hasSelectedFromList}
+                    debounceAction={handleSearch}
+                    debounceDelay={500}
+                    suffixIcon={
+                      hasSelectedFromList && streetAddress ? (
+                        <Pressable onPress={handleClearAddress}>
+                          <Text className="text-lg text-white">✕</Text>
+                        </Pressable>
+                      ) : null
+                    }
+                  />
 
-              {showSearchResults && (
-                <View
-                  style={{
-                    backgroundColor: ComponentColors.tertiary[500],
-                    borderRadius: 12,
-                    marginTop: 8,
-                    paddingTop: 12,
-                    paddingHorizontal: 12
-                  }}
-                >
-                  {searchedPlaces.length > 0 ? (
-                    <>
-                      <Text className="mb-1 text-sm text-gray-400">{tAuth('selectYourAddress')}</Text>
-                      <View
-                        style={{
-                          height: searchedPlaces.length > 3 ? 180 : searchedPlaces.length * 60
-                        }}
-                      >
-                        <ScrollView>
-                          {searchedPlaces.map(place => (
-                            <Pressable
-                              key={place.id}
-                              onPress={() => selectAddressFromList(place)}
-                              style={{
-                                borderRadius: 12,
-                                borderWidth: 1,
-                                borderColor: ComponentColors.tertiary[500],
-                                marginBottom: 8,
-                                flexDirection: 'row',
-                                alignItems: 'center'
-                              }}
-                            >
-                              <Text className="mr-2 text-base">📍</Text>
-                              <Text className="flex-1 text-base text-white" numberOfLines={2}>
-                                {place.description}
-                              </Text>
-                            </Pressable>
-                          ))}
-                        </ScrollView>
-                      </View>
-                    </>
-                  ) : (
-                    <View className="pb-6">
-                      <Text className="text-sm text-gray-400">{tAuth('zeroResultsAddress')}</Text>
+                  {showSearchResults && (
+                    <View
+                      style={{
+                        backgroundColor: ComponentColors.tertiary[500],
+                        borderRadius: 12,
+                        marginTop: 8,
+                        paddingTop: 12,
+                        paddingHorizontal: 12
+                      }}
+                    >
+                      {searchedPlaces.length > 0 ? (
+                        <>
+                          <Text className="mb-1 text-sm text-gray-400">{tAuth('selectYourAddress')}</Text>
+                          <View
+                            style={{
+                              height: searchedPlaces.length > 3 ? 180 : searchedPlaces.length * 60
+                            }}
+                          >
+                            <ScrollView>
+                              {searchedPlaces.map(place => (
+                                <Pressable
+                                  key={place.id}
+                                  onPress={() => selectAddressFromList(place)}
+                                  style={{
+                                    borderRadius: 12,
+                                    borderWidth: 1,
+                                    borderColor: ComponentColors.tertiary[500],
+                                    marginBottom: 8,
+                                    flexDirection: 'row',
+                                    alignItems: 'center'
+                                  }}
+                                >
+                                  <Text className="mr-2 text-base">📍</Text>
+                                  <Text className="flex-1 text-base text-white" numberOfLines={2}>
+                                    {place.description}
+                                  </Text>
+                                </Pressable>
+                              ))}
+                            </ScrollView>
+                          </View>
+                        </>
+                      ) : (
+                        <View className="pb-6">
+                          <Text className="text-sm text-gray-400">{tAuth('zeroResultsAddress')}</Text>
+                        </View>
+                      )}
                     </View>
                   )}
+
+                  {(isSearching || isGettingCoordinates) && (
+                    <View className="mt-2">
+                      <ActivityIndicator color={ComponentColors.white} />
+                    </View>
+                  )}
+
+                  {!hasSelectedFromList && streetAddress.length > 0 && !isSearching && !showSearchResults && (
+                    <Text className="mt-1 text-sm text-red-500">{tAuth('pleaseSelectFromList')}</Text>
+                  )}
                 </View>
-              )}
 
-              {(isSearching || isGettingCoordinates) && (
-                <View className="mt-2">
-                  <ActivityIndicator color={ComponentColors.white} />
+                <View>
+                  <Text className="text-sm text-gray-400">{tAuth('apartmentOptional')}</Text>
+                  <BaseInput
+                    className="py-2"
+                    hint={tAuth('apartmentOptional')}
+                    value={apartment}
+                    onChangeText={setApartment}
+                    roundedSize="lg"
+                  />
                 </View>
-              )}
-
-              {!hasSelectedFromList && streetAddress.length > 0 && !isSearching && !showSearchResults && (
-                <Text className="mt-1 text-sm text-red-500">{tAuth('pleaseSelectFromList')}</Text>
-              )}
-            </View>
-
-            <View>
-              <Text className="text-sm text-gray-400">{tAuth('apartmentOptional')}</Text>
-              <BaseInput
-                className="py-2"
-                hint={tAuth('apartmentOptional')}
-                value={apartment}
-                onChangeText={setApartment}
-                roundedSize="lg"
-              />
-            </View>
-          </View>
+              </View>
             </ScrollView>
 
             <View className="px-5 pb-5">

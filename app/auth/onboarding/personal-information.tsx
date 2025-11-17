@@ -94,28 +94,6 @@ export default function PersonalInformationScreen() {
     setDocumentNumberError('');
   }, []);
 
-  const getIdRegexError = useCallback(
-    (idNumber: string, countryCode: string, docType: string): string => {
-      if (!idNumber || !countryCode) return '';
-
-      const countryConfig = DOCUMENTATION_BY_COUNTRY[countryCode];
-
-      if (!countryConfig) return '';
-
-      const idRegex = countryConfig.idRegex;
-
-      if (idNumber && idRegex) {
-        const regex = new RegExp(idRegex);
-        if (!regex.test(idNumber)) {
-          return tAuth('validateKycIdNumberInvalidError');
-        }
-      }
-
-      return '';
-    },
-    [tAuth]
-  );
-
   const getTaxIdRegexError = useCallback(
     (tributaryId: string, countryCode: string): string => {
       if (!tributaryId || !countryCode) return '';
@@ -135,23 +113,6 @@ export default function PersonalInformationScreen() {
     [tAuth]
   );
 
-  useEffect(() => {
-    if (triggerValidations && documentNumber && selectedCountry?.cca2) {
-      const error = getIdRegexError(documentNumber, selectedCountry.cca2, selectedDocumentType?.value || '');
-      setDocumentNumberError(error);
-    }
-  }, [documentNumber, selectedCountry, selectedDocumentType, triggerValidations, getIdRegexError]);
-
-  /**
-   * Validate tax ID number whenever it changes
-   */
-  useEffect(() => {
-    if (triggerValidations && taxIdNumber && selectedCountry?.cca2) {
-      const error = getTaxIdRegexError(taxIdNumber, selectedCountry.cca2);
-      setTaxIdNumberError(error);
-    }
-  }, [taxIdNumber, selectedCountry, triggerValidations, getTaxIdRegexError]);
-
   const getTaxIdLabel = useCallback((): string => {
     if (!selectedCountry?.cca2) return tAuth('taxIdNumber');
 
@@ -166,24 +127,17 @@ export default function PersonalInformationScreen() {
       !lastName ||
       !selectedDocumentType ||
       !documentNumber ||
+      !taxIdNumber ||
       !selectedCountry ||
       !selectedCountry.cca2
     ) {
       return;
     }
 
-    const docError = getIdRegexError(documentNumber, selectedCountry.cca2, selectedDocumentType.value);
-    if (docError) {
-      setDocumentNumberError(docError);
+    const taxError = getTaxIdRegexError(taxIdNumber, selectedCountry.cca2);
+    if (taxError) {
+      setTaxIdNumberError(taxError);
       return;
-    }
-
-    if (taxIdNumber) {
-      const taxError = getTaxIdRegexError(taxIdNumber, selectedCountry.cca2);
-      if (taxError) {
-        setTaxIdNumberError(taxError);
-        return;
-      }
     }
 
     try {
@@ -230,12 +184,11 @@ export default function PersonalInformationScreen() {
     router,
     convertToFullUser,
     updateSoftUser,
-    getIdRegexError,
     getTaxIdRegexError,
     tAuth
   ]);
 
-  const isFormValid = firstName && lastName && selectedDocumentType && documentNumber;
+  const isFormValid = firstName && lastName && selectedDocumentType && documentNumber && taxIdNumber;
 
   const isDocumentPreFilled = Boolean(softUser?.session?.documentNumber && softUser?.session?.label);
   const isNamePreFilled = Boolean(softUser?.session?.firstName && softUser?.session?.lastName);
@@ -407,27 +360,28 @@ export default function PersonalInformationScreen() {
                   </View>
                 </View>
 
-                {selectedDocumentType?.value !== 'ID_CARD' && (
-                  <View>
-                    <Text className="mb-2 text-sm text-gray-400">{getTaxIdLabel()}</Text>
-                    <BaseInput
-                      className="py-2"
-                      hint={getTaxIdLabel()}
-                      value={taxIdNumber}
-                      onChangeText={text => {
-                        setTaxIdNumber(text);
-                        if (triggerValidations) {
-                          setTaxIdNumberError('');
-                        }
-                      }}
-                      roundedSize="lg"
-                      maxLength={30}
-                    />
-                    {triggerValidations && taxIdNumberError && (
-                      <Text className="mt-1 text-sm text-red-500">{taxIdNumberError}</Text>
-                    )}
-                  </View>
-                )}
+                <View>
+                  <Text className="mb-2 text-sm text-gray-400">{getTaxIdLabel()}</Text>
+                  <BaseInput
+                    className="py-2"
+                    hint={getTaxIdLabel()}
+                    value={taxIdNumber}
+                    onChangeText={text => {
+                      setTaxIdNumber(text);
+                      if (triggerValidations) {
+                        setTaxIdNumberError('');
+                      }
+                    }}
+                    roundedSize="lg"
+                    maxLength={30}
+                  />
+                  {triggerValidations && taxIdNumberError && (
+                    <Text className="mt-1 text-sm text-red-500">{taxIdNumberError}</Text>
+                  )}
+                  {triggerValidations && !taxIdNumber && (
+                    <Text className="mt-1 text-sm text-red-500">{tAuth('requiredErrorMessage')}</Text>
+                  )}
+                </View>
               </View>
             </ScrollView>
 
