@@ -1,0 +1,18 @@
+{
+  "withdrawalTitle": "Retirar",
+  "selectMethod": "Selecciona un método de retiro",
+  "selectMethodDescription": "Elige cómo deseas retirar fondos de tu cuenta",
+  "bankWithdrawal": "Retiro bancario",
+  "bankWithdrawalDescription": "Retira fondos a tu cuenta bancaria",
+  "quoteTitle": "Cotización de retiro",
+  "selectCurrency": "Selecciona la moneda",
+  "enterAmount": "Ingresa el monto",
+  "calculateQuote": "Calcular cotización",
+  "quoteResult": "Resultado de la cotización",
+  "youWithdraw": "Retirarás",
+  "youReceive": "Recibirás",
+  "exchangeRate": "Tasa de cambio",
+  "withdrawMoney": "Retirar dinero",
+  "withdrawalConfirmationDescription": "Retirarás {{amount}} {{currency}} de tu cuenta",
+  "withdrawalConfirmationTitle": "Retiro confirmado"
+}

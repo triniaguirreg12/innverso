@@ -30,8 +30,12 @@ export const Screens = {
   WELCOME_SCREEN: '/auth/welcome',
   SETTINGS: '/settings',
   DEPOSIT_METHODS: '/deposit',
-  DEPOSIT_QUOTE: '/deposit/quote'
+  DEPOSIT_QUOTE: '/deposit/quote',
+  DEPOSIT_QUOTE_RESULT: '/deposit/quote-result',
+  WITHDRAWAL_METHODS: '/withdrawal',
+  WITHDRAWAL_QUOTE: '/withdrawal/quote',
+  WITHDRAWAL_QUOTE_RESULT: '/withdrawal/quote-result'
 } as const satisfies Record<string, Href>;
 
-export const PROTECTED_ROUTES = ['(tabs)', 'market', 'actions', 'settings', 'portfolio', 'deposit'] as const;
+export const PROTECTED_ROUTES = ['(tabs)', 'market', 'actions', 'settings', 'portfolio', 'deposit', 'withdrawal'] as const;
 export const AUTH_ROUTES = ['auth'] as const;

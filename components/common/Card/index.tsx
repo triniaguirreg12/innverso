@@ -1,4 +1,4 @@
-import { cardShadow, translucentShadowColor } from '@/constants/Colors';
+import { ComponentColors, cardShadow, translucentShadowColor } from '@/constants/Colors';
 import React from 'react';
 import { Platform, Pressable, Text, View } from 'react-native';
 
@@ -9,10 +9,11 @@ interface BaseCardProps {
   iconSize?: number;
   showArrow?: boolean;
   backgroundColorClassName?: string;
+  color?: string;
   onPress?: () => void;
 }
 
-export function BaseCard({ title, subtitle, Icon, iconSize = 32, onPress }: BaseCardProps) {
+export function BaseCard({ title, subtitle, Icon, iconSize = 32, onPress, color }: BaseCardProps) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -22,7 +23,7 @@ export function BaseCard({ title, subtitle, Icon, iconSize = 32, onPress }: Base
     >
       <View className="flex-row items-start gap-x-3">
         <View className="h-10 w-10 items-center justify-center rounded-full">
-          {Icon ? <Icon height={iconSize} width={iconSize} /> : null}
+          {Icon ? <Icon height={iconSize} width={iconSize} color={color} /> : null}
         </View>
         <View className="flex-1">
           <View className="flex-row items-start justify-between">

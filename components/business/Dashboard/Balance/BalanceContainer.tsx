@@ -58,7 +58,7 @@ export default function BalanceContainer() {
             />
           </View>
           <View className="flex-1">
-            <Button title={tDashboard('withdraw')} onPress={() => {}} />
+            <Button title={tDashboard('withdraw')} onPress={() => router.push(Screens.WITHDRAWAL_METHODS)} />
           </View>
         </View>
       </View>

@@ -4,6 +4,7 @@ import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import BaseCard from '@/components/common/Card';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
+import { ComponentColors } from '@/constants/Colors';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { router } from 'expo-router';
@@ -40,6 +41,7 @@ export default function DepositMethodsScreen() {
                   Icon={CurrencyIcon}
                   iconSize={32}
                   onPress={handleBankDepositPress}
+                  color={ComponentColors.primary[50]}
                 />
               </View>
             </SafeAreaScrollView>
@@ -49,4 +51,3 @@ export default function DepositMethodsScreen() {
     </BackgroundWrapper>
   );
 }
-

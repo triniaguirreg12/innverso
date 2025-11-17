@@ -11,6 +11,8 @@
   "quoteResult": "Resultado de la cotización",
   "youDeposit": "Depositarás",
   "youReceive": "Recibirás",
-  "exchangeRate": "Tasa de cambio"
+  "exchangeRate": "Tasa de cambio",
+  "addMoney": "Agregar dinero",
+  "depositConfirmationDescription": "Recibirás {{amount}} {{currency}} en tu cuenta",
+  "depositConfirmationTitle": "Depósito confirmado"
 }
-

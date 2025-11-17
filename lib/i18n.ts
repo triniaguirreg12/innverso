@@ -5,6 +5,7 @@ import esDashboard from '@/locales/es/dashboard.json';
 import esDeposit from '@/locales/es/deposit.json';
 import esMarket from '@/locales/es/market.json';
 import esPortfolio from '@/locales/es/portfolio.json';
+import esWithdrawal from '@/locales/es/withdrawal.json';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
@@ -16,7 +17,8 @@ const resources = {
     portfolio: esPortfolio,
     actions: esActions,
     auth: esAuth,
-    deposit: esDeposit
+    deposit: esDeposit,
+    withdrawal: esWithdrawal
   }
 } as const;
 
@@ -26,7 +28,7 @@ void i18n.use(initReactI18next).init({
   resources,
   lng: 'es',
   fallbackLng: 'es',
-  ns: ['common', 'dashboard', 'market', 'portfolio', 'auth', 'deposit'],
+  ns: ['common', 'dashboard', 'market', 'portfolio', 'auth', 'deposit', 'withdrawal'],
   defaultNS: 'common',
   interpolation: { escapeValue: false },
   react: { useSuspense: false }
