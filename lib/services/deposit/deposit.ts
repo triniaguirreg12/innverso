@@ -15,7 +15,6 @@ import { ApiResponse } from 'apisauce';
  */
 export const createDepositQuote = async (data: CreateDepositQuoteRequest): Promise<DepositQuoteResponse> => {
   const response = await api.post<DepositQuoteResponse, CreateDepositQuoteRequest>(`/deposit/quote`, data);
-  console.log('DAVOLOG createDepositQuote response', response.data);
   const requestId = response.headers?.[REQUEST_ID_HEADER];
   if (requestId) {
     authActions.setRequestId(requestId);
@@ -33,10 +32,8 @@ export const createDepositQuote = async (data: CreateDepositQuoteRequest): Promi
  * POST /deposit/quote/:quoteId/order
  */
 export const acceptDepositQuote = async (quoteId: number): Promise<AcceptQuoteResponse> => {
-  console.log('DAVOLOG acceptDepositQuote', quoteId);
   const response = await api.post<AcceptQuoteResponse>(`/deposit/quote/${quoteId}/order`); // este me tira 500 aun...
 
-  console.log('DAVOLOG response', response);
   const requestId = response.headers?.[REQUEST_ID_HEADER];
   if (requestId) {
     authActions.setRequestId(requestId);

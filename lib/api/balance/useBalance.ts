@@ -20,8 +20,6 @@ export function useBalance(variables?: GetBalanceRequest, enabled: boolean = tru
     queryKey: ['/payment_gateway/balance', variables],
     queryFn: async () => {
       const data = await getBalance(variables);
-      console.log('DAVOLOG balance response', data);
-      // Automatically update the balance store with settled amount
       if (data?.settled !== undefined) {
         balanceActions.updateCurrentBalance(data.settled);
       }
