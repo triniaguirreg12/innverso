@@ -1,4 +1,5 @@
 import { getBalance, getEmployeeBalance, getExchangeRates } from '@/lib/services/balance';
+import { balanceActions } from '@/lib/store';
 import {
   BalanceResponse,
   EmployeeBalanceResponse,
@@ -6,21 +7,31 @@ import {
   ExchangeRateResponse,
   GetBalanceRequest
 } from '@/lib/types/balance';
+import { useQuery } from '@tanstack/react-query';
 import type { ApiErrorResponse } from 'apisauce';
 import { createQuery } from 'react-query-kit';
 
 /**
- * Hook to get user balance
+ * Hook to get user balance and update store
  * GET /payment_gateway/balance
  */
-export const useBalance = createQuery<
-  BalanceResponse,
-  GetBalanceRequest,
-  ApiErrorResponse<BalanceResponse>
->({
-  queryKey: ['/payment_gateway/balance'],
-  fetcher: (variables) => getBalance(variables)
-});
+export function useBalance(variables?: GetBalanceRequest, enabled: boolean = true) {
+  return useQuery<BalanceResponse, ApiErrorResponse<BalanceResponse>>({
+    queryKey: ['/payment_gateway/balance', variables],
+    queryFn: async () => {
+      const data = await getBalance(variables);
+      console.log('DAVOLOG balance response', data);
+      // Automatically update the balance store with settled amount
+      if (data?.settled !== undefined) {
+        balanceActions.updateCurrentBalance(data.settled);
+      }
+
+      return data;
+    },
+    enabled,
+    retry: true
+  });
+}
 
 /**
  * Hook to get exchange rates
@@ -32,7 +43,7 @@ export const useExchangeRates = createQuery<
   ApiErrorResponse<ExchangeRateResponse>
 >({
   queryKey: ['/payment_gateway/exchange'],
-  fetcher: (variables) => getExchangeRates(variables)
+  fetcher: variables => getExchangeRates(variables)
 });
 
 /**
@@ -45,6 +56,5 @@ export const useEmployeeBalance = createQuery<
   ApiErrorResponse<EmployeeBalanceResponse>
 >({
   queryKey: ['/payment_gateway/employee/balance'],
-  fetcher: (variables) => getEmployeeBalance(variables.currencyCode)
+  fetcher: variables => getEmployeeBalance(variables.currencyCode)
 });
-
