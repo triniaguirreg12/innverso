@@ -6,22 +6,26 @@ import Button from '@/components/common/Button';
 import { CurrencyInput } from '@/components/common/CurrencyInput';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { ComponentColors } from '@/constants/Colors';
-import { AVAILABLE_CURRENCIES, EXCHANGE_RATE } from '@/constants/deposit';
+import { AVAILABLE_CURRENCIES } from '@/constants/deposit';
 import { dSizeX1_25 } from '@/constants/dimensions';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { useCreateDepositQuote } from '@/lib/api/deposit';
+import { getKoywePaymentMethod } from '@/lib/services/deposit';
 import { Currency } from '@/lib/types/deposit';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function DepositQuoteScreen() {
   const { t: tDeposit } = useTranslation(TRANSLATIONS_NAMESPACES.DEPOSIT);
-  const [selectedCurrency, setSelectedCurrency] = useState<Currency>('USD');
+  const [selectedCurrency, setSelectedCurrency] = useState<Currency>('CLP');
   const [amount, setAmount] = useState<number>(0);
   const [showCurrencyPicker, setShowCurrencyPicker] = useState(false);
+
+  const createQuote = useCreateDepositQuote();
 
   const handleCurrencySelect = (currency: Currency) => {
     setSelectedCurrency(currency);
@@ -29,33 +33,53 @@ export default function DepositQuoteScreen() {
     setAmount(0); // Reset amount when currency changes
   };
 
-  const calculateQuote = () => {
+  const calculateQuote = async () => {
     if (amount <= 0) return;
 
-    let convertedAmount = amount;
-    const convertedCurrency = getConvertedCurrency();
+    try {
+      // Default to Chile for now - should come from user context/store
+      const countryCode = 'CL';
+      const koyweMethod = getKoywePaymentMethod(countryCode);
 
-    if (selectedCurrency === 'USD') {
-      // Converting USD to CLP
-      convertedAmount = amount * EXCHANGE_RATE;
-    } else {
-      // Converting CLP to USD
-      convertedAmount = amount / EXCHANGE_RATE;
-    }
-
-    router.push({
-      pathname: Screens.DEPOSIT_QUOTE_RESULT,
-      params: {
-        originalAmount: amount.toString(),
-        convertedAmount: convertedAmount.toString(),
-        selectedCurrency,
-        convertedCurrency
+      if (!koyweMethod) {
+        Alert.alert('Error', 'Deposit not supported for this country');
+        return;
       }
-    });
-  };
 
-  const getConvertedCurrency = (): Currency => {
-    return selectedCurrency === 'USD' ? 'CLP' : 'USD';
+      // Determine source and target based on selected currency
+      const isUSDSelected = selectedCurrency === 'USD';
+
+      const quoteData = await createQuote.mutateAsync({
+        sourceCurrency: isUSDSelected ? 'USD' : selectedCurrency,
+        targetCurrency: isUSDSelected ? selectedCurrency : 'USD',
+        type: 'bank-transfer',
+        ...(isUSDSelected
+          ? { targetAmount: amount } // User enters USD, wants CLP
+          : { sourceAmount: amount }), // User enters CLP, wants USD
+        method: koyweMethod
+      });
+
+      // Navigate to result screen with quote data
+      router.push({
+        pathname: Screens.DEPOSIT_QUOTE_RESULT,
+        params: {
+          quoteId: quoteData.quoteId.toString(),
+          originalAmount: quoteData.amountInCurrency.toString(),
+          convertedAmount: quoteData.amountInUsd.toString(),
+          sourceCurrency: quoteData.currency,
+          targetCurrency: 'USD',
+          exchangeRate: quoteData.exchangeRate.toString(),
+          fee: quoteData.fee.toString(),
+          expirationTime: quoteData.expirationTime.toString()
+        }
+      });
+    } catch (error: any) {
+      console.error('Failed to create quote:', error);
+      Alert.alert(
+        'Error',
+        error.message || 'Failed to create deposit quote. Please try again.'
+      );
+    }
   };
 
   return (
@@ -132,10 +156,15 @@ export default function DepositQuoteScreen() {
           <View className="px-7 pb-5">
             <Button
               className="py-5"
-              title={tDeposit('calculateQuote')}
+              title={createQuote.isPending ? 'Loading...' : tDeposit('calculateQuote')}
               onPress={calculateQuote}
-              disabled={amount <= 0}
+              disabled={amount <= 0 || createQuote.isPending}
             />
+            {createQuote.isPending && (
+              <View className="mt-2 flex items-center">
+                <ActivityIndicator size="small" color={ComponentColors.primary[50]} />
+              </View>
+            )}
           </View>
         </View>
       </SafeAreaView>
