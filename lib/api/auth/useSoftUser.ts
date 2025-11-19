@@ -27,12 +27,10 @@ export function useSoftUserMe(enabled: boolean = true) {
     queryFn: async () => {
       const response = await getSoftUserMe();
       const data = handleServerResponse(response);
-      
       // Save countryCode to Zustand store when user data is fetched
       if (data?.country_code) {
         authActions.setCountryCode(data.country_code);
       }
-      
       return data;
     },
     enabled,

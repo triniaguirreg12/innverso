@@ -10,6 +10,7 @@ import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useAddBankAccount } from '@/lib/api/withdrawal';
 import { authActions } from '@/lib/store';
 import { BankAccountType } from '@/lib/types/withdrawal';
+import { cx } from 'class-variance-authority';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -35,101 +36,119 @@ export default function AddBankAccountScreen() {
   const addBankMutation = useAddBankAccount();
 
   // Validation functions
-  const validateAccountNumber = useCallback((value: string) => {
-    if (!value) {
+  const validateAccountNumber = useCallback(
+    (value: string) => {
+      if (!value) {
+        setAccountNumberError(null);
+        return false;
+      }
+
+      const isNumeric = /^[0-9]+$/.test(value);
+
+      if (!isNumeric) {
+        setAccountNumberError(tWithdrawal('accountNumberMustBeNumeric'));
+        return false;
+      }
+
+      switch (countryCode) {
+        case 'PE':
+          if (value.length !== 20) {
+            setAccountNumberError(tWithdrawal('accountNumberInvalidLength'));
+            return false;
+          }
+          break;
+        case 'AR':
+          if (value.length !== 22) {
+            setAccountNumberError(tWithdrawal('accountNumberInvalidLengthAr'));
+            return false;
+          }
+          break;
+        case 'MX':
+          if (value.length !== 18) {
+            setAccountNumberError(tWithdrawal('accountNumberInvalidLengthMx'));
+            return false;
+          }
+          break;
+        default:
+          if (value.length < 8) {
+            setAccountNumberError(tWithdrawal('accountNumberTooShort'));
+            return false;
+          }
+          break;
+      }
+
       setAccountNumberError(null);
-      return false;
-    }
+      return true;
+    },
+    [countryCode, tWithdrawal]
+  );
 
-    const isNumeric = /^[0-9]+$/.test(value);
-    
-    if (!isNumeric) {
-      setAccountNumberError(tWithdrawal('accountNumberMustBeNumeric'));
-      return false;
-    }
+  const validateAccountAlias = useCallback(
+    (value: string) => {
+      // Alias is optional for some countries
+      if (countryCode === 'CO' || !value) {
+        setAccountAliasError(null);
+        return true;
+      }
 
-    switch (countryCode) {
-      case 'PE':
-        if (value.length !== 20) {
-          setAccountNumberError(tWithdrawal('accountNumberInvalidLength'));
-          return false;
-        }
-        break;
-      case 'AR':
-        if (value.length !== 22) {
-          setAccountNumberError(tWithdrawal('accountNumberInvalidLengthAr'));
-          return false;
-        }
-        break;
-      case 'MX':
-        if (value.length !== 18) {
-          setAccountNumberError(tWithdrawal('accountNumberInvalidLengthMx'));
-          return false;
-        }
-        break;
-      default:
-        if (value.length < 8) {
-          setAccountNumberError(tWithdrawal('accountNumberTooShort'));
-          return false;
-        }
-        break;
-    }
+      if (value.length < 6 || value.length > 22) {
+        setAccountAliasError(tWithdrawal('accountAliasTooShort'));
+        return false;
+      }
 
-    setAccountNumberError(null);
-    return true;
-  }, [countryCode, tWithdrawal]);
-
-  const validateAccountAlias = useCallback((value: string) => {
-    // Alias is optional for some countries
-    if (countryCode === 'CO' || !value) {
       setAccountAliasError(null);
       return true;
-    }
+    },
+    [countryCode, tWithdrawal]
+  );
 
-    if (value.length < 6 || value.length > 22) {
-      setAccountAliasError(tWithdrawal('accountAliasTooShort'));
-      return false;
-    }
+  const validateRoutingNumber = useCallback(
+    (value: string) => {
+      if (countryCode !== 'US' || !value) {
+        setRoutingNumberError(null);
+        return true;
+      }
 
-    setAccountAliasError(null);
-    return true;
-  }, [countryCode, tWithdrawal]);
+      if (value.length < 8) {
+        setRoutingNumberError(tWithdrawal('routingNumberTooShort'));
+        return false;
+      }
 
-  const validateRoutingNumber = useCallback((value: string) => {
-    if (countryCode !== 'US' || !value) {
       setRoutingNumberError(null);
       return true;
-    }
+    },
+    [countryCode, tWithdrawal]
+  );
 
-    if (value.length < 8) {
-      setRoutingNumberError(tWithdrawal('routingNumberTooShort'));
-      return false;
-    }
+  const handleAccountNumberChange = useCallback(
+    (value: string) => {
+      setAccountNumber(value);
+      validateAccountNumber(value);
+    },
+    [validateAccountNumber]
+  );
 
-    setRoutingNumberError(null);
-    return true;
-  }, [countryCode, tWithdrawal]);
+  const handleAccountAliasChange = useCallback(
+    (value: string) => {
+      setAccountAlias(value);
+      validateAccountAlias(value);
+    },
+    [validateAccountAlias]
+  );
 
-  const handleAccountNumberChange = useCallback((value: string) => {
-    setAccountNumber(value);
-    validateAccountNumber(value);
-  }, [validateAccountNumber]);
-
-  const handleAccountAliasChange = useCallback((value: string) => {
-    setAccountAlias(value);
-    validateAccountAlias(value);
-  }, [validateAccountAlias]);
-
-  const handleRoutingNumberChange = useCallback((value: string) => {
-    setRoutingNumber(value);
-    validateRoutingNumber(value);
-  }, [validateRoutingNumber]);
+  const handleRoutingNumberChange = useCallback(
+    (value: string) => {
+      setRoutingNumber(value);
+      validateRoutingNumber(value);
+    },
+    [validateRoutingNumber]
+  );
 
   const canAddBankAccount = useCallback(() => {
     const hasValidAccountNumber = accountNumber && !accountNumberError;
     const hasValidAlias = countryCode === 'CO' || !accountAliasError;
     const hasValidRouting = countryCode !== 'US' || (routingNumber && !routingNumberError);
-    
+
     return hasValidAccountNumber && hasValidAlias && hasValidRouting;
   }, [accountNumber, accountNumberError, accountAliasError, routingNumberError, countryCode, routingNumber]);
 
@@ -144,25 +163,19 @@ export default function AddBankAccountScreen() {
         bank_code: institutionCode,
         provider: 'koywe',
         bank_account_type: accountType,
-        routing_number: routingNumber || undefined
+        routing_number: routingNumber || undefined,
+        partner_id: process.env.EXPO_PUBLIC_PARTNER_ID || ''
       });
 
-      Alert.alert(
-        tWithdrawal('addBankAccount'),
-        tWithdrawal('bankAccountAddedSuccessfully'),
-        [
-          {
-            text: 'OK',
-            onPress: () => router.back()
-          }
-        ]
-      );
+      Alert.alert(tWithdrawal('addBankAccount'), tWithdrawal('bankAccountAddedSuccessfully'), [
+        {
+          text: 'OK',
+          onPress: () => router.back()
+        }
+      ]);
     } catch (error: any) {
       console.error('Failed to add bank account:', error);
-      Alert.alert(
-        tWithdrawal('error'),
-        error.message || tWithdrawal('failedToAddBankAccount')
-      );
+      Alert.alert(tWithdrawal('error'), error.message || tWithdrawal('failedToAddBankAccount'));
     }
   };
 
@@ -182,7 +195,7 @@ export default function AddBankAccountScreen() {
       <SafeAreaView className="flex-1 bg-transparent">
         <View className="flex-1">
           <PrimaryAppBar title={tWithdrawal('addBankAccountTitle')} />
-          
+
           <SafeAreaScrollView contentContainerClassName="gap-y-4 px-7 pt-4" className="flex-1">
             {/* Selected Institution */}
             {institutionName && (
@@ -197,56 +210,54 @@ export default function AddBankAccountScreen() {
                 >
                   <BankIcon width={24} height={24} color={ComponentColors.primary[50]} />
                 </View>
-                <Text className="ml-3 flex-1 text-base font-medium text-primary-50">
-                  {institutionName}
-                </Text>
+                <Text className="ml-3 flex-1 text-base font-medium text-primary-50">{institutionName}</Text>
               </View>
             )}
 
             {/* Account Type Selector */}
             <View>
-              <Text className="mb-2 text-base font-medium text-primary-50">
-                {tWithdrawal('accountType')}
-              </Text>
+              <Text className="mb-2 text-base font-medium text-primary-50">{tWithdrawal('accountType')}</Text>
+
               <View className="flex-row gap-x-3">
+                {/* Checking */}
                 <Pressable
                   accessibilityRole="button"
                   onPress={() => setAccountType('checking')}
-                  className="flex-1 rounded-full px-4 py-3"
-                  style={{
-                    backgroundColor: accountType === 'checking' 
-                      ? ComponentColors.primary[50] 
-                      : ComponentColors.secondary.gray
-                  }}
+                  className={cx(
+                    'h-12 flex-1 items-center justify-center rounded-full border',
+                    accountType === 'checking'
+                      ? 'border-secondary-500 bg-secondary-500'
+                      : 'border-secondary-500 bg-transparent'
+                  )}
                 >
                   <Text
-                    className="text-center text-base font-medium"
-                    style={{
-                      color: accountType === 'checking' 
-                        ? ComponentColors.white 
-                        : ComponentColors.primary[50]
-                    }}
+                    className={cx(
+                      'text-center text-base font-medium',
+                      accountType === 'checking' ? 'text-neutral-900' : 'text-white'
+                    )}
+                    numberOfLines={1}
                   >
                     {tWithdrawal('checking')}
                   </Text>
                 </Pressable>
+
+                {/* Savings */}
                 <Pressable
                   accessibilityRole="button"
                   onPress={() => setAccountType('savings')}
-                  className="flex-1 rounded-full px-4 py-3"
-                  style={{
-                    backgroundColor: accountType === 'savings' 
-                      ? ComponentColors.primary[50] 
-                      : ComponentColors.secondary.gray
-                  }}
+                  className={cx(
+                    'h-12 flex-1 items-center justify-center rounded-full border',
+                    accountType === 'savings'
+                      ? 'border-secondary-500 bg-secondary-500'
+                      : 'border-secondary-500 bg-transparent'
+                  )}
                 >
                   <Text
-                    className="text-center text-base font-medium"
-                    style={{
-                      color: accountType === 'savings' 
-                        ? ComponentColors.white 
-                        : ComponentColors.primary[50]
-                    }}
+                    className={cx(
+                      'text-center text-base font-medium',
+                      accountType === 'savings' ? 'text-neutral-900' : 'text-white'
+                    )}
+                    numberOfLines={1}
                   >
                     {tWithdrawal('savings')}
                   </Text>
@@ -256,9 +267,7 @@ export default function AddBankAccountScreen() {
 
             {/* Account Number Input */}
             <View>
-              <Text className="mb-2 text-base font-medium text-primary-50">
-                {getAccountNumberLabel()}
-              </Text>
+              <Text className="mb-2 text-base font-medium text-primary-50">{getAccountNumberLabel()}</Text>
               <TextInput
                 className="rounded-full bg-secondary-gray px-4 py-3 text-base text-primary-50"
                 placeholder={tWithdrawal('accountNumberPlaceholder')}
@@ -324,11 +333,7 @@ export default function AddBankAccountScreen() {
               disabled={!canAddBankAccount() || addBankMutation.isPending}
               loading={addBankMutation.isPending}
             />
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => router.back()}
-              className="py-3"
-            >
+            <Pressable accessibilityRole="button" onPress={() => router.back()} className="py-3">
               <Text className="text-center text-base font-semibold text-primary-50">
                 {tWithdrawal('cancel')}
               </Text>
@@ -339,4 +344,3 @@ export default function AddBankAccountScreen() {
     </BackgroundWrapper>
   );
 }
-

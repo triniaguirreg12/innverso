@@ -4,10 +4,11 @@ import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import Button from '@/components/common/Button';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { ComponentColors } from '@/constants/Colors';
-import { PurchaseStatus } from '@/constants/purchase';
+import { DepositProvider } from '@/constants/deposit';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useAcceptDepositQuote } from '@/lib/api/deposit';
+import { useCountryCode } from '@/lib/store';
 import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -16,6 +17,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function DepositQuoteResultScreen() {
   const { t: tDeposit } = useTranslation(TRANSLATIONS_NAMESPACES.DEPOSIT);
+  const countryCode = useCountryCode();
   const {
     quoteId,
     originalAmount,
@@ -24,7 +26,9 @@ export default function DepositQuoteResultScreen() {
     targetCurrency,
     exchangeRate,
     fee,
-    expirationTime
+    expirationTime,
+    provider,
+    methodType
   } = useLocalSearchParams();
 
   const acceptQuote = useAcceptDepositQuote();
@@ -56,18 +60,45 @@ export default function DepositQuoteResultScreen() {
 
       console.log('[QUOTE_RESULT] Quote accepted, result:', JSON.stringify(result, null, 2));
 
-      if (result.action === 'redirect') {
-        console.log('[QUOTE_RESULT] Redirect action, URL:', result.redirect.url);
-        // Navigate to internal WebView for Koywe payment
+      // Handle Koywe provider (CL, PE, MX, AR)
+      if (provider === DepositProvider.KOYWE) {
+        if (result.action === 'redirect') {
+          // Chile: WebView payment flow
+          console.log('[QUOTE_RESULT] Koywe Chile WebView flow, URL:', result.redirect.url);
+          router.push({
+            pathname: Screens.DEPOSIT_KOYWE_WEBVIEW,
+            params: {
+              depositUrl: result.redirect.url
+            }
+          });
+        } else if (result.action === 'pay_with_bank') {
+          // Peru, Mexico, Argentina: Manual bank transfer
+          console.log('[QUOTE_RESULT] Koywe bank transfer flow for PE/MX/AR');
+          router.push({
+            pathname: Screens.DEPOSIT_RECEIPT,
+            params: {
+              bankDetails: JSON.stringify(result.bank_params),
+              sourceCurrency: sourceCurrency as string,
+              targetCurrency: targetCurrency as string
+            }
+          });
+        }
+      }
+      // Handle CFX provider (USA - Cash)
+      else if (provider === DepositProvider.CFX && result.action === 'pay_with_bank') {
+        console.log('[QUOTE_RESULT] CFX cash deposit flow');
         router.push({
-          pathname: Screens.DEPOSIT_KOYWE_WEBVIEW,
+          pathname: Screens.DEPOSIT_CASH_INSTRUCTIONS,
           params: {
-            depositUrl: result.redirect.url
+            bankDetails: JSON.stringify(result.bank_params),
+            sourceCurrency: sourceCurrency as string,
+            targetCurrency: targetCurrency as string
           }
         });
-      } else if (result.action === 'pay_with_bank') {
-        console.log('[QUOTE_RESULT] Pay with bank action:', result.bank_params);
-        // Navigate to receipt screen with bank details
+      }
+      // Handle Bridge provider (USA - Bank)
+      else if (provider === DepositProvider.BRIDGE && result.action === 'pay_with_bank') {
+        console.log('[QUOTE_RESULT] Bridge bank transfer flow');
         router.push({
           pathname: Screens.DEPOSIT_RECEIPT,
           params: {
@@ -95,10 +126,7 @@ export default function DepositQuoteResultScreen() {
         });
       }
 
-      Alert.alert(
-        'Error',
-        error.message || 'Failed to process deposit. Please try again.'
-      );
+      Alert.alert('Error', error.message || 'Failed to process deposit. Please try again.');
     }
   };
 
