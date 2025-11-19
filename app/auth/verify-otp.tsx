@@ -8,6 +8,7 @@ import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useVerifyOtp } from '@/lib/api/auth/useLogin';
 import { useUser } from '@/lib/api/auth/useUser';
+import { useBalance } from '@/lib/api/balance';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -23,6 +24,7 @@ export default function OtpScreen() {
   const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
   const { mutateAsync: verifyOtp, isPending } = useVerifyOtp();
   const { refetch: refetchUser } = useUser({ enabled: false });
+  const { refetch: refetchBalance } = useBalance(undefined, false);
   const [otpValue, setOtpValue] = useState('');
   const [otpError, setOtpError] = useState<string | undefined>();
 
@@ -54,6 +56,11 @@ export default function OtpScreen() {
 
       if (response.success) {
         await refetchUser();
+        
+        if (!isRegister) {
+          await refetchBalance();
+        }
+        
         await new Promise(resolve => setTimeout(resolve, 100));
         router.replace({
           pathname: isRegister ? Screens.AUTH_ONBOARDING_ENTER_EMAIL : Screens.DASHBOARD,
@@ -65,7 +72,7 @@ export default function OtpScreen() {
     } catch (error) {
       setOtpError(tCommon('invalidOtp'));
     }
-  }, [otpValue, verifyOtp, refetchUser, tCommon]);
+  }, [otpValue, verifyOtp, refetchUser, refetchBalance, isRegister, tCommon]);
 
   const isButtonDisabled = isPending || otpValue.length !== 6;
 

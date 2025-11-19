@@ -9,10 +9,9 @@ import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useAcceptDepositQuote } from '@/lib/api/deposit';
 import { router, useLocalSearchParams } from 'expo-router';
-import * as WebBrowser from 'expo-web-browser';
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Alert, Linking, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function DepositQuoteResultScreen() {
@@ -29,28 +28,6 @@ export default function DepositQuoteResultScreen() {
   } = useLocalSearchParams();
 
   const acceptQuote = useAcceptDepositQuote();
-
-  // Listen for deep link when returning from Koywe
-  useEffect(() => {
-    const subscription = Linking.addEventListener('url', ({ url }) => {
-      if (url.includes('success=true')) {
-        // Payment completed successfully
-        router.replace({
-          pathname: Screens.PURCHASE_CONFIRMATIONS,
-          params: {
-            confirmationTitleText: tDeposit('depositConfirmationTitle'),
-            confirmationDescriptionText: tDeposit('depositConfirmationDescription', {
-              amount: formatCurrency(originalAmount as string, sourceCurrency as string),
-              currency: sourceCurrency
-            }),
-            status: PurchaseStatus.SUCCESS
-          }
-        });
-      }
-    });
-
-    return () => subscription.remove();
-  }, [originalAmount, sourceCurrency]);
 
   const formatCurrency = (value: string, currency: string) => {
     const numValue = parseFloat(value);
@@ -76,19 +53,13 @@ export default function DepositQuoteResultScreen() {
       const result = await acceptQuote.mutateAsync(parseInt(quoteId as string));
 
       if (result.action === 'redirect') {
-        // Open Koywe payment page in WebView
-        const browserResult = await WebBrowser.openBrowserAsync(result.redirect.url, {
-          dismissButtonStyle: 'close',
-          presentationStyle: WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET
+        // Navigate to internal WebView for Koywe payment
+        router.push({
+          pathname: Screens.DEPOSIT_KOYWE_WEBVIEW,
+          params: {
+            depositUrl: result.redirect.url
+          }
         });
-
-        // If user closes the browser without completing payment
-        if (browserResult.type === 'cancel') {
-          Alert.alert(
-            tDeposit('paymentCancelled') || 'Payment Cancelled',
-            tDeposit('paymentCancelledDescription') || 'You cancelled the payment process.'
-          );
-        }
       } else if (result.action === 'pay_with_bank') {
         // Handle bank transfer (show bank details)
         Alert.alert(

@@ -112,3 +112,13 @@ export interface UploadPaymentReceiptRequest {
   file: File | Blob;
 }
 
+// Deposit Method Option for UI
+export interface DepositMethodOption {
+  id: string;
+  provider: string;
+  methodType: string;
+  title: string;
+  description: string;
+  icon?: string;
+}
+
