@@ -10,7 +10,6 @@ import { dSizeX1_25 } from '@/constants/dimensions';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useCalculateWithdrawalFee, useGetAvailableBanks } from '@/lib/api/withdrawal';
-import { authActions, useCurrentBalance } from '@/lib/store';
 import {
   detectWithdrawalProvider,
   getCurrencyForCountry,
@@ -18,6 +17,7 @@ import {
   isKoyweWithdrawalSupported,
   validateWithdrawalAmount
 } from '@/lib/services/withdrawal';
+import { authActions, useCurrentBalance } from '@/lib/store';
 import { BankAccount, BankAccountType } from '@/lib/types/withdrawal';
 import { router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
@@ -32,11 +32,11 @@ export default function WithdrawalQuoteScreen() {
   const countryCode = authActions.getCountryCode() || 'CL';
   const currentBalance = useCurrentBalance();
 
-  const [selectedCurrency, setSelectedCurrency] = useState < WithdrawalCurrency > ('USD');
-  const [amount, setAmount] = useState < number > (0);
+  const [selectedCurrency, setSelectedCurrency] = useState<WithdrawalCurrency>('USD');
+  const [amount, setAmount] = useState<number>(0);
   const [showCurrencyPicker, setShowCurrencyPicker] = useState(false);
   const [showBankPicker, setShowBankPicker] = useState(false);
-  const [selectedBank, setSelectedBank] = useState < BankAccount | null > (null);
+  const [selectedBank, setSelectedBank] = useState<BankAccount | null>(null);
 
   // Fetch available banks
   const { data: banks, isLoading: loadingBanks } = useGetAvailableBanks();
@@ -87,9 +87,7 @@ export default function WithdrawalQuoteScreen() {
       return;
     }
 
-    const targetCurrency = selectedCurrency === 'USD'
-      ? getCurrencyForCountry(countryCode)
-      : 'USD';
+    const targetCurrency = selectedCurrency === 'USD' ? getCurrencyForCountry(countryCode) : 'USD';
 
     try {
       const result = await calculateFeeMutation.mutateAsync({
@@ -165,7 +163,11 @@ export default function WithdrawalQuoteScreen() {
                           ****{selectedBank?.bank_account_number.slice(-4)}
                         </Text>
                       </View>
-                      <DownArrowIcon width={dSizeX1_25} height={dSizeX1_25} color={ComponentColors.primary[50]} />
+                      <DownArrowIcon
+                        width={dSizeX1_25}
+                        height={dSizeX1_25}
+                        color={ComponentColors.primary[50]}
+                      />
                     </Pressable>
 
                     {showBankPicker && (
@@ -258,9 +260,7 @@ export default function WithdrawalQuoteScreen() {
                         className="rounded-xl px-4 py-3"
                         style={{
                           backgroundColor:
-                            selectedCurrency === currency
-                              ? ComponentColors.primary[50] + '20'
-                              : 'transparent'
+                            selectedCurrency === currency ? ComponentColors.primary[50] + '20' : 'transparent'
                         }}
                       >
                         <Text
@@ -282,7 +282,9 @@ export default function WithdrawalQuoteScreen() {
 
               {/* Amount Input */}
               <View>
-                <Text className="mb-2 text-base font-medium text-primary-50">{tWithdrawal('enterAmount')}</Text>
+                <Text className="mb-2 text-base font-medium text-primary-50">
+                  {tWithdrawal('enterAmount')}
+                </Text>
                 <View className="items-center">
                   <CurrencyInput
                     value={amount}
@@ -313,4 +315,3 @@ export default function WithdrawalQuoteScreen() {
     </BackgroundWrapper>
   );
 }
-

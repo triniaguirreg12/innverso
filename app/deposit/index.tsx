@@ -68,18 +68,14 @@ export default function DepositMethodsScreen() {
   }, [countryCode, tDeposit]);
 
   const handleDepositMethodPress = (methodOption: DepositMethodOption) => {
-    // Route to different flows based on provider
-    if (methodOption.provider === DepositProvider.KOYWE) {
-      // Navigate to quote screen (shows fee/exchange rate)
-      // After accepting quote, it will redirect to Koywe WebView
-      router.push(Screens.DEPOSIT_QUOTE);
-    } else if (methodOption.provider === DepositProvider.CFX) {
-      // TODO: Implement CFX cash deposit flow
-      router.push(Screens.DEPOSIT_QUOTE);
-    } else if (methodOption.provider === DepositProvider.BRIDGE) {
-      // TODO: Implement Bridge bank deposit flow
-      router.push(Screens.DEPOSIT_QUOTE);
-    }
+    // Navigate to quote screen with provider and method info
+    router.push({
+      pathname: Screens.DEPOSIT_QUOTE,
+      params: {
+        provider: methodOption.provider,
+        methodType: methodOption.methodType
+      }
+    });
   };
 
   // Show message if no deposit methods available for country
