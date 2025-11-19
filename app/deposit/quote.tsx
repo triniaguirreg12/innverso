@@ -14,7 +14,7 @@ import { useCreateDepositQuote } from '@/lib/api/deposit';
 import { getKoywePaymentMethod } from '@/lib/services/deposit';
 import { useCountryCode } from '@/lib/store';
 import { Currency } from '@/lib/types/deposit';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, Pressable, Text, View } from 'react-native';
@@ -23,8 +23,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 export default function DepositQuoteScreen() {
   const { t: tDeposit } = useTranslation(TRANSLATIONS_NAMESPACES.DEPOSIT);
   const countryCode = useCountryCode();
+  const { provider, methodType } = useLocalSearchParams<{ provider?: string; methodType?: string }>();
 
   // Get user's currency based on their country
+  console.log('DAVOLOG countryCode', countryCode);
   const userCurrency = useMemo(() => {
     if (!countryCode) return 'USD';
     return COUNTRY_CURRENCY_MAP[countryCode] || 'USD';
@@ -32,15 +34,13 @@ export default function DepositQuoteScreen() {
 
   // Only show user's currency and USD
   const availableCurrencies = useMemo(() => {
-    const currencies = AVAILABLE_CURRENCIES.filter(
-      c => c.code === 'USD' || c.code === userCurrency
-    );
+    const currencies = AVAILABLE_CURRENCIES.filter(c => c.code === 'USD' || c.code === userCurrency);
     // If user currency is USD, just show USD once
     return currencies.length === 1 ? currencies : currencies;
   }, [userCurrency]);
 
-  const [selectedCurrency, setSelectedCurrency] = useState < Currency > (userCurrency);
-  const [amount, setAmount] = useState < number > (0);
+  const [selectedCurrency, setSelectedCurrency] = useState<Currency>(userCurrency);
+  const [amount, setAmount] = useState<number>(0);
   const [showCurrencyPicker, setShowCurrencyPicker] = useState(false);
 
   const createQuote = useCreateDepositQuote();
@@ -91,15 +91,14 @@ export default function DepositQuoteScreen() {
           targetCurrency: 'USD',
           exchangeRate: quoteData.exchangeRate.toString(),
           fee: quoteData.fee.toString(),
-          expirationTime: quoteData.expirationTime.toString()
+          expirationTime: quoteData.expirationTime.toString(),
+          provider: provider || '',
+          methodType: methodType || ''
         }
       });
     } catch (error: any) {
       console.error('Failed to create quote:', error);
-      Alert.alert(
-        'Error',
-        error.message || 'Failed to create deposit quote. Please try again.'
-      );
+      Alert.alert('Error', error.message || 'Failed to create deposit quote. Please try again.');
     }
   };
 

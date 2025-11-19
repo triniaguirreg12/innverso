@@ -9,16 +9,14 @@ export const AVAILABLE_CURRENCIES: CurrencyOption[] = [
   { code: 'COP', name: 'Colombian Peso' }
 ];
 
-// Map country codes to their currencies
 export const COUNTRY_CURRENCY_MAP: Record<string, Currency> = {
-  'CL': 'CLP',  // Chile
-  'PE': 'PEN',  // Peru
-  'MX': 'MXN',  // Mexico
-  'AR': 'ARS',  // Argentina
-  'CO': 'COP',  // Colombia
-  'US': 'USD'   // USA
+  CL: 'CLP',
+  PE: 'PEN',
+  MX: 'MXN',
+  AR: 'ARS',
+  CO: 'COP',
+  US: 'USD'
 };
-
 export const EXCHANGE_RATE = 1000; // 1 USD = 1000 CLP
 
 // Deposit provider types

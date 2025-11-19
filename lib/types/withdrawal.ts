@@ -83,6 +83,7 @@ export interface AddBankAccountRequest {
   bank_account_type?: BankAccountType;
   routing_number?: string;
   currencySymbol?: string;
+  partner_id?: string;
 }
 
 // Delete Bank Account Request
@@ -100,4 +101,3 @@ export interface GetAvailableBanksResponse {
 export interface GetAvailableInstitutionsResponse {
   data: Institution[];
 }
-

@@ -1,6 +1,6 @@
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useTransactions } from '@/lib/api/transactions/useTransactions';
-import type { TransactionListItem } from '@/lib/types/transactions';
+import { transformTransactions } from '@/lib/utils/transactions';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 
@@ -10,7 +10,7 @@ export default function TransactionsContainer() {
   const { t: tDashboard } = useTranslation(TRANSLATIONS_NAMESPACES.DASHBOARD);
   const { data } = useTransactions();
 
-  const transactions = (data?.transactions ?? []) as TransactionListItem[];
+  const transactions = transformTransactions(data?.transactions ?? []);
 
   if (transactions.length === 0) return null;
 
