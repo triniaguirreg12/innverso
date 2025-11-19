@@ -20,8 +20,15 @@ export function useBalance(variables?: GetBalanceRequest, enabled: boolean = tru
     queryKey: ['/payment_gateway/balance', variables],
     queryFn: async () => {
       const data = await getBalance(variables);
+
+      // Update balance store with backend data
       if (data?.settled !== undefined) {
         balanceActions.updateCurrentBalance(data.settled);
+      }
+
+      // Update stocks balance if fixedBalance is provided
+      if (data?.fixedBalance !== undefined) {
+        balanceActions.updateStocksBalance(data.fixedBalance);
       }
 
       return data;

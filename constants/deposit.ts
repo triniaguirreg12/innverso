@@ -1,9 +1,23 @@
-import { CurrencyOption } from '@/lib/types/deposit';
+import { Currency, CurrencyOption } from '@/lib/types/deposit';
 
 export const AVAILABLE_CURRENCIES: CurrencyOption[] = [
   { code: 'USD', name: 'US Dollar' },
-  { code: 'CLP', name: 'Chilean Peso' }
+  { code: 'CLP', name: 'Chilean Peso' },
+  { code: 'PEN', name: 'Peruvian Sol' },
+  { code: 'MXN', name: 'Mexican Peso' },
+  { code: 'ARS', name: 'Argentine Peso' },
+  { code: 'COP', name: 'Colombian Peso' }
 ];
+
+// Map country codes to their currencies
+export const COUNTRY_CURRENCY_MAP: Record<string, Currency> = {
+  'CL': 'CLP',  // Chile
+  'PE': 'PEN',  // Peru
+  'MX': 'MXN',  // Mexico
+  'AR': 'ARS',  // Argentina
+  'CO': 'COP',  // Colombia
+  'US': 'USD'   // USA
+};
 
 export const EXCHANGE_RATE = 1000; // 1 USD = 1000 CLP
 

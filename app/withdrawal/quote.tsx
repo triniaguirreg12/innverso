@@ -32,11 +32,11 @@ export default function WithdrawalQuoteScreen() {
   const countryCode = authActions.getCountryCode() || 'CL';
   const currentBalance = useCurrentBalance();
 
-  const [selectedCurrency, setSelectedCurrency] = useState<WithdrawalCurrency>('USD');
-  const [amount, setAmount] = useState<number>(0);
+  const [selectedCurrency, setSelectedCurrency] = useState < WithdrawalCurrency > ('USD');
+  const [amount, setAmount] = useState < number > (0);
   const [showCurrencyPicker, setShowCurrencyPicker] = useState(false);
   const [showBankPicker, setShowBankPicker] = useState(false);
-  const [selectedBank, setSelectedBank] = useState<BankAccount | null>(null);
+  const [selectedBank, setSelectedBank] = useState < BankAccount | null > (null);
 
   // Fetch available banks
   const { data: banks, isLoading: loadingBanks } = useGetAvailableBanks();
@@ -87,8 +87,8 @@ export default function WithdrawalQuoteScreen() {
       return;
     }
 
-    const targetCurrency = selectedCurrency === 'USD' 
-      ? getCurrencyForCountry(countryCode) 
+    const targetCurrency = selectedCurrency === 'USD'
+      ? getCurrencyForCountry(countryCode)
       : 'USD';
 
     try {
@@ -206,11 +206,29 @@ export default function WithdrawalQuoteScreen() {
                         ))}
                       </View>
                     )}
+
+                    {/* Add Bank Account Button */}
+                    <Pressable
+                      accessibilityRole="button"
+                      onPress={() => router.push(Screens.WITHDRAWAL_SELECT_INSTITUTION)}
+                      className="mt-3"
+                    >
+                      <Text className="text-center text-base font-semibold text-primary-50">
+                        + {tWithdrawal('addBankAccount')}
+                      </Text>
+                    </Pressable>
                   </>
                 ) : (
-                  <Text className="text-sm font-normal text-primary-50/70">
-                    {tWithdrawal('noBankAccounts') || 'No bank accounts found. Please add one first.'}
-                  </Text>
+                  <View>
+                    <Text className="mb-3 text-sm font-normal text-primary-50/70">
+                      {tWithdrawal('noBankAccounts')}
+                    </Text>
+                    <Button
+                      title={tWithdrawal('addBankAccount')}
+                      onPress={() => router.push(Screens.WITHDRAWAL_SELECT_INSTITUTION)}
+                      intent="secondary"
+                    />
+                  </View>
                 )}
               </View>
 

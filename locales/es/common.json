@@ -35,5 +35,9 @@
   "logout": "Cerrar Sesión",
   "logoutConfirmation": "¿Estás seguro que deseas cerrar sesión?",
   "cancel": "Cancelar",
-  "retry": "Reintentar"
+  "retry": "Reintentar",
+  "success": "Éxito",
+  "copiedToClipboard": "copiado al portapapeles",
+  "processing": "Procesando...",
+  "goToDashboard": "Ir al inicio"
 }

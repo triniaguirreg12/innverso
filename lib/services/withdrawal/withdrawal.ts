@@ -8,6 +8,8 @@ import {
   CalculateWithdrawalFeeResponse,
   DeleteBankAccountRequest,
   GetAvailableBanksResponse,
+  GetAvailableInstitutionsResponse,
+  Institution,
   SetWithdrawalRequest,
   SetWithdrawalResponse
 } from '@/lib/types/withdrawal';
@@ -123,5 +125,29 @@ export const deleteBankAccount = async (
   }
 
   throw new Error(response.problem || 'Failed to delete bank account');
+};
+
+/**
+ * Get available institutions for bank account creation
+ * GET /payment_gateway/banks/available
+ */
+export const getAvailableInstitutions = async (
+  countryCode?: string,
+  name?: string
+): Promise<Institution[]> => {
+  const params: any = {};
+  if (countryCode) params.countryCode = countryCode;
+  if (name) params.name = name;
+
+  const response = await api.get<GetAvailableInstitutionsResponse>(
+    `/payment_gateway/banks/available`,
+    params
+  );
+
+  if (response.ok && response.data) {
+    return response.data.data;
+  }
+
+  throw new Error(response.problem || 'Failed to fetch available institutions');
 };
 

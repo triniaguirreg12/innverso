@@ -4,6 +4,14 @@ export type BankAccountType = 'checking' | 'savings';
 
 export type FundsTransferType = 'wire' | 'cash';
 
+// Institution/Bank Information
+export interface Institution {
+  bankCode: string;
+  name: string;
+  institutionName: string;
+  transferCode: string;
+}
+
 // Bank Account Types
 export interface BankAccount {
   id: number;
@@ -86,5 +94,10 @@ export interface DeleteBankAccountRequest {
 // Get Available Banks Response
 export interface GetAvailableBanksResponse {
   data: BankAccount[];
+}
+
+// Get Available Institutions Response
+export interface GetAvailableInstitutionsResponse {
+  data: Institution[];
 }
 

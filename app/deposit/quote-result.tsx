@@ -49,10 +49,15 @@ export default function DepositQuoteResultScreen() {
       return;
     }
 
+    console.log('[QUOTE_RESULT] Starting quote acceptance, quoteId:', quoteId);
+
     try {
       const result = await acceptQuote.mutateAsync(parseInt(quoteId as string));
 
+      console.log('[QUOTE_RESULT] Quote accepted, result:', JSON.stringify(result, null, 2));
+
       if (result.action === 'redirect') {
+        console.log('[QUOTE_RESULT] Redirect action, URL:', result.redirect.url);
         // Navigate to internal WebView for Koywe payment
         router.push({
           pathname: Screens.DEPOSIT_KOYWE_WEBVIEW,
@@ -61,15 +66,39 @@ export default function DepositQuoteResultScreen() {
           }
         });
       } else if (result.action === 'pay_with_bank') {
-        // Handle bank transfer (show bank details)
-        Alert.alert(
-          'Bank Transfer',
-          `Bank: ${result.bank_params.bank.details.name}\nAccount: ${result.bank_params.bank.accountNumber}`
-        );
+        console.log('[QUOTE_RESULT] Pay with bank action:', result.bank_params);
+        // Navigate to receipt screen with bank details
+        router.push({
+          pathname: Screens.DEPOSIT_RECEIPT,
+          params: {
+            bankDetails: JSON.stringify(result.bank_params),
+            sourceCurrency: sourceCurrency as string,
+            targetCurrency: targetCurrency as string
+          }
+        });
       }
     } catch (error: any) {
-      console.error('Failed to accept quote:', error);
-      Alert.alert('Error', error.message || 'Failed to process deposit. Please try again.');
+      console.error('[QUOTE_RESULT] Error accepting quote:', {
+        message: error.message,
+        name: error.name,
+        stack: error.stack,
+        fullError: JSON.stringify(error, Object.getOwnPropertyNames(error))
+      });
+
+      // Try to get more details from the mutation error
+      if (acceptQuote.error) {
+        console.error('[QUOTE_RESULT] Mutation error details:', {
+          status: acceptQuote.error.status,
+          problem: acceptQuote.error.problem,
+          data: acceptQuote.error.data,
+          originalError: acceptQuote.error.originalError
+        });
+      }
+
+      Alert.alert(
+        'Error',
+        error.message || 'Failed to process deposit. Please try again.'
+      );
     }
   };
 
