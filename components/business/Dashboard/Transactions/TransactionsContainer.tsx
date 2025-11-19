@@ -10,14 +10,20 @@ export default function TransactionsContainer() {
   const { t: tDashboard } = useTranslation(TRANSLATIONS_NAMESPACES.DASHBOARD);
   const { data } = useTransactions();
 
+  const transactions = (data?.transactions ?? []) as TransactionListItem[];
+
+  if (transactions.length === 0) return null;
+
   return (
     <View className="rounded-3xl border border-white bg-black">
       <View className="px-5 py-4">
         <Text className="text-lg font-semibold text-white">{tDashboard('transactions')}</Text>
       </View>
+
       <View className="h-px w-full bg-separator" />
+
       <View className="px-5 py-2">
-        {(data?.data ?? []).map((transaction: TransactionListItem, i: number) => (
+        {transactions.map((transaction, i) => (
           <TransactionItem transaction={transaction} key={i} />
         ))}
       </View>

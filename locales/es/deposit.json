@@ -4,6 +4,12 @@
   "selectMethodDescription": "Elige cómo deseas depositar fondos en tu cuenta",
   "bankDeposit": "Depósito bancario",
   "bankDepositDescription": "Deposita fondos desde tu cuenta bancaria",
+  "bankDepositKoyweDescription": "Deposita mediante transferencia bancaria con Koywe",
+  "bankDepositBridgeDescription": "Deposita mediante transferencia bancaria con Bridge",
+  "cashDeposit": "Depósito en efectivo",
+  "cashDepositCfxDescription": "Deposita efectivo en puntos autorizados CFX",
+  "noDepositMethodsAvailable": "No hay métodos de depósito disponibles",
+  "noDepositMethodsAvailableDescription": "Los métodos de depósito no están disponibles para tu país en este momento. Por favor, contacta a soporte.",
   "quoteTitle": "Cotización de depósito",
   "selectCurrency": "Selecciona la moneda",
   "enterAmount": "Ingresa el monto",
@@ -13,6 +19,8 @@
   "youReceive": "Recibirás",
   "exchangeRate": "Tasa de cambio",
   "addMoney": "Agregar dinero",
-  "depositConfirmationDescription": "Recibirás {{amount}} {{currency}} en tu cuenta",
-  "depositConfirmationTitle": "Depósito confirmado"
+  "depositConfirmationDescription": "Tu depósito se procesará pronto y recibirás los fondos en tu cuenta",
+  "depositConfirmationTitle": "Depósito confirmado",
+  "depositFailedTitle": "Depósito fallido",
+  "depositFailedDescription": "No se pudo completar el depósito. Por favor intenta nuevamente."
 }

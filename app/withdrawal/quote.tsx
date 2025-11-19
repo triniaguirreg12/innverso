@@ -6,56 +6,132 @@ import Button from '@/components/common/Button';
 import { CurrencyInput } from '@/components/common/CurrencyInput';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { ComponentColors } from '@/constants/Colors';
-import { AVAILABLE_CURRENCIES, EXCHANGE_RATE } from '@/constants/deposit';
 import { dSizeX1_25 } from '@/constants/dimensions';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { Currency } from '@/lib/types/deposit';
+import { useCalculateWithdrawalFee, useGetAvailableBanks } from '@/lib/api/withdrawal';
+import { authActions, useCurrentBalance } from '@/lib/store';
+import {
+  detectWithdrawalProvider,
+  getCurrencyForCountry,
+  getSupportedWithdrawalCurrencies,
+  isKoyweWithdrawalSupported,
+  validateWithdrawalAmount
+} from '@/lib/services/withdrawal';
+import { BankAccount, BankAccountType } from '@/lib/types/withdrawal';
 import { router } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+type WithdrawalCurrency = 'USD' | 'CLP' | 'COP' | 'PEN' | 'ARS';
 
 export default function WithdrawalQuoteScreen() {
   const { t: tWithdrawal } = useTranslation(TRANSLATIONS_NAMESPACES.WITHDRAWAL);
-  const [selectedCurrency, setSelectedCurrency] = useState<Currency>('USD');
+  const countryCode = authActions.getCountryCode() || 'CL';
+  const currentBalance = useCurrentBalance();
+
+  const [selectedCurrency, setSelectedCurrency] = useState<WithdrawalCurrency>('USD');
   const [amount, setAmount] = useState<number>(0);
   const [showCurrencyPicker, setShowCurrencyPicker] = useState(false);
+  const [showBankPicker, setShowBankPicker] = useState(false);
+  const [selectedBank, setSelectedBank] = useState<BankAccount | null>(null);
 
-  const handleCurrencySelect = (currency: Currency) => {
+  // Fetch available banks
+  const { data: banks, isLoading: loadingBanks } = useGetAvailableBanks();
+  const calculateFeeMutation = useCalculateWithdrawalFee();
+
+  // Get supported currencies for the user's country
+  const supportedCurrencies = getSupportedWithdrawalCurrencies(countryCode);
+
+  useEffect(() => {
+    // Auto-select first bank if available
+    if (banks && banks.length > 0 && !selectedBank) {
+      setSelectedBank(banks[0]);
+    }
+  }, [banks]);
+
+  const handleCurrencySelect = (currency: WithdrawalCurrency) => {
     setSelectedCurrency(currency);
     setShowCurrencyPicker(false);
     setAmount(0); // Reset amount when currency changes
   };
 
-  const calculateQuote = () => {
-    if (amount <= 0) return;
-
-    let convertedAmount = amount;
-    const convertedCurrency = getConvertedCurrency();
-
-    if (selectedCurrency === 'USD') {
-      // Converting USD to CLP
-      convertedAmount = amount * EXCHANGE_RATE;
-    } else {
-      // Converting CLP to USD
-      convertedAmount = amount / EXCHANGE_RATE;
-    }
-
-    router.push({
-      pathname: Screens.WITHDRAWAL_QUOTE_RESULT,
-      params: {
-        originalAmount: amount.toString(),
-        convertedAmount: convertedAmount.toString(),
-        selectedCurrency,
-        convertedCurrency
-      }
-    });
+  const handleBankSelect = (bank: BankAccount) => {
+    setSelectedBank(bank);
+    setShowBankPicker(false);
   };
 
-  const getConvertedCurrency = (): Currency => {
-    return selectedCurrency === 'USD' ? 'CLP' : 'USD';
+  const calculateQuote = async () => {
+    if (amount <= 0) {
+      Alert.alert(tWithdrawal('error'), tWithdrawal('enterValidAmount'));
+      return;
+    }
+
+    if (!selectedBank) {
+      Alert.alert(tWithdrawal('error'), tWithdrawal('selectBankAccount'));
+      return;
+    }
+
+    // Validate amount
+    const validation = validateWithdrawalAmount(amount, countryCode, selectedCurrency);
+    if (!validation.isValid) {
+      Alert.alert(tWithdrawal('error'), validation.error);
+      return;
+    }
+
+    // Check balance
+    if (selectedCurrency === 'USD' && amount > currentBalance) {
+      Alert.alert(tWithdrawal('error'), tWithdrawal('insufficientBalance'));
+      return;
+    }
+
+    const targetCurrency = selectedCurrency === 'USD' 
+      ? getCurrencyForCountry(countryCode) 
+      : 'USD';
+
+    try {
+      const result = await calculateFeeMutation.mutateAsync({
+        sourceAmount: selectedCurrency === 'USD' ? amount : undefined,
+        targetAmount: selectedCurrency !== 'USD' ? amount : undefined,
+        sourceCurrency: selectedCurrency === 'USD' ? 'USD' : targetCurrency,
+        targetCurrency: selectedCurrency === 'USD' ? targetCurrency : 'USD',
+        funds_transfer_type: 'wire',
+        bank_account_id: selectedBank.id,
+        bank_account_type: (selectedBank.bank_account_type || 'checking') as BankAccountType
+      });
+
+      // Navigate to result screen with the quote data
+      router.push({
+        pathname: Screens.WITHDRAWAL_QUOTE_RESULT,
+        params: {
+          amount_usd: result.amount_usd.toString(),
+          amount_local: result.amount.toString(),
+          fee: result.fee.toString(),
+          rate: result.rate.toString(),
+          selectedCurrency,
+          targetCurrency,
+          bankId: selectedBank.id.toString(),
+          bankName: selectedBank.bank_account_name,
+          bankAccountType: selectedBank.bank_account_type,
+          quoteInfo: JSON.stringify(result.quoteInfo)
+        }
+      });
+    } catch (error) {
+      Alert.alert(tWithdrawal('error'), tWithdrawal('failedToCalculateFee'));
+    }
+  };
+
+  const getCurrencyName = (code: WithdrawalCurrency): string => {
+    const names: Record<WithdrawalCurrency, string> = {
+      USD: 'US Dollar',
+      CLP: 'Chilean Peso',
+      COP: 'Colombian Peso',
+      PEN: 'Peruvian Sol',
+      ARS: 'Argentine Peso'
+    };
+    return names[code];
   };
 
   return (
@@ -65,6 +141,79 @@ export default function WithdrawalQuoteScreen() {
           <PrimaryAppBar title={tWithdrawal('quoteTitle')} />
           <SafeAreaScrollView contentContainerClassName="gap-y-5" className="flex-1 flex-col px-7 pt-4">
             <View className="space-y-6">
+              {/* Bank Account Selector */}
+              <View>
+                <Text className="mb-2 text-base font-medium text-primary-50">
+                  {tWithdrawal('selectBankAccount') || 'Select Bank Account'}
+                </Text>
+                {loadingBanks ? (
+                  <View className="flex-row items-center justify-center rounded-full bg-secondary-gray px-4 py-4">
+                    <ActivityIndicator size="small" color={ComponentColors.primary[50]} />
+                  </View>
+                ) : banks && banks.length > 0 ? (
+                  <>
+                    <Pressable
+                      accessibilityRole="button"
+                      onPress={() => setShowBankPicker(!showBankPicker)}
+                      className="flex-row items-center justify-between rounded-full bg-secondary-gray px-4 py-4"
+                    >
+                      <View className="flex-1">
+                        <Text className="text-base font-normal text-primary-50">
+                          {selectedBank?.bank_account_alias || selectedBank?.bank_account_name}
+                        </Text>
+                        <Text className="text-sm font-normal text-primary-50/50">
+                          ****{selectedBank?.bank_account_number.slice(-4)}
+                        </Text>
+                      </View>
+                      <DownArrowIcon width={dSizeX1_25} height={dSizeX1_25} color={ComponentColors.primary[50]} />
+                    </Pressable>
+
+                    {showBankPicker && (
+                      <View className="mt-2 space-y-2 rounded-2xl bg-secondary-gray p-2">
+                        {banks.map(bank => (
+                          <Pressable
+                            key={bank.id}
+                            accessibilityRole="button"
+                            onPress={() => handleBankSelect(bank)}
+                            className="rounded-xl px-4 py-3"
+                            style={{
+                              backgroundColor:
+                                selectedBank?.id === bank.id
+                                  ? ComponentColors.primary[50] + '20'
+                                  : 'transparent'
+                            }}
+                          >
+                            <Text
+                              className="text-base font-normal"
+                              style={{
+                                color:
+                                  selectedBank?.id === bank.id
+                                    ? ComponentColors.primary[50]
+                                    : ComponentColors.primary[50] + 'CC'
+                              }}
+                            >
+                              {bank.bank_account_alias || bank.bank_account_name}
+                            </Text>
+                            <Text
+                              className="text-sm font-normal"
+                              style={{
+                                color: ComponentColors.primary[50] + '80'
+                              }}
+                            >
+                              ****{bank.bank_account_number.slice(-4)}
+                            </Text>
+                          </Pressable>
+                        ))}
+                      </View>
+                    )}
+                  </>
+                ) : (
+                  <Text className="text-sm font-normal text-primary-50/70">
+                    {tWithdrawal('noBankAccounts') || 'No bank accounts found. Please add one first.'}
+                  </Text>
+                )}
+              </View>
+
               {/* Currency Selector */}
               <View>
                 <Text className="mb-2 text-base font-medium text-primary-50">
@@ -76,22 +225,22 @@ export default function WithdrawalQuoteScreen() {
                   className="flex-row items-center justify-between rounded-full bg-secondary-gray px-4 py-4"
                 >
                   <Text className="text-base font-normal text-primary-50">
-                    {AVAILABLE_CURRENCIES.find(c => c.code === selectedCurrency)?.name} ({selectedCurrency})
+                    {getCurrencyName(selectedCurrency)} ({selectedCurrency})
                   </Text>
                   <DownArrowIcon width={dSizeX1_25} height={dSizeX1_25} color={ComponentColors.primary[50]} />
                 </Pressable>
 
                 {showCurrencyPicker && (
                   <View className="mt-2 space-y-2 rounded-2xl bg-secondary-gray p-2">
-                    {AVAILABLE_CURRENCIES.map(currency => (
+                    {supportedCurrencies.map(currency => (
                       <Pressable
-                        key={currency.code}
+                        key={currency}
                         accessibilityRole="button"
-                        onPress={() => handleCurrencySelect(currency.code)}
+                        onPress={() => handleCurrencySelect(currency)}
                         className="rounded-xl px-4 py-3"
                         style={{
                           backgroundColor:
-                            selectedCurrency === currency.code
+                            selectedCurrency === currency
                               ? ComponentColors.primary[50] + '20'
                               : 'transparent'
                         }}
@@ -100,12 +249,12 @@ export default function WithdrawalQuoteScreen() {
                           className="text-base font-normal"
                           style={{
                             color:
-                              selectedCurrency === currency.code
+                              selectedCurrency === currency
                                 ? ComponentColors.primary[50]
                                 : ComponentColors.primary[50] + 'CC'
                           }}
                         >
-                          {currency.name} ({currency.code})
+                          {getCurrencyName(currency)} ({currency})
                         </Text>
                       </Pressable>
                     ))}
@@ -126,6 +275,9 @@ export default function WithdrawalQuoteScreen() {
                     decimalDigits={selectedCurrency === 'CLP' ? 0 : 2}
                   />
                 </View>
+                <Text className="mt-2 text-sm font-normal text-primary-50/50">
+                  {tWithdrawal('availableBalance') || 'Available'}: ${currentBalance.toFixed(2)} USD
+                </Text>
               </View>
             </View>
           </SafeAreaScrollView>
@@ -134,7 +286,8 @@ export default function WithdrawalQuoteScreen() {
               className="py-5"
               title={tWithdrawal('calculateQuote')}
               onPress={calculateQuote}
-              disabled={amount <= 0}
+              disabled={amount <= 0 || !selectedBank || calculateFeeMutation.isPending}
+              loading={calculateFeeMutation.isPending}
             />
           </View>
         </View>
