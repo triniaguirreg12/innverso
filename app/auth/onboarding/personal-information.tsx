@@ -6,6 +6,7 @@ import CountryPickerComponent from '@/components/common/CountryPicker';
 import { BaseInput } from '@/components/common/Input/BaseInput';
 import { ComponentColors } from '@/constants/Colors';
 import {
+  COUNTRIES_WITH_TAX_ID_PRELOADED,
   DOCUMENTATION_BY_COUNTRY,
   GENERIC_TAX_ID_REGEX,
   getTributaryInformation
@@ -77,6 +78,13 @@ export default function PersonalInformationScreen() {
 
       if (softUser.session.documentNumber) {
         setDocumentNumber(softUser.session.documentNumber);
+      }
+
+      if (
+        COUNTRIES_WITH_TAX_ID_PRELOADED.includes(softUser.session.country || '') &&
+        softUser.session.documentNumber
+      ) {
+        setTaxIdNumber(softUser.session.documentNumber);
       }
 
       if (softUser.session.label) {
@@ -192,6 +200,11 @@ export default function PersonalInformationScreen() {
 
   const isDocumentPreFilled = Boolean(softUser?.session?.documentNumber && softUser?.session?.label);
   const isNamePreFilled = Boolean(softUser?.session?.firstName && softUser?.session?.lastName);
+  const shouldShowTaxIdInput = !COUNTRIES_WITH_TAX_ID_PRELOADED.includes(selectedCountry?.cca2 || '');
+  const isTaxIdPreFilled = Boolean(
+    COUNTRIES_WITH_TAX_ID_PRELOADED.includes(softUser?.session?.country || '') &&
+      softUser?.session?.documentNumber
+  );
 
   const PersonalInformationSkeleton = () => (
     <View className="flex-1 px-5 pb-10 pt-4">
@@ -359,22 +372,24 @@ export default function PersonalInformationScreen() {
                     )}
                   </View>
                 </View>
-
                 <View>
                   <Text className="mb-2 text-sm text-gray-400">{getTaxIdLabel()}</Text>
-                  <BaseInput
-                    className="py-2"
-                    hint={getTaxIdLabel()}
-                    value={taxIdNumber}
-                    onChangeText={text => {
-                      setTaxIdNumber(text);
-                      if (triggerValidations) {
-                        setTaxIdNumberError('');
-                      }
-                    }}
-                    roundedSize="lg"
-                    maxLength={30}
-                  />
+                  <View style={{ opacity: isTaxIdPreFilled ? 0.6 : 1 }}>
+                    <BaseInput
+                      enabled={!isTaxIdPreFilled}
+                      className="py-2"
+                      hint={getTaxIdLabel()}
+                      value={taxIdNumber}
+                      onChangeText={text => {
+                        setTaxIdNumber(text);
+                        if (triggerValidations) {
+                          setTaxIdNumberError('');
+                        }
+                      }}
+                      roundedSize="lg"
+                      maxLength={30}
+                    />
+                  </View>
                   {triggerValidations && taxIdNumberError && (
                     <Text className="mt-1 text-sm text-red-500">{taxIdNumberError}</Text>
                   )}

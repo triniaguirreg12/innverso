@@ -8,9 +8,9 @@ interface DocumentationConfig {
 export const DOCUMENTATION_BY_COUNTRY: Record<string, DocumentationConfig> = {
   AR: {
     idType: 'DNI',
-    idRegex: '^\\d{7,8}$',
-    tributaryId: 'CUIT',
-    tributaryRegex: '^\\d{11}$'
+    idRegex: '^(?:\\d{7,8}|\\d{1,2}\\.\\d{3}\\.\\d{3})$',
+    tributaryId: 'Numero de Identificacion Fiscal',
+    tributaryRegex: '^(?:\\d{7,8}|\\d{1,2}\\.\\d{3}\\.\\d{3})$'
   },
   BR: {
     idType: 'CPF',
@@ -87,3 +87,5 @@ export function getTributaryInformation(countryCode: string): {
     tributaryRegex: config?.tributaryRegex || GENERIC_TAX_ID_REGEX
   };
 }
+
+export const COUNTRIES_WITH_TAX_ID_PRELOADED = ['AR'];
