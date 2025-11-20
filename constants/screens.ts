@@ -22,6 +22,8 @@ export const Screens = {
   CRYPTO_DEPOSIT_QUOTE_RESULT: '/market/crypto/deposit/quote-result',
   CRYPTO_DEPOSIT_WEBVIEW: '/market/crypto/deposit/webview',
   CRYPTO_DEPOSIT_RECEIPT: '/market/crypto/deposit/receipt',
+  CRYPTO_WITHDRAWAL_QUOTE: '/market/crypto/withdrawal/quote',
+  CRYPTO_WITHDRAWAL_QUOTE_RESULT: '/market/crypto/withdrawal/quote-result',
   AUTH_INDEX: '/',
   AUTH_LOGIN: '/auth/login',
   AUTH_VERIFY_OTP: '/auth/verify-otp',

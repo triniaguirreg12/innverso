@@ -108,3 +108,21 @@ export interface GetCryptoBalancesResponse {
   balances: CryptoBalance[];
 }
 
+export interface CreateCryptoWithdrawalQuoteRequest {
+  sourceCurrency: string;
+  targetCurrency: string;
+  sourceAmount?: number;
+  targetAmount?: number;
+}
+
+export interface CryptoWithdrawalQuoteResponse {
+  quoteId: string;
+  koyweFee: number;
+  networkFee: number;
+  amountIn: number;
+  amountOut: number;
+  exchangeRate: number;
+  validUntil: string;
+  paymentMethodId?: string;
+}
+

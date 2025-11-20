@@ -8,6 +8,8 @@ import { TAB_BAR_HEIGHT } from '@/constants/dimensions';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useCryptoBalances } from '@/lib/api/crypto';
 import { CryptoBalance } from '@/lib/types/crypto';
+import { RelativePathString } from 'expo-router';
+import { router } from 'expo-router';
 import { Toast } from 'toastify-react-native';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -25,7 +27,14 @@ export default function SellCryptoScreen() {
       return;
     }
 
-    console.log(crypto.name);
+    router.push({
+      pathname: Screens.CRYPTO_WITHDRAWAL_QUOTE as RelativePathString,
+      params: {
+        symbol: crypto.symbol,
+        name: crypto.name,
+        decimals: crypto.decimals.toString()
+      }
+    });
   };
 
   return (

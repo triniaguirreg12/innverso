@@ -4,9 +4,11 @@ import { authActions } from '@/lib/store';
 import {
   AcceptCryptoDepositRequest,
   CreateCryptoDepositQuoteRequest,
+  CreateCryptoWithdrawalQuoteRequest,
   CryptoDepositBankResponse,
   CryptoDepositQuoteResponse,
   CryptoDepositUrlResponse,
+  CryptoWithdrawalQuoteResponse,
   GetAvailableCryptosResponse,
   GetCryptoBalancesResponse
 } from '@/lib/types/crypto';
@@ -101,4 +103,24 @@ export const getCryptoBalances = async (): Promise<GetCryptoBalancesResponse> =>
   }
 
   throw new Error(response.problem || 'Failed to get crypto balances');
+};
+
+export const createCryptoWithdrawalQuote = async (
+  data: CreateCryptoWithdrawalQuoteRequest
+): Promise<CryptoWithdrawalQuoteResponse> => {
+  const response = await api.post<CryptoWithdrawalQuoteResponse, CreateCryptoWithdrawalQuoteRequest>(
+    '/crypto/withdrawal/quote',
+    data
+  );
+
+  const requestId = response.headers?.[REQUEST_ID_HEADER];
+  if (requestId) {
+    authActions.setRequestId(requestId);
+  }
+
+  if (response.ok && response.data) {
+    return response.data;
+  }
+
+  throw new Error(response.problem || 'Failed to create crypto withdrawal quote');
 };
