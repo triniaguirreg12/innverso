@@ -17,6 +17,8 @@ export const Screens = {
   BUY_CRYPTO_ACTIONS: '/market/crypto/buy-crypto-tokens',
   BUY_CRYPTO_TOKENS_CONFIRMATION: '/market/crypto/buy-crypto-tokens-confirmation',
   BUY_CRYPTO_AVAILABLE: '/market/crypto/buy',
+  CRYPTO_DEPOSIT_QUOTE: '/market/crypto/deposit/quote',
+  CRYPTO_DEPOSIT_QUOTE_RESULT: '/market/crypto/deposit/quote-result',
   AUTH_INDEX: '/',
   AUTH_LOGIN: '/auth/login',
   AUTH_VERIFY_OTP: '/auth/verify-otp',

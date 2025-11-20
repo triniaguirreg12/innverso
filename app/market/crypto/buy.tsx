@@ -3,10 +3,13 @@ import CryptoListItem from '@/components/business/Market/CryptoListItem';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
+import { Screens } from '@/constants/screens';
 import { TAB_BAR_HEIGHT } from '@/constants/dimensions';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useAvailableCryptos } from '@/lib/api/crypto';
 import { AvailableCrypto } from '@/lib/types/crypto';
+import { RelativePathString } from 'expo-router';
+import { router } from 'expo-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Text, View } from 'react-native';
@@ -18,7 +21,14 @@ export default function BuyCryptoScreen() {
   const { data, isLoading } = useAvailableCryptos();
 
   const handleCryptoPress = (crypto: AvailableCrypto) => {
-    console.log(crypto.name);
+    router.push({
+      pathname: Screens.CRYPTO_DEPOSIT_QUOTE as RelativePathString,
+      params: {
+        symbol: crypto.symbol,
+        name: crypto.name,
+        id: crypto.id.toString()
+      }
+    });
   };
 
   return (
