@@ -1,24 +1,29 @@
 import background from '@/assets/images/background-2.png';
+import DownArrowIcon from '@/assets/svg/down-arrow.svg';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import Button from '@/components/common/Button';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { ComponentColors } from '@/constants/Colors';
 import { COUNTRY_CURRENCY_MAP } from '@/constants/deposit';
+import { dSizeX1_25 } from '@/constants/dimensions';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { useGetAvailableBanks } from '@/lib/api/withdrawal';
 import { useCreateCryptoWithdrawalQuote, useCryptoBalances } from '@/lib/api/crypto';
 import { useCountryCode } from '@/lib/store';
+import { BankAccount } from '@/lib/types/withdrawal';
 import { RelativePathString } from 'expo-router';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Alert, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function CryptoWithdrawalQuoteScreen() {
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
   const { t: tDeposit } = useTranslation(TRANSLATIONS_NAMESPACES.DEPOSIT);
+  const { t: tWithdrawal } = useTranslation(TRANSLATIONS_NAMESPACES.WITHDRAWAL);
   const countryCode = useCountryCode();
   const { symbol, name, decimals } = useLocalSearchParams<{ symbol?: string; name?: string; decimals?: string }>();
 
@@ -58,8 +63,11 @@ export default function CryptoWithdrawalQuoteScreen() {
 
   const [amount, setAmount] = useState<number>(0);
   const [displayValue, setDisplayValue] = useState<string>('');
+  const [selectedBank, setSelectedBank] = useState<BankAccount | null>(null);
+  const [showBankPicker, setShowBankPicker] = useState<boolean>(false);
   const textInputRef = useRef<TextInput>(null);
 
+  const { data: banks, isLoading: loadingBanks } = useGetAvailableBanks();
   const createQuote = useCreateCryptoWithdrawalQuote();
 
   const formatDisplayValue = useCallback(
@@ -113,6 +121,17 @@ export default function CryptoWithdrawalQuoteScreen() {
       setDisplayValue(formatDisplayValue(amount));
     }
   }, [amount, formatDisplayValue]);
+
+  useEffect(() => {
+    if (banks && banks.length > 0 && !selectedBank) {
+      setSelectedBank(banks[0]);
+    }
+  }, [banks, selectedBank]);
+
+  const handleBankSelect = (bank: BankAccount) => {
+    setSelectedBank(bank);
+    setShowBankPicker(false);
+  };
 
   const calculateQuote = async () => {
     if (amount <= 0) return;
@@ -172,6 +191,99 @@ export default function CryptoWithdrawalQuoteScreen() {
             )}
 
             <View className="space-y-6">
+              <View>
+                <Text className="mb-2 text-base font-medium text-primary-50">
+                  {tWithdrawal('selectBankAccount') || 'Select Bank Account'}
+                </Text>
+                {loadingBanks ? (
+                  <View className="flex-row items-center justify-center rounded-full bg-secondary-gray px-4 py-4">
+                    <ActivityIndicator size="small" color={ComponentColors.primary[50]} />
+                  </View>
+                ) : banks && banks.length > 0 ? (
+                  <>
+                    <Pressable
+                      accessibilityRole="button"
+                      onPress={() => setShowBankPicker(!showBankPicker)}
+                      className="flex-row items-center justify-between rounded-full bg-secondary-gray px-4 py-4"
+                    >
+                      <View className="flex-1">
+                        <Text className="text-base font-normal text-primary-50">
+                          {selectedBank?.bank_account_alias || selectedBank?.bank_account_name}
+                        </Text>
+                        <Text className="text-sm font-normal text-primary-50/50">
+                          ****{selectedBank?.bank_account_number.slice(-4)}
+                        </Text>
+                      </View>
+                      <DownArrowIcon
+                        width={dSizeX1_25}
+                        height={dSizeX1_25}
+                        color={ComponentColors.primary[50]}
+                      />
+                    </Pressable>
+
+                    {showBankPicker && (
+                      <View className="mt-2 space-y-2 rounded-2xl bg-secondary-gray p-2">
+                        {banks.map(bank => (
+                          <Pressable
+                            key={bank.id}
+                            accessibilityRole="button"
+                            onPress={() => handleBankSelect(bank)}
+                            className="rounded-xl px-4 py-3"
+                            style={{
+                              backgroundColor:
+                                selectedBank?.id === bank.id
+                                  ? ComponentColors.primary[50] + '20'
+                                  : 'transparent'
+                            }}
+                          >
+                            <Text
+                              className="text-base font-normal"
+                              style={{
+                                color:
+                                  selectedBank?.id === bank.id
+                                    ? ComponentColors.primary[50]
+                                    : ComponentColors.primary[50] + 'CC'
+                              }}
+                            >
+                              {bank.bank_account_alias || bank.bank_account_name}
+                            </Text>
+                            <Text
+                              className="text-sm font-normal"
+                              style={{
+                                color: ComponentColors.primary[50] + '80'
+                              }}
+                            >
+                              ****{bank.bank_account_number.slice(-4)}
+                            </Text>
+                          </Pressable>
+                        ))}
+                      </View>
+                    )}
+
+                    <Pressable
+                      accessibilityRole="button"
+                      onPress={() => router.push(Screens.WITHDRAWAL_SELECT_INSTITUTION)}
+                      className="mt-3"
+                    >
+                      <Text className="text-center text-base font-semibold text-primary-50">
+                        + {tWithdrawal('addBankAccount')}
+                      </Text>
+                    </Pressable>
+                  </>
+                ) : (
+                  <View>
+                    <Text className="mb-3 text-sm font-normal text-primary-50/70">
+                      {tWithdrawal('noBankAccounts')}
+                    </Text>
+                    <Button
+                      title={tWithdrawal('addBankAccount')}
+                      onPress={() => router.push(Screens.WITHDRAWAL_SELECT_INSTITUTION)}
+                      intent="secondary"
+                    />
+                  </View>
+                )}
+              </View>
+
               <View>
                 <Text className="mb-2 text-base font-medium text-primary-50">{tDeposit('enterAmount')}</Text>
                 <View className="items-center">
