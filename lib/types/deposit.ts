@@ -88,7 +88,7 @@ export interface TransferDetails {
     currency: string;
     rate: number;
   };
-  orderId?: string;
+  order_id?: string;
   memo?: string;
 }
 
@@ -121,4 +121,3 @@ export interface DepositMethodOption {
   description: string;
   icon?: string;
 }
-

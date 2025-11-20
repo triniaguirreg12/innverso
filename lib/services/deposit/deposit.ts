@@ -14,9 +14,7 @@ import { ApiResponse } from 'apisauce';
  * POST /deposit/quote
  */
 export const createDepositQuote = async (data: CreateDepositQuoteRequest): Promise<DepositQuoteResponse> => {
-  console.log('DAVOLOG createDepositQuote data', data);
   const response = await api.post<DepositQuoteResponse, CreateDepositQuoteRequest>(`/deposit/quote`, data);
-  console.log('DAVOLOG createDepositQuote response', response);
   const requestId = response.headers?.[REQUEST_ID_HEADER];
   if (requestId) {
     authActions.setRequestId(requestId);

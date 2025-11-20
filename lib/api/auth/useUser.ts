@@ -11,12 +11,12 @@ export const useUser = createQuery<UserResponse, void, ApiErrorResponse<UserResp
   fetcher: async () => {
     const response = await getUser();
     const data = handleServerResponse(response);
-    
+
     // Save countryCode to Zustand store when user data is fetched
     if (data?.country_code) {
       authActions.setCountryCode(data.country_code);
     }
-    
+
     return data;
   },
   retry: (failureCount, error: any) => {

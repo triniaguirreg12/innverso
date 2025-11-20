@@ -137,8 +137,8 @@ export default function DepositReceiptScreen() {
       Alert.alert(tCommon('error'), tDeposit('pleaseAttachReceipt'));
       return;
     }
-
-    if (!bankParams.info.orderId) {
+    console.log('DAVOLOG bankParams', bankParams.info.order_id);
+    if (!bankParams.info.order_id) {
       Alert.alert(tCommon('error'), 'Order ID not found');
       return;
     }
@@ -152,7 +152,7 @@ export default function DepositReceiptScreen() {
       } as any;
 
       await uploadReceipt.mutateAsync({
-        orderId: bankParams.info.orderId,
+        orderId: bankParams.info.order_id,
         file
       });
 
@@ -198,7 +198,7 @@ export default function DepositReceiptScreen() {
         <View className="flex-1">
           <PrimaryAppBar title={tDeposit('addMoney')} />
           <SafeAreaScrollView className="flex-1 px-5 pt-4">
-            <View className="space-y-6">
+            <View className="flex flex-col gap-y-6">
               {/* Title */}
               <View className="mt-8">
                 <Text className="text-center text-xl font-semibold text-white">

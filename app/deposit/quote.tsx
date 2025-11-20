@@ -25,8 +25,6 @@ export default function DepositQuoteScreen() {
   const countryCode = useCountryCode();
   const { provider, methodType } = useLocalSearchParams<{ provider?: string; methodType?: string }>();
 
-  // Get user's currency based on their country
-  console.log('DAVOLOG countryCode', countryCode);
   const userCurrency = useMemo(() => {
     if (!countryCode) return 'USD';
     return COUNTRY_CURRENCY_MAP[countryCode] || 'USD';

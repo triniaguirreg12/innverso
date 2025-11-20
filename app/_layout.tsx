@@ -3,21 +3,21 @@ import { AuthLoadingSkeleton } from '@/components/common/AuthLoadingSkeleton';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import { SplashVideo } from '@/components/common/SplashVideo';
 import { ComponentColors } from '@/constants/Colors';
+import { useUser } from '@/lib/api/auth/useUser';
 import '@/lib/i18n';
+import { authActions, useAuthStore, useIsAuthenticated } from '@/lib/store';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
 import * as NavigationBar from 'expo-navigation-bar';
 import { Stack } from 'expo-router';
+import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
 import ToastProvider from 'toastify-react-native';
 
 import '../global.css';
-import { useUser } from '@/lib/api/auth/useUser';
-import { authActions, useAuthStore, useIsAuthenticated } from '@/lib/store';
-import { router } from 'expo-router';
 
 export { ErrorBoundary } from 'expo-router';
 
@@ -69,7 +69,7 @@ function RootLayoutContent() {
   const isSignedIn = useIsAuthenticated();
   const [isHydrated, setIsHydrated] = useState(false);
   const [hasNavigated, setHasNavigated] = useState(false);
-  
+
   // Wait for Zustand store to rehydrate from AsyncStorage
   useEffect(() => {
     const unsubscribe = useAuthStore.persist.onFinishHydration(() => {
@@ -117,7 +117,6 @@ function RootLayoutContent() {
 }
 
 function RootLayoutNav({ isSignedIn }: { isSignedIn: boolean }) {
-
   useEffect(() => {
     console.log('[LAYOUT] RootLayoutNav render, isSignedIn:', isSignedIn);
   }, [isSignedIn]);
@@ -145,7 +144,7 @@ function RootLayoutNav({ isSignedIn }: { isSignedIn: boolean }) {
             <Stack.Screen name="auth/onboarding/verify-identity" />
             <Stack.Screen name="auth/onboarding/veriff-webview" />
             <Stack.Screen name="auth/onboarding/processing-verification" />
-            
+
             <Stack.Protected guard={isSignedIn}>
               <Stack.Screen name="(tabs)" />
               <Stack.Screen name="settings" />

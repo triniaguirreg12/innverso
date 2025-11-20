@@ -68,7 +68,9 @@ export default function DepositQuoteResultScreen() {
           router.push({
             pathname: Screens.DEPOSIT_KOYWE_WEBVIEW,
             params: {
-              depositUrl: result.redirect.url
+              depositUrl: result.redirect.url,
+              amount: originalAmount as string,
+              currency: sourceCurrency as string
             }
           });
         } else if (result.action === 'pay_with_bank') {
