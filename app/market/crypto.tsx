@@ -7,7 +7,10 @@ import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { ComponentColors } from '@/constants/Colors';
 import { TAB_BAR_HEIGHT } from '@/constants/dimensions';
+import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { RelativePathString } from 'expo-router';
+import { router } from 'expo-router';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -27,7 +30,7 @@ export default function CryptoScreen() {
         iconSize: 20,
         color: ComponentColors.secondary[500],
         onPress: () => {
-          console.log('Buy crypto selected');
+          router.push(Screens.BUY_CRYPTO_AVAILABLE as RelativePathString);
         }
       },
       {
