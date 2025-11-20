@@ -4,11 +4,14 @@ export {
   deleteBankAccount,
   getAvailableBanks,
   getAvailableInstitutions,
-  setWithdrawal
+  makeWithdrawal,
+  setWithdrawal,
+  startKadoWithdrawal
 } from './withdrawal';
 export {
   detectWithdrawalProvider,
   formatBankAccountNumber,
+  getApiStringAccountType,
   getBankAccountTypeDisplayName,
   getCurrencyForCountry,
   getMinimumWithdrawalAmount,
@@ -16,6 +19,10 @@ export {
   isBankAccountTypeRequired,
   isKoyweWithdrawalSupported,
   validateBankAccountNumber,
-  validateWithdrawalAmount
+  validateWithdrawalAmount,
+  validateWithdrawBridge,
+  validateWithdrawKado,
+  validateWithdrawKoywe,
+  validateWithdrawMovemoney
 } from './withdrawHelpers';
 

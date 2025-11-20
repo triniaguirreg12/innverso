@@ -10,8 +10,12 @@ import {
   GetAvailableBanksResponse,
   GetAvailableInstitutionsResponse,
   Institution,
+  MakeWithdrawalRequest,
+  MakeWithdrawalResponse,
   SetWithdrawalRequest,
-  SetWithdrawalResponse
+  SetWithdrawalResponse,
+  StartKadoWithdrawalRequest,
+  StartKadoWithdrawalResponse
 } from '@/lib/types/withdrawal';
 
 /**
@@ -21,21 +25,27 @@ import {
 export const calculateWithdrawalFee = async (
   data: CalculateWithdrawalFeeRequest
 ): Promise<CalculateWithdrawalFeeResponse> => {
-  const response = await api.post<CalculateWithdrawalFeeResponse, CalculateWithdrawalFeeRequest>(
-    `/withdrawal/calculate`,
-    data
-  );
+  try {
+    const response = await api.post<CalculateWithdrawalFeeResponse, CalculateWithdrawalFeeRequest>(
+      `/withdrawal/calculate`,
+      data
+    );
 
-  const requestId = response.headers?.[REQUEST_ID_HEADER];
-  if (requestId) {
-    authActions.setRequestId(requestId);
+    const requestId = response.headers?.[REQUEST_ID_HEADER];
+    if (requestId) {
+      authActions.setRequestId(requestId);
+    }
+
+    if (response.ok && response.data) {
+      return response.data;
+    }
+
+    console.error('[calculateWithdrawalFee] Error:', response.problem);
+    throw new Error(response.problem || 'Failed to calculate withdrawal fee');
+  } catch (error) {
+    console.error('[calculateWithdrawalFee] Error:', error);
+    throw error;
   }
-
-  if (response.ok && response.data) {
-    return response.data;
-  }
-
-  throw new Error(response.problem || 'Failed to calculate withdrawal fee');
 };
 
 /**
@@ -43,18 +53,47 @@ export const calculateWithdrawalFee = async (
  * POST /withdrawal/set
  */
 export const setWithdrawal = async (data: SetWithdrawalRequest): Promise<SetWithdrawalResponse> => {
-  const response = await api.post<SetWithdrawalResponse, SetWithdrawalRequest>(`/withdrawal/set`, data);
+  try {
+    const response = await api.post<SetWithdrawalResponse, any>(`/withdrawal/set`, data);
 
-  const requestId = response.headers?.[REQUEST_ID_HEADER];
-  if (requestId) {
-    authActions.setRequestId(requestId);
+    const requestId = response.headers?.[REQUEST_ID_HEADER];
+    if (requestId) {
+      authActions.setRequestId(requestId);
+    }
+
+    if (response.ok && response.data) {
+      return response.data;
+    }
+
+    console.error('[setWithdrawal] Error:', response.problem);
+    throw new Error(response.problem || 'Failed to execute withdrawal');
+  } catch (error) {
+    console.error('[setWithdrawal] Error:', error);
+    throw error;
   }
+};
 
-  if (response.ok && response.data) {
-    return response.data;
+/**
+ * Execute Movemoney withdrawal transaction
+ * POST /withdrawal/make
+ */
+export const makeWithdrawal = async (data: MakeWithdrawalRequest): Promise<MakeWithdrawalResponse> => {
+  try {
+    const response = await api.post<MakeWithdrawalResponse, MakeWithdrawalRequest>(`/withdrawal/make`, data);
+    console.log('DAVOLOG makeWithdrawal response', response.data);
+    const requestId = response.headers?.[REQUEST_ID_HEADER];
+    if (requestId) {
+      authActions.setRequestId(requestId);
+    }
+
+    if (response.ok && response.data) {
+      return response.data;
+    }
+
+    throw new Error(response.problem || 'Failed to execute Movemoney withdrawal');
+  } catch (error) {
+    throw error;
   }
-
-  throw new Error(response.problem || 'Failed to execute withdrawal');
 };
 
 /**
@@ -131,4 +170,34 @@ export const getAvailableInstitutions = async (
   }
 
   throw new Error(response.problem || 'Failed to fetch available institutions');
+};
+
+/**
+ * Start Kado withdrawal flow
+ * POST /withdrawal/kado/start
+ */
+export const startKadoWithdrawal = async (
+  data: StartKadoWithdrawalRequest
+): Promise<StartKadoWithdrawalResponse> => {
+  try {
+    const response = await api.post<StartKadoWithdrawalResponse, StartKadoWithdrawalRequest>(
+      `/withdrawal/kado/start`,
+      data
+    );
+
+    const requestId = response.headers?.[REQUEST_ID_HEADER];
+    if (requestId) {
+      authActions.setRequestId(requestId);
+    }
+
+    if (response.ok && response.data) {
+      return response.data;
+    }
+
+    console.error('[startKadoWithdrawal] Error:', response.problem);
+    throw new Error(response.problem || 'Failed to start Kado withdrawal');
+  } catch (error) {
+    console.error('[startKadoWithdrawal] Error:', error);
+    throw error;
+  }
 };

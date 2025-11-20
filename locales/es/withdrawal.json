@@ -49,5 +49,9 @@
   "routingNumberTooShort": "El número de ruta debe tener al menos 8 dígitos",
   "bankAccountAddedSuccessfully": "Cuenta bancaria agregada exitosamente",
   "failedToAddBankAccount": "No se pudo agregar la cuenta bancaria",
-  "invalidAccountNumber": "Número de cuenta inválido"
+  "invalidAccountNumber": "Número de cuenta inválido",
+  "bankAccount": "Cuenta bancaria",
+  "quoteExpiry": "Esta cotización es válida por 5 minutos",
+  "transactionFee": "Comisión de transacción",
+  "withdrawalFailed": "No se pudo procesar el retiro. Por favor intenta nuevamente."
 }
