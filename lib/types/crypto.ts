@@ -101,6 +101,7 @@ export interface CryptoBalance {
   createdAt: string;
   name: string;
   decimals: number;
+  logo: string;
 }
 
 export interface GetCryptoBalancesResponse {
