@@ -7,7 +7,8 @@ import {
   CryptoDepositBankResponse,
   CryptoDepositQuoteResponse,
   CryptoDepositUrlResponse,
-  GetAvailableCryptosResponse
+  GetAvailableCryptosResponse,
+  GetCryptoBalancesResponse
 } from '@/lib/types/crypto';
 
 export const getAvailableCryptos = async (): Promise<GetAvailableCryptosResponse> => {
@@ -85,4 +86,19 @@ export const acceptCryptoDepositWithBankAccount = async (
   }
 
   throw new Error(response.problem || 'Failed to accept crypto deposit with bank account');
+};
+
+export const getCryptoBalances = async (): Promise<GetCryptoBalancesResponse> => {
+  const response = await api.get<GetCryptoBalancesResponse>('/crypto/balances');
+
+  const requestId = response.headers?.[REQUEST_ID_HEADER];
+  if (requestId) {
+    authActions.setRequestId(requestId);
+  }
+
+  if (response.ok && response.data) {
+    return response.data;
+  }
+
+  throw new Error(response.problem || 'Failed to get crypto balances');
 };

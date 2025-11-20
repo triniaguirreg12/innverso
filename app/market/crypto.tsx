@@ -41,7 +41,7 @@ export default function CryptoScreen() {
         iconSize: 20,
         color: ComponentColors.secondary[500],
         onPress: () => {
-          console.log('Sell crypto selected');
+          router.push(Screens.SELL_CRYPTO_AVAILABLE as RelativePathString);
         }
       }
     ],

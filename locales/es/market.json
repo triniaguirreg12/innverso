@@ -67,6 +67,7 @@
   "buyCrypto": "Compra de Crypto",
   "buyCryptoDescription": "Compra criptomonedas de forma rápida y segura para diversificar tu portafolio.",
   "sellCryptoDescription": "Vende tus criptomonedas y convierte tus inversiones en efectivo cuando lo necesites.",
+  "insufficientBalance": "El balance no es suficiente para vender esta criptomoneda.",
   "buySymbol": "Compra de {{symbol}}",
   "equivalentQuantityTitle": "Cantidad equivalente",
   "equivalentQuantity": "{{equivalentQuantity}} {{symbol}}",

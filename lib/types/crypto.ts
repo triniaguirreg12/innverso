@@ -93,3 +93,17 @@ export interface CryptoDepositBankResponse {
   info: CryptoDepositBankInfo;
 }
 
+export interface CryptoBalance {
+  symbol: string;
+  balance: number;
+  transactionId: string;
+  type: string;
+  createdAt: string;
+  name: string;
+  decimals: number;
+}
+
+export interface GetCryptoBalancesResponse {
+  balances: CryptoBalance[];
+}
+
