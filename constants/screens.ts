@@ -33,9 +33,13 @@ export const Screens = {
   DEPOSIT_QUOTE: '/deposit/quote',
   DEPOSIT_QUOTE_RESULT: '/deposit/quote-result',
   DEPOSIT_KOYWE_WEBVIEW: '/deposit/koywe-webview',
+  DEPOSIT_RECEIPT: '/deposit/receipt',
+  DEPOSIT_CASH_INSTRUCTIONS: '/deposit/cash-instructions',
   WITHDRAWAL_METHODS: '/withdrawal',
   WITHDRAWAL_QUOTE: '/withdrawal/quote',
-  WITHDRAWAL_QUOTE_RESULT: '/withdrawal/quote-result'
+  WITHDRAWAL_QUOTE_RESULT: '/withdrawal/quote-result',
+  WITHDRAWAL_SELECT_INSTITUTION: '/withdrawal/select-institution',
+  WITHDRAWAL_ADD_BANK_ACCOUNT: '/withdrawal/add-bank-account'
 } as const satisfies Record<string, Href>;
 
 export const PROTECTED_ROUTES = [

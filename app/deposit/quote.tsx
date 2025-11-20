@@ -6,22 +6,40 @@ import Button from '@/components/common/Button';
 import { CurrencyInput } from '@/components/common/CurrencyInput';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { ComponentColors } from '@/constants/Colors';
-import { AVAILABLE_CURRENCIES } from '@/constants/deposit';
+import { AVAILABLE_CURRENCIES, COUNTRY_CURRENCY_MAP } from '@/constants/deposit';
 import { dSizeX1_25 } from '@/constants/dimensions';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useCreateDepositQuote } from '@/lib/api/deposit';
 import { getKoywePaymentMethod } from '@/lib/services/deposit';
+import { useCountryCode } from '@/lib/store';
 import { Currency } from '@/lib/types/deposit';
-import { router } from 'expo-router';
-import React, { useState } from 'react';
+import { router, useLocalSearchParams } from 'expo-router';
+import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function DepositQuoteScreen() {
   const { t: tDeposit } = useTranslation(TRANSLATIONS_NAMESPACES.DEPOSIT);
-  const [selectedCurrency, setSelectedCurrency] = useState<Currency>('CLP');
+  const countryCode = useCountryCode();
+  const { provider, methodType } = useLocalSearchParams<{ provider?: string; methodType?: string }>();
+
+  // Get user's currency based on their country
+  console.log('DAVOLOG countryCode', countryCode);
+  const userCurrency = useMemo(() => {
+    if (!countryCode) return 'USD';
+    return COUNTRY_CURRENCY_MAP[countryCode] || 'USD';
+  }, [countryCode]);
+
+  // Only show user's currency and USD
+  const availableCurrencies = useMemo(() => {
+    const currencies = AVAILABLE_CURRENCIES.filter(c => c.code === 'USD' || c.code === userCurrency);
+    // If user currency is USD, just show USD once
+    return currencies.length === 1 ? currencies : currencies;
+  }, [userCurrency]);
+
+  const [selectedCurrency, setSelectedCurrency] = useState<Currency>(userCurrency);
   const [amount, setAmount] = useState<number>(0);
   const [showCurrencyPicker, setShowCurrencyPicker] = useState(false);
 
@@ -37,12 +55,15 @@ export default function DepositQuoteScreen() {
     if (amount <= 0) return;
 
     try {
-      // Default to Chile for now - should come from user context/store
-      const countryCode = 'CL';
+      if (!countryCode) {
+        Alert.alert('Error', 'User country not found. Please try logging in again.');
+        return;
+      }
+
       const koyweMethod = getKoywePaymentMethod(countryCode);
 
       if (!koyweMethod) {
-        Alert.alert('Error', 'Deposit not supported for this country');
+        Alert.alert('Error', 'Deposit not supported for your country');
         return;
       }
 
@@ -70,15 +91,14 @@ export default function DepositQuoteScreen() {
           targetCurrency: 'USD',
           exchangeRate: quoteData.exchangeRate.toString(),
           fee: quoteData.fee.toString(),
-          expirationTime: quoteData.expirationTime.toString()
+          expirationTime: quoteData.expirationTime.toString(),
+          provider: provider || '',
+          methodType: methodType || ''
         }
       });
     } catch (error: any) {
       console.error('Failed to create quote:', error);
-      Alert.alert(
-        'Error',
-        error.message || 'Failed to create deposit quote. Please try again.'
-      );
+      Alert.alert('Error', error.message || 'Failed to create deposit quote. Please try again.');
     }
   };
 
@@ -105,9 +125,9 @@ export default function DepositQuoteScreen() {
                   <DownArrowIcon width={dSizeX1_25} height={dSizeX1_25} color={ComponentColors.primary[50]} />
                 </Pressable>
 
-                {showCurrencyPicker && (
+                {showCurrencyPicker && availableCurrencies.length > 1 && (
                   <View className="mt-2 space-y-2 rounded-2xl bg-secondary-gray p-2">
-                    {AVAILABLE_CURRENCIES.map(currency => (
+                    {availableCurrencies.map(currency => (
                       <Pressable
                         key={currency.code}
                         accessibilityRole="button"

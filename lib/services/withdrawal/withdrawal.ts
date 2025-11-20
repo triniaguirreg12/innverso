@@ -8,6 +8,8 @@ import {
   CalculateWithdrawalFeeResponse,
   DeleteBankAccountRequest,
   GetAvailableBanksResponse,
+  GetAvailableInstitutionsResponse,
+  Institution,
   SetWithdrawalRequest,
   SetWithdrawalResponse
 } from '@/lib/types/withdrawal';
@@ -41,10 +43,7 @@ export const calculateWithdrawalFee = async (
  * POST /withdrawal/set
  */
 export const setWithdrawal = async (data: SetWithdrawalRequest): Promise<SetWithdrawalResponse> => {
-  const response = await api.post<SetWithdrawalResponse, SetWithdrawalRequest>(
-    `/withdrawal/set`,
-    data
-  );
+  const response = await api.post<SetWithdrawalResponse, SetWithdrawalRequest>(`/withdrawal/set`, data);
 
   const requestId = response.headers?.[REQUEST_ID_HEADER];
   if (requestId) {
@@ -62,14 +61,9 @@ export const setWithdrawal = async (data: SetWithdrawalRequest): Promise<SetWith
  * Get available bank accounts
  * GET /payment_gateway/banks/account
  */
-export const getAvailableBanks = async (
-  currencySymbol?: string
-): Promise<BankAccount[]> => {
+export const getAvailableBanks = async (currencySymbol?: string): Promise<BankAccount[]> => {
   const params = currencySymbol ? { currencySymbol } : {};
-  const response = await api.get<GetAvailableBanksResponse>(
-    `/payment_gateway/banks/account`,
-    params
-  );
+  const response = await api.get<GetAvailableBanksResponse>(`/payment_gateway/banks/account`, params);
 
   if (response.ok && response.data) {
     return response.data.data;
@@ -83,11 +77,7 @@ export const getAvailableBanks = async (
  * POST /payment_gateway/banks/account
  */
 export const addBankAccount = async (data: AddBankAccountRequest): Promise<BankAccount> => {
-  const response = await api.post<BankAccount, AddBankAccountRequest>(
-    `/payment_gateway/banks/account`,
-    data
-  );
-
+  const response = await api.post<BankAccount, AddBankAccountRequest>(`/payment_gateway/banks/account`, data);
   const requestId = response.headers?.[REQUEST_ID_HEADER];
   if (requestId) {
     authActions.setRequestId(requestId);
@@ -104,14 +94,8 @@ export const addBankAccount = async (data: AddBankAccountRequest): Promise<BankA
  * Delete a bank account
  * DELETE /payment_gateway/banks/account
  */
-export const deleteBankAccount = async (
-  data: DeleteBankAccountRequest
-): Promise<boolean> => {
-  const response = await api.delete<{ success: boolean }>(
-    `/payment_gateway/banks/account`,
-    {},
-    { data }
-  );
+export const deleteBankAccount = async (data: DeleteBankAccountRequest): Promise<boolean> => {
+  const response = await api.delete<{ success: boolean }>(`/payment_gateway/banks/account`, {}, { data });
 
   const requestId = response.headers?.[REQUEST_ID_HEADER];
   if (requestId) {
@@ -125,3 +109,26 @@ export const deleteBankAccount = async (
   throw new Error(response.problem || 'Failed to delete bank account');
 };
 
+/**
+ * Get available institutions for bank account creation
+ * GET /payment_gateway/banks/available
+ */
+export const getAvailableInstitutions = async (
+  countryCode?: string,
+  name?: string
+): Promise<Institution[]> => {
+  const params: any = {};
+  if (countryCode) params.countryCode = countryCode;
+  if (name) params.name = name;
+
+  const response = await api.get<GetAvailableInstitutionsResponse>(
+    `/payment_gateway/banks/available`,
+    params
+  );
+
+  if (response.ok && response.data) {
+    return response.data.data;
+  }
+
+  throw new Error(response.problem || 'Failed to fetch available institutions');
+};

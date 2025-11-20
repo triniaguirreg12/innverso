@@ -14,7 +14,9 @@ import { ApiResponse } from 'apisauce';
  * POST /deposit/quote
  */
 export const createDepositQuote = async (data: CreateDepositQuoteRequest): Promise<DepositQuoteResponse> => {
+  console.log('DAVOLOG createDepositQuote data', data);
   const response = await api.post<DepositQuoteResponse, CreateDepositQuoteRequest>(`/deposit/quote`, data);
+  console.log('DAVOLOG createDepositQuote response', response);
   const requestId = response.headers?.[REQUEST_ID_HEADER];
   if (requestId) {
     authActions.setRequestId(requestId);
@@ -32,7 +34,16 @@ export const createDepositQuote = async (data: CreateDepositQuoteRequest): Promi
  * POST /deposit/quote/:quoteId/order
  */
 export const acceptDepositQuote = async (quoteId: number): Promise<AcceptQuoteResponse> => {
-  const response = await api.post<AcceptQuoteResponse>(`/deposit/quote/${quoteId}/order`); // este me tira 500 aun...
+  console.log('[DEPOSIT] Accepting quote:', quoteId);
+  const response = await api.post<AcceptQuoteResponse>(`/deposit/quote/${quoteId}/order`);
+
+  console.log('[DEPOSIT] Accept quote response:', {
+    ok: response.ok,
+    status: response.status,
+    problem: response.problem,
+    data: response.data,
+    originalError: response.originalError
+  });
 
   const requestId = response.headers?.[REQUEST_ID_HEADER];
   if (requestId) {
@@ -40,8 +51,17 @@ export const acceptDepositQuote = async (quoteId: number): Promise<AcceptQuoteRe
   }
 
   if (response.ok && response.data) {
+    console.log('[DEPOSIT] Quote accepted successfully:', response.data);
     return response.data;
   }
+
+  // Log full error details
+  console.error('[DEPOSIT] Accept quote failed:', {
+    status: response.status,
+    problem: response.problem,
+    data: response.data,
+    originalError: response.originalError
+  });
 
   throw new Error(response.problem || 'Failed to accept deposit quote');
 };

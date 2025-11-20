@@ -3,6 +3,7 @@ import {
   calculateWithdrawalFee,
   deleteBankAccount,
   getAvailableBanks,
+  getAvailableInstitutions,
   setWithdrawal
 } from '@/lib/services/withdrawal';
 import {
@@ -11,6 +12,7 @@ import {
   CalculateWithdrawalFeeRequest,
   CalculateWithdrawalFeeResponse,
   DeleteBankAccountRequest,
+  Institution,
   SetWithdrawalRequest,
   SetWithdrawalResponse
 } from '@/lib/types/withdrawal';
@@ -99,6 +101,19 @@ export function useDeleteBankAccount() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['availableBanks'] });
     }
+  });
+}
+
+/**
+ * Hook to get available institutions for bank account creation
+ * GET /payment_gateway/banks/available
+ */
+export function useGetAvailableInstitutions(countryCode?: string, name?: string) {
+  return useQuery<Institution[], ApiErrorResponse<Institution[]>>({
+    queryKey: ['availableInstitutions', countryCode, name],
+    queryFn: () => getAvailableInstitutions(countryCode, name),
+    staleTime: 1000 * 60 * 5, // 5 minutes
+    enabled: !!countryCode // Only fetch when countryCode is provided
   });
 }
 

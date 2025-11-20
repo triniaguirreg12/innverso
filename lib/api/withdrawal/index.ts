@@ -3,6 +3,7 @@ export {
   useCalculateWithdrawalFee,
   useDeleteBankAccount,
   useGetAvailableBanks,
+  useGetAvailableInstitutions,
   useSetWithdrawal
 } from './useWithdrawal';
 

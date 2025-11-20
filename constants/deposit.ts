@@ -1,10 +1,22 @@
-import { CurrencyOption } from '@/lib/types/deposit';
+import { Currency, CurrencyOption } from '@/lib/types/deposit';
 
 export const AVAILABLE_CURRENCIES: CurrencyOption[] = [
   { code: 'USD', name: 'US Dollar' },
-  { code: 'CLP', name: 'Chilean Peso' }
+  { code: 'CLP', name: 'Chilean Peso' },
+  { code: 'PEN', name: 'Peruvian Sol' },
+  { code: 'MXN', name: 'Mexican Peso' },
+  { code: 'ARS', name: 'Argentine Peso' },
+  { code: 'COP', name: 'Colombian Peso' }
 ];
 
+export const COUNTRY_CURRENCY_MAP: Record<string, Currency> = {
+  CL: 'CLP',
+  PE: 'PEN',
+  MX: 'MXN',
+  AR: 'ARS',
+  CO: 'COP',
+  US: 'USD'
+};
 export const EXCHANGE_RATE = 1000; // 1 USD = 1000 CLP
 
 // Deposit provider types
