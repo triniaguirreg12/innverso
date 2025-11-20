@@ -126,3 +126,19 @@ export interface CryptoWithdrawalQuoteResponse {
   paymentMethodId?: string;
 }
 
+export interface SetCryptoWithdrawalRequest {
+  quoteId: string;
+  koyweFee: number;
+  networkFee: number;
+  amountIn: number;
+  amountOut: number;
+  exchangeRate: number;
+  paymentMethodId?: string;
+  validUntil: string;
+  bankAccountId: number;
+  rate: number;
+}
+
+export interface SetCryptoWithdrawalResponse {
+  success: boolean;
+}

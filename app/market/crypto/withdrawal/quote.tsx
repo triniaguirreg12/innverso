@@ -153,6 +153,11 @@ export default function CryptoWithdrawalQuoteScreen() {
         sourceAmount: amount
       });
 
+      if (!selectedBank) {
+        Alert.alert('Error', 'Please select a bank account');
+        return;
+      }
+
       router.push({
         pathname: Screens.CRYPTO_WITHDRAWAL_QUOTE_RESULT as RelativePathString,
         params: {
@@ -167,7 +172,8 @@ export default function CryptoWithdrawalQuoteScreen() {
           koyweFee: quoteResponse.koyweFee.toString(),
           networkFee: quoteResponse.networkFee.toString(),
           validUntil: quoteResponse.validUntil,
-          paymentMethodId: quoteResponse.paymentMethodId || ''
+          paymentMethodId: quoteResponse.paymentMethodId || '',
+          bankAccountId: selectedBank.id.toString()
         }
       });
     } catch (error: any) {

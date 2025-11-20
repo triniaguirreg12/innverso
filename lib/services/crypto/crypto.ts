@@ -10,7 +10,9 @@ import {
   CryptoDepositUrlResponse,
   CryptoWithdrawalQuoteResponse,
   GetAvailableCryptosResponse,
-  GetCryptoBalancesResponse
+  GetCryptoBalancesResponse,
+  SetCryptoWithdrawalRequest,
+  SetCryptoWithdrawalResponse
 } from '@/lib/types/crypto';
 
 export const getAvailableCryptos = async (): Promise<GetAvailableCryptosResponse> => {
@@ -123,4 +125,24 @@ export const createCryptoWithdrawalQuote = async (
   }
 
   throw new Error(response.problem || 'Failed to create crypto withdrawal quote');
+};
+
+export const setCryptoWithdrawal = async (
+  data: SetCryptoWithdrawalRequest
+): Promise<SetCryptoWithdrawalResponse> => {
+  const response = await api.post<SetCryptoWithdrawalResponse, SetCryptoWithdrawalRequest>(
+    '/crypto/withdrawal/set',
+    data
+  );
+
+  const requestId = response.headers?.[REQUEST_ID_HEADER];
+  if (requestId) {
+    authActions.setRequestId(requestId);
+  }
+
+  if (response.ok && response.data) {
+    return response.data;
+  }
+
+  throw new Error(response.problem || 'Failed to set crypto withdrawal');
 };

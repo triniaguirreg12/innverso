@@ -7,3 +7,4 @@ export {
   useAcceptCryptoDepositWithUrl,
   useAcceptCryptoDepositWithBankAccount
 } from './useCryptoDepositAccept';
+export { useSetCryptoWithdrawal } from './useCryptoWithdrawalSet';

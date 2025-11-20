@@ -4,8 +4,10 @@ import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import Button from '@/components/common/Button';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { ComponentColors } from '@/constants/Colors';
+import { PurchaseStatus } from '@/constants/purchase';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { useSetCryptoWithdrawal } from '@/lib/api/crypto';
 import { RelativePathString } from 'expo-router';
 import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
@@ -44,6 +46,9 @@ const formatCurrency = (value: string, currency: string): string => {
 export default function CryptoWithdrawalQuoteResultScreen() {
   const { t: tDeposit } = useTranslation(TRANSLATIONS_NAMESPACES.DEPOSIT);
   const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
+  const { t: tWithdrawal } = useTranslation(TRANSLATIONS_NAMESPACES.WITHDRAWAL);
+  const setCryptoWithdrawalMutation = useSetCryptoWithdrawal();
+  
   const {
     quoteId,
     amountIn,
@@ -56,7 +61,8 @@ export default function CryptoWithdrawalQuoteResultScreen() {
     koyweFee,
     networkFee,
     validUntil,
-    paymentMethodId
+    paymentMethodId,
+    bankAccountId
   } = useLocalSearchParams<{
     quoteId?: string;
     amountIn?: string;
@@ -70,9 +76,10 @@ export default function CryptoWithdrawalQuoteResultScreen() {
     networkFee?: string;
     validUntil?: string;
     paymentMethodId?: string;
+    bankAccountId?: string;
   }>();
 
-  const isLoading = false;
+  const isLoading = setCryptoWithdrawalMutation.isPending;
 
   const handleConfirm = async () => {
     if (!quoteId || !amountIn || !amountOut || !exchangeRate || !sourceCurrency || !targetCurrency) {
@@ -80,12 +87,46 @@ export default function CryptoWithdrawalQuoteResultScreen() {
       return;
     }
 
-    if (!koyweFee || !networkFee || !validUntil || !paymentMethodId) {
+    if (!koyweFee || !networkFee || !validUntil || !bankAccountId) {
       Alert.alert(tCommon('error'), 'Missing required quote details');
       return;
     }
 
-    Alert.alert('Info', 'Withdrawal confirmation will be implemented in the next step.');
+    try {
+      await setCryptoWithdrawalMutation.mutateAsync({
+        quoteId,
+        koyweFee: parseFloat(koyweFee),
+        networkFee: parseFloat(networkFee),
+        amountIn: parseFloat(amountIn),
+        amountOut: parseFloat(amountOut),
+        exchangeRate: parseFloat(exchangeRate),
+        rate: parseFloat(exchangeRate),
+        validUntil,
+        bankAccountId: parseInt(bankAccountId, 10),
+        paymentMethodId: paymentMethodId || undefined
+      });
+
+      const formattedAmount = formatCurrency(amountOut, targetCurrency || 'USD');
+
+      router.push({
+        pathname: Screens.PURCHASE_CONFIRMATIONS,
+        params: {
+          confirmationTitleText: tWithdrawal('withdrawalConfirmationTitle') || 'Withdrawal Successful',
+          confirmationDescriptionText:
+            tWithdrawal('withdrawalConfirmationDescription', {
+              amount: formattedAmount,
+              currency: targetCurrency
+            }) || `Successfully withdrew ${formattedAmount} ${targetCurrency}`,
+          status: PurchaseStatus.SUCCESS
+        }
+      });
+    } catch (error: any) {
+      console.error('Failed to set crypto withdrawal:', error);
+      Alert.alert(
+        tCommon('error'),
+        error.message || tWithdrawal('withdrawalFailed') || 'Failed to process withdrawal. Please try again.'
+      );
+    }
   };
 
   return (
