@@ -7,6 +7,8 @@ interface InvestmentOptionItem {
   title: string;
   subtitle: string;
   Icon?: React.FC<any>;
+  iconSize?: number;
+  color?: string;
   onPress?: () => void;
 }
 
@@ -19,7 +21,7 @@ export function InvestmentOptions({ options }: InvestmentOptionsProps) {
     <View className="px-5 pt-4">
       {options.map((item, index) => (
         <View key={item.key} className={index === 0 ? '' : 'mt-3'}>
-          <BaseCard title={item.title} subtitle={item.subtitle} Icon={item.Icon} onPress={item.onPress} />
+          <BaseCard title={item.title} subtitle={item.subtitle} Icon={item.Icon} iconSize={item.iconSize} color={item.color} onPress={item.onPress} />
         </View>
       ))}
     </View>

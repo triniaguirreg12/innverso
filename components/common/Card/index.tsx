@@ -22,7 +22,7 @@ export function BaseCard({ title, subtitle, Icon, iconSize = 32, onPress, color 
       style={[{ backgroundColor: translucentShadowColor }, cardShadow]}
     >
       <View className="flex-row items-start gap-x-3">
-        <View className="h-10 w-10 items-center justify-center rounded-full">
+        <View className="h-10 w-10 items-center justify-center rounded-full border border-secondary-500 bg-white">
           {Icon ? <Icon height={iconSize} width={iconSize} color={color} /> : null}
         </View>
         <View className="flex-1">
