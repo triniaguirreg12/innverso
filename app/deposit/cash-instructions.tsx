@@ -28,9 +28,9 @@ export default function CashInstructionsScreen() {
 
   const bankParams: BankParams = useMemo(() => {
     if (typeof bankDetails === 'string') {
-      return JSON.parse(bankDetails);
+      return JSON.parse(bankDetails) as BankParams;
     }
-    return bankDetails as BankParams;
+    return bankDetails as unknown as BankParams;
   }, [bankDetails]);
 
   const formatCurrency = (value: number, currency: string) => {
@@ -71,7 +71,7 @@ export default function CashInstructionsScreen() {
       return;
     }
 
-    if (!bankParams.info.orderId) {
+    if (!bankParams.info.order_id) {
       Alert.alert(tCommon('error'), 'Order ID not found');
       return;
     }
@@ -85,7 +85,7 @@ export default function CashInstructionsScreen() {
       } as any;
 
       await uploadReceipt.mutateAsync({
-        orderId: bankParams.info.orderId,
+        orderId: bankParams.info.order_id,
         file
       });
 
@@ -190,6 +190,9 @@ export default function CashInstructionsScreen() {
                 <View className="space-y-3">
                   {bankParams.bank.details.name &&
                     renderCashDetail(tDeposit('location'), bankParams.bank.details.name)}
+
+                  {bankParams.bank.details.beneficiary_name &&
+                    renderCashDetail(tDeposit('beneficiaryName'), bankParams.bank.details.beneficiary_name)}
 
                   {bankParams.bank.details.address &&
                     renderCashDetail(tDeposit('address'), bankParams.bank.details.address)}

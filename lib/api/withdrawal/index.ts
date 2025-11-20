@@ -4,6 +4,8 @@ export {
   useDeleteBankAccount,
   useGetAvailableBanks,
   useGetAvailableInstitutions,
-  useSetWithdrawal
+  useMakeWithdrawal,
+  useSetWithdrawal,
+  useStartKadoWithdrawal
 } from './useWithdrawal';
 

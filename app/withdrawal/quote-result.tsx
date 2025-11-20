@@ -6,9 +6,21 @@ import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { PurchaseStatus } from '@/constants/purchase';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { useSetWithdrawal } from '@/lib/api/withdrawal';
-import { balanceActions } from '@/lib/store';
-import { BankAccountType, WithdrawalQuoteInfo } from '@/lib/types/withdrawal';
+import { useMakeWithdrawal, useSetWithdrawal, useStartKadoWithdrawal } from '@/lib/api/withdrawal';
+import {
+  validateWithdrawBridge,
+  validateWithdrawKado,
+  validateWithdrawKoywe,
+  validateWithdrawMovemoney
+} from '@/lib/services/withdrawal';
+import { authActions, balanceActions } from '@/lib/store';
+import {
+  BankAccountType,
+  MakeWithdrawalRequest,
+  SetWithdrawalRequest,
+  WithdrawalQuoteInfo,
+  WithdrawalTransferMethod
+} from '@/lib/types/withdrawal';
 import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -18,19 +30,25 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 export default function WithdrawalQuoteResultScreen() {
   const { t: tWithdrawal } = useTranslation(TRANSLATIONS_NAMESPACES.WITHDRAWAL);
   const params = useLocalSearchParams();
-  
+
   const amount_usd = parseFloat(params.amount_usd as string);
   const amount_local = parseFloat(params.amount_local as string);
   const fee = parseFloat(params.fee as string);
   const rate = parseFloat(params.rate as string);
+  const sourceCurrency = params.sourceCurrency as string;
   const selectedCurrency = params.selectedCurrency as string;
   const targetCurrency = params.targetCurrency as string;
   const bankId = parseInt(params.bankId as string);
   const bankName = params.bankName as string;
   const bankAccountType = params.bankAccountType as BankAccountType;
   const quoteInfo = JSON.parse(params.quoteInfo as string) as WithdrawalQuoteInfo;
+  const transferMethod = (params.transferMethod as WithdrawalTransferMethod) || 'bank-transfer';
+  const unsignedTransaction = params.unsignedTransaction as string | undefined;
 
+  const countryCode = authActions.getCountryCode() || 'CL';
   const setWithdrawalMutation = useSetWithdrawal();
+  const makeWithdrawalMutation = useMakeWithdrawal();
+  const startKadoWithdrawalMutation = useStartKadoWithdrawal();
 
   const formatCurrency = (value: number, currency: string) => {
     if (currency === 'CLP' || currency === 'COP' || currency === 'ARS') {
@@ -52,39 +70,165 @@ export default function WithdrawalQuoteResultScreen() {
   };
 
   const handleConfirm = async () => {
+    // Check validation results
+    const isKado = validateWithdrawKado(countryCode, transferMethod);
+    const isBridge = validateWithdrawBridge(countryCode, transferMethod);
+    const isMovemoney = validateWithdrawMovemoney(countryCode, transferMethod);
+    const isKoywe = validateWithdrawKoywe(countryCode, transferMethod);
+
     try {
-      await setWithdrawalMutation.mutateAsync({
-        amount: amount_usd,
-        funds_transfer_type: 'wire',
-        bank_account_id: bankId,
-        bank_account_type: bankAccountType,
-        rate: rate,
-        quoteInfo: quoteInfo
-      });
+      // Determine which withdrawal flow to use based on country and transfer method
+      if (isKado) {
+        // Kado flow: US + bank-transfer
+        const kadoRequest = {
+          amount: amount_usd,
+          currency: selectedCurrency,
+          type: 'bank-transfer'
+        };
 
-      // Update balance
-      balanceActions.subtractFromCurrentBalance(amount_usd);
+        const kadoResponse = await startKadoWithdrawalMutation.mutateAsync(kadoRequest);
 
-      const formattedAmount = formatCurrency(
-        selectedCurrency === 'USD' ? amount_usd : amount_local,
-        selectedCurrency
-      );
-
-      router.push({
-        pathname: Screens.PURCHASE_CONFIRMATIONS,
-        params: {
-          confirmationTitleText: tWithdrawal('withdrawalConfirmationTitle') || 'Withdrawal Successful',
-          confirmationDescriptionText: tWithdrawal('withdrawalConfirmationDescription', {
-            amount: formattedAmount,
-            currency: selectedCurrency
-          }) || `Successfully withdrew ${formattedAmount} ${selectedCurrency}`,
-          status: PurchaseStatus.SUCCESS
+        if (kadoResponse.url) {
+          router.push({
+            pathname: Screens.WITHDRAWAL_KADO_WEBVIEW,
+            params: {
+              kadoUrl: kadoResponse.url,
+              amount: amount_usd.toString(),
+              currency: selectedCurrency
+            }
+          });
+        } else {
+          throw new Error('Kado URL not received');
         }
-      });
+      } else if (isBridge) {
+        // Bridge flow: US + bridge
+        router.push({
+          pathname: Screens.WITHDRAWAL_BRIDGE_SUMMARY,
+          params: {
+            amount_usd: amount_usd.toString(),
+            amount_local: amount_local.toString(),
+            fee: fee.toString(),
+            rate: rate.toString(),
+            sourceCurrency,
+            selectedCurrency,
+            targetCurrency,
+            bankId: bankId.toString(),
+            bankName,
+            bankAccountType,
+            quoteInfo: JSON.stringify(quoteInfo)
+          }
+        });
+      } else if (isMovemoney) {
+        // Movemoney (MX) flow: Uses /withdrawal/make endpoint
+        if (!unsignedTransaction) {
+          throw new Error('Unsigned transaction is required for Movemoney withdrawals');
+        }
+
+        const withdrawalRequest: MakeWithdrawalRequest = {
+          amount: amount_usd,
+          funds_transfer_type: 'wire' as const,
+          bank_account_id: bankId,
+          bank_account_type: bankAccountType,
+          account_type: bankAccountType,
+          rate: rate,
+          quoteInfo: quoteInfo,
+          unsignedTransaction: unsignedTransaction,
+          sourceCurrency: sourceCurrency,
+          targetCurrency: targetCurrency
+        };
+
+        await makeWithdrawalMutation.mutateAsync(withdrawalRequest);
+        balanceActions.subtractFromCurrentBalance(amount_usd);
+
+        const formattedAmount = formatCurrency(
+          selectedCurrency === 'USD' ? amount_usd : amount_local,
+          selectedCurrency
+        );
+
+        router.push({
+          pathname: Screens.PURCHASE_CONFIRMATIONS,
+          params: {
+            confirmationTitleText: tWithdrawal('withdrawalConfirmationTitle') || 'Withdrawal Successful',
+            confirmationDescriptionText:
+              tWithdrawal('withdrawalConfirmationDescription', {
+                amount: formattedAmount,
+                currency: selectedCurrency
+              }) || `Successfully withdrew ${formattedAmount} ${selectedCurrency}`,
+            status: PurchaseStatus.SUCCESS
+          }
+        });
+      } else if (isKoywe) {
+        // Koywe (CL/CO/PE/AR) flow: Standard withdrawal using /withdrawal/set
+        const withdrawalRequest: SetWithdrawalRequest = {
+          amount: amount_usd,
+          funds_transfer_type: 'wire' as const,
+          bank_account_id: bankId,
+          bank_account_type: bankAccountType,
+          account_type: bankAccountType,
+          rate: rate,
+          quoteInfo: quoteInfo,
+          ...(unsignedTransaction && { unsignedTransaction })
+        };
+
+        await setWithdrawalMutation.mutateAsync(withdrawalRequest);
+        balanceActions.subtractFromCurrentBalance(amount_usd);
+
+        const formattedAmount = formatCurrency(
+          selectedCurrency === 'USD' ? amount_usd : amount_local,
+          selectedCurrency
+        );
+
+        router.push({
+          pathname: Screens.PURCHASE_CONFIRMATIONS,
+          params: {
+            confirmationTitleText: tWithdrawal('withdrawalConfirmationTitle') || 'Withdrawal Successful',
+            confirmationDescriptionText:
+              tWithdrawal('withdrawalConfirmationDescription', {
+                amount: formattedAmount,
+                currency: selectedCurrency
+              }) || `Successfully withdrew ${formattedAmount} ${selectedCurrency}`,
+            status: PurchaseStatus.SUCCESS
+          }
+        });
+      } else {
+        // Default flow: Standard withdrawal
+        const withdrawalRequest: SetWithdrawalRequest = {
+          amount: amount_usd,
+          funds_transfer_type: 'wire' as const,
+          bank_account_id: bankId,
+          bank_account_type: bankAccountType,
+          account_type: bankAccountType,
+          rate: rate,
+          quoteInfo: quoteInfo,
+          ...(unsignedTransaction && { unsignedTransaction })
+        };
+
+        await setWithdrawalMutation.mutateAsync(withdrawalRequest);
+        balanceActions.subtractFromCurrentBalance(amount_usd);
+
+        const formattedAmount = formatCurrency(
+          selectedCurrency === 'USD' ? amount_usd : amount_local,
+          selectedCurrency
+        );
+
+        router.push({
+          pathname: Screens.PURCHASE_CONFIRMATIONS,
+          params: {
+            confirmationTitleText: tWithdrawal('withdrawalConfirmationTitle') || 'Withdrawal Successful',
+            confirmationDescriptionText:
+              tWithdrawal('withdrawalConfirmationDescription', {
+                amount: formattedAmount,
+                currency: selectedCurrency
+              }) || `Successfully withdrew ${formattedAmount} ${selectedCurrency}`,
+            status: PurchaseStatus.SUCCESS
+          }
+        });
+      }
     } catch (error) {
+      console.error('[handleConfirm] Error:', error);
       Alert.alert(
-        tWithdrawal('error') || 'Error',
-        tWithdrawal('withdrawalFailed') || 'Failed to process withdrawal. Please try again.'
+        tWithdrawal('errorTitle') || 'Error',
+        error instanceof Error ? error.message : tWithdrawal('errorMessage') || 'An error occurred'
       );
     }
   };
@@ -92,14 +236,13 @@ export default function WithdrawalQuoteResultScreen() {
   const displayAmount = selectedCurrency === 'USD' ? amount_usd : amount_local;
   const displayReceiveAmount = selectedCurrency === 'USD' ? amount_local : amount_usd;
   const displayReceiveCurrency = selectedCurrency === 'USD' ? targetCurrency : 'USD';
-
   return (
     <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
         <View className="flex-1">
           <PrimaryAppBar title={tWithdrawal('quoteTitle')} />
           <SafeAreaScrollView className="flex-1 px-5 pt-4">
-            <View className="space-y-6">
+            <View className="flex flex-col gap-y-6">
               {/* Bank Info Card */}
               <View className="rounded-3xl border border-white/20 bg-black/40 p-5">
                 <Text className="mb-2 text-sm font-normal text-primary-50/70">
@@ -172,8 +315,16 @@ export default function WithdrawalQuoteResultScreen() {
               title={tWithdrawal('withdrawMoney') || 'Confirm Withdrawal'}
               onPress={handleConfirm}
               intent="primary"
-              disabled={setWithdrawalMutation.isPending}
-              loading={setWithdrawalMutation.isPending}
+              disabled={
+                setWithdrawalMutation.isPending ||
+                makeWithdrawalMutation.isPending ||
+                startKadoWithdrawalMutation.isPending
+              }
+              loading={
+                setWithdrawalMutation.isPending ||
+                makeWithdrawalMutation.isPending ||
+                startKadoWithdrawalMutation.isPending
+              }
             />
           </View>
         </View>
@@ -181,4 +332,3 @@ export default function WithdrawalQuoteResultScreen() {
     </BackgroundWrapper>
   );
 }
-
