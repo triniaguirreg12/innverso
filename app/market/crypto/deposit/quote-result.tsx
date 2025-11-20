@@ -4,11 +4,17 @@ import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import Button from '@/components/common/Button';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { ComponentColors } from '@/constants/Colors';
+import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { useLocalSearchParams } from 'expo-router';
+import {
+  useAcceptCryptoDepositWithBankAccount,
+  useAcceptCryptoDepositWithUrl
+} from '@/lib/api/crypto';
+import { RelativePathString } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const formatCryptoAmount = (amount: number): string => {
@@ -41,6 +47,7 @@ const formatCurrency = (value: string, currency: string): string => {
 
 export default function CryptoDepositQuoteResultScreen() {
   const { t: tDeposit } = useTranslation(TRANSLATIONS_NAMESPACES.DEPOSIT);
+  const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
   const {
     quoteId,
     amountIn,
@@ -49,7 +56,11 @@ export default function CryptoDepositQuoteResultScreen() {
     sourceCurrency,
     targetCurrency,
     symbol,
-    name
+    name,
+    koyweFee,
+    networkFee,
+    validUntil,
+    paymentMethodId
   } = useLocalSearchParams<{
     quoteId?: string;
     amountIn?: string;
@@ -59,10 +70,77 @@ export default function CryptoDepositQuoteResultScreen() {
     targetCurrency?: string;
     symbol?: string;
     name?: string;
+    koyweFee?: string;
+    networkFee?: string;
+    validUntil?: string;
+    paymentMethodId?: string;
   }>();
 
-  const handleConfirm = () => {
-    console.log('confirm');
+  const acceptWithUrl = useAcceptCryptoDepositWithUrl();
+  const acceptWithBankAccount = useAcceptCryptoDepositWithBankAccount();
+
+  const isLoading = acceptWithUrl.isPending || acceptWithBankAccount.isPending;
+
+  const handleConfirm = async () => {
+    if (!quoteId || !amountIn || !amountOut || !exchangeRate || !sourceCurrency || !targetCurrency) {
+      Alert.alert(tCommon('error'), 'Missing required quote information');
+      return;
+    }
+
+    if (!koyweFee || !networkFee || !validUntil || !paymentMethodId) {
+      Alert.alert(tCommon('error'), 'Missing required quote details');
+      return;
+    }
+
+    const requestData = {
+      sourceCurrency,
+      targetCurrency,
+      quoteId,
+      koyweFee: parseFloat(koyweFee),
+      networkFee: parseFloat(networkFee),
+      amountIn: parseFloat(amountIn),
+      amountOut: parseFloat(amountOut),
+      exchangeRate: parseFloat(exchangeRate),
+      validUntil,
+      paymentMethodId
+    };
+
+    try {
+      if (sourceCurrency === 'CLP') {
+        const response = await acceptWithUrl.mutateAsync(requestData);
+
+        router.push({
+          pathname: Screens.CRYPTO_DEPOSIT_WEBVIEW as RelativePathString,
+          params: {
+            depositUrl: response.url,
+            amount: amountIn,
+            currency: sourceCurrency,
+            targetCurrency: targetCurrency,
+            symbol: symbol || '',
+            name: name || ''
+          }
+        });
+      } else {
+        const response = await acceptWithBankAccount.mutateAsync(requestData);
+
+        router.push({
+          pathname: Screens.CRYPTO_DEPOSIT_RECEIPT as RelativePathString,
+          params: {
+            bankDetails: JSON.stringify(response),
+            sourceCurrency: sourceCurrency,
+            targetCurrency: targetCurrency,
+            symbol: symbol || '',
+            name: name || ''
+          }
+        });
+      }
+    } catch (error: any) {
+      console.error('Error accepting crypto deposit:', error);
+      Alert.alert(
+        tCommon('error'),
+        error.message || tDeposit('failedToAcceptDeposit') || 'Failed to accept deposit'
+      );
+    }
   };
 
   return (
@@ -119,7 +197,18 @@ export default function CryptoDepositQuoteResultScreen() {
             </View>
           </SafeAreaScrollView>
           <View className="px-7 pb-5">
-            <Button className="py-5" title={tDeposit('addMoney')} onPress={handleConfirm} intent="primary" />
+            <Button
+              className="py-5"
+              title={isLoading ? tCommon('processing') : tDeposit('addMoney')}
+              onPress={handleConfirm}
+              intent="primary"
+              disabled={isLoading}
+            />
+            {isLoading && (
+              <View className="mt-2 flex items-center">
+                <ActivityIndicator size="small" color={ComponentColors.primary[50]} />
+              </View>
+            )}
           </View>
         </View>
       </SafeAreaView>

@@ -62,7 +62,11 @@ export default function CryptoDepositQuoteScreen() {
           sourceCurrency: userCurrency,
           targetCurrency: symbol,
           symbol: symbol,
-          name: name || ''
+          name: name || '',
+          koyweFee: quoteResponse.koyweFee.toString(),
+          networkFee: quoteResponse.networkFee.toString(),
+          validUntil: quoteResponse.validUntil,
+          paymentMethodId: quoteResponse.paymentMethodId || ''
         }
       });
     } catch (error: any) {

@@ -2,8 +2,11 @@ import api from '@/config/api';
 import { REQUEST_ID_HEADER } from '@/constants/auth';
 import { authActions } from '@/lib/store';
 import {
+  AcceptCryptoDepositRequest,
   CreateCryptoDepositQuoteRequest,
+  CryptoDepositBankResponse,
   CryptoDepositQuoteResponse,
+  CryptoDepositUrlResponse,
   GetAvailableCryptosResponse
 } from '@/lib/types/crypto';
 
@@ -42,3 +45,44 @@ export const createCryptoDepositQuote = async (
   throw new Error(response.problem || 'Failed to create crypto deposit quote');
 };
 
+export const acceptCryptoDepositWithUrl = async (
+  data: AcceptCryptoDepositRequest
+): Promise<CryptoDepositUrlResponse> => {
+  const response = await api.post<CryptoDepositUrlResponse, AcceptCryptoDepositRequest>(
+    '/crypto/deposit/accept/url',
+    data
+  );
+
+  const requestId = response.headers?.[REQUEST_ID_HEADER];
+  if (requestId) {
+    authActions.setRequestId(requestId);
+  }
+
+  if (response.ok && response.data) {
+    return response.data;
+  }
+
+  throw new Error(response.problem || 'Failed to accept crypto deposit with URL');
+};
+
+export const acceptCryptoDepositWithBankAccount = async (
+  data: AcceptCryptoDepositRequest
+): Promise<CryptoDepositBankResponse> => {
+  const response = await api.post<CryptoDepositBankResponse, AcceptCryptoDepositRequest>(
+    '/crypto/deposit/accept/bank-account',
+    data
+  );
+
+  console.log('acceptCryptoDepositWithBankAccount response', response);
+
+  const requestId = response.headers?.[REQUEST_ID_HEADER];
+  if (requestId) {
+    authActions.setRequestId(requestId);
+  }
+
+  if (response.ok && response.data) {
+    return response.data;
+  }
+
+  throw new Error(response.problem || 'Failed to accept crypto deposit with bank account');
+};
