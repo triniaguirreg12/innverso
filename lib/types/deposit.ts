@@ -121,3 +121,73 @@ export interface DepositMethodOption {
   description: string;
   icon?: string;
 }
+
+// Retailer types
+export interface Retailer {
+  id?: string;
+  retailerId: string;
+  retailerName: string;
+  retailerSlug: string;
+  name: string;
+  icon?: any; // Image source (require() result)
+  address?: string;
+  latitude?: number;
+  longitude?: number;
+  city?: string;
+  state?: string;
+  zipcode?: string;
+  phone?: string;
+  locations?: LocationItem[]; // All locations for this retailer
+}
+
+export interface LocationItem {
+  locationId: string;
+  address: string;
+  state: string;
+  city: string;
+  phone: string;
+  zipcode: string;
+  latitude: string;
+  longitude: string;
+  customerFee: number;
+}
+
+export interface LocationResult {
+  locations: LocationItem[];
+  retailerId: string;
+  retailerName: string;
+  retailerSlug: string;
+}
+
+export interface RetailerGroup {
+  retailerId: string;
+  retailerName: string;
+  retailerSlug: string;
+  icon?: any;
+  locations: LocationItem[];
+}
+
+export interface GetRetailersRequest {
+  region_code: string;
+  zipcode?: string;
+  latitude?: string;
+  longitude?: string;
+}
+
+export interface GetRetailersResponse {
+  results: LocationResult[];
+}
+
+// Cash Deposit types
+export interface CreateCashDepositRequest {
+  retailerId: string;
+}
+
+export interface CashDepositResponse {
+  depositId: string;
+  barcode: string;
+  referenceCode: string;
+  amount: number;
+  currency: string;
+  retailer: Retailer;
+}

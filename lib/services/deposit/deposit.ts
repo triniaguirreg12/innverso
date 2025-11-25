@@ -15,6 +15,7 @@ import { ApiResponse } from 'apisauce';
  */
 export const createDepositQuote = async (data: CreateDepositQuoteRequest): Promise<DepositQuoteResponse> => {
   const response = await api.post<DepositQuoteResponse, CreateDepositQuoteRequest>(`/deposit/quote`, data);
+  console.log('[DEPOSIT] Create deposit quote response:', response.data);
   const requestId = response.headers?.[REQUEST_ID_HEADER];
   if (requestId) {
     authActions.setRequestId(requestId);

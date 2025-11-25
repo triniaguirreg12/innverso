@@ -99,16 +99,30 @@ export default function DepositQuoteResultScreen() {
         });
       }
       // Handle Bridge provider (USA - Bank)
-      else if (provider === DepositProvider.BRIDGE && result.action === 'pay_with_bank') {
-        console.log('[QUOTE_RESULT] Bridge bank transfer flow');
-        router.push({
-          pathname: Screens.DEPOSIT_RECEIPT,
-          params: {
-            bankDetails: JSON.stringify(result.bank_params),
-            sourceCurrency: sourceCurrency as string,
-            targetCurrency: targetCurrency as string
-          }
-        });
+      else if (provider === DepositProvider.BRIDGE) {
+        if (result.action === 'redirect') {
+          // Bridge: WebView payment flow
+          console.log('[QUOTE_RESULT] Bridge WebView flow, URL:', result.redirect.url);
+          router.push({
+            pathname: Screens.DEPOSIT_BRIDGE_WEBVIEW,
+            params: {
+              depositUrl: result.redirect.url,
+              amount: originalAmount as string,
+              currency: sourceCurrency as string
+            }
+          });
+        } else if (result.action === 'pay_with_bank') {
+          // Fallback to bank transfer if no redirect
+          console.log('[QUOTE_RESULT] Bridge bank transfer flow');
+          router.push({
+            pathname: Screens.DEPOSIT_RECEIPT,
+            params: {
+              bankDetails: JSON.stringify(result.bank_params),
+              sourceCurrency: sourceCurrency as string,
+              targetCurrency: targetCurrency as string
+            }
+          });
+        }
       }
     } catch (error: any) {
       console.error('[QUOTE_RESULT] Error accepting quote:', {

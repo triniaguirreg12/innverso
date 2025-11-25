@@ -6,7 +6,7 @@ import Button from '@/components/common/Button';
 import { CurrencyInput } from '@/components/common/CurrencyInput';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { ComponentColors } from '@/constants/Colors';
-import { AVAILABLE_CURRENCIES, COUNTRY_CURRENCY_MAP } from '@/constants/deposit';
+import { AVAILABLE_CURRENCIES, COUNTRY_CURRENCY_MAP, MINIMUM_DEPOSIT_AMOUNTS } from '@/constants/deposit';
 import { dSizeX1_25 } from '@/constants/dimensions';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
@@ -40,17 +40,46 @@ export default function DepositQuoteScreen() {
   const [selectedCurrency, setSelectedCurrency] = useState<Currency>(userCurrency);
   const [amount, setAmount] = useState<number>(0);
   const [showCurrencyPicker, setShowCurrencyPicker] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string>('');
+  const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState<boolean>(false);
 
   const createQuote = useCreateDepositQuote();
+
+  // Clear error when amount changes after validation attempt
+  const handleAmountChange = (newAmount: number) => {
+    setErrorMessage('');
+    setAmount(newAmount);
+  };
 
   const handleCurrencySelect = (currency: Currency) => {
     setSelectedCurrency(currency);
     setShowCurrencyPicker(false);
     setAmount(0); // Reset amount when currency changes
+    setErrorMessage(''); // Clear error when currency changes
+    setHasAttemptedSubmit(false); // Reset validation attempt flag
   };
 
   const calculateQuote = async () => {
     if (amount <= 0) return;
+
+    setHasAttemptedSubmit(true);
+
+    // Check minimum amount for selected currency
+    const minimumAmount = MINIMUM_DEPOSIT_AMOUNTS[selectedCurrency];
+    if (amount < minimumAmount) {
+      setErrorMessage(
+        tDeposit('minimumAmountError', {
+          amount: minimumAmount.toLocaleString('es-ES', {
+            minimumFractionDigits: selectedCurrency === 'CLP' ? 0 : 2,
+            maximumFractionDigits: selectedCurrency === 'CLP' ? 0 : 2
+          }),
+          currency: selectedCurrency
+        })
+      );
+      return;
+    }
+
+    setErrorMessage(''); // Clear error if validation passes
 
     try {
       if (!countryCode) {
@@ -161,11 +190,13 @@ export default function DepositQuoteScreen() {
                 <View className="items-center">
                   <CurrencyInput
                     value={amount}
-                    onChangeValue={setAmount}
+                    onChangeValue={handleAmountChange}
                     placeholder="0.00"
                     currency={selectedCurrency}
                     minValue={0}
                     decimalDigits={selectedCurrency === 'CLP' ? 0 : 2}
+                    error={errorMessage}
+                    showError={!!errorMessage}
                   />
                 </View>
               </View>

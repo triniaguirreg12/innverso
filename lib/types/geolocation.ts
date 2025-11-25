@@ -107,4 +107,6 @@ export interface CoordinatesResponse {
 
 export interface ExtractedLocationData {
   zipCode: string;
+  latitude?: number;
+  longitude?: number;
 }
