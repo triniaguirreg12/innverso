@@ -108,13 +108,10 @@ export default function DepositInstructionsScreen() {
   const renderStep = (stepNumber: number, text: string) => {
     return (
       <View key={stepNumber} className="mb-4 flex-row items-start">
-        <View
-          className="mr-3 h-6 w-6 items-center justify-center rounded-full"
-          style={{ backgroundColor: ComponentColors.primary[50] }}
-        >
-          <Text className="text-sm font-semibold text-white">{stepNumber}</Text>
+        <View className="mr-3 h-6 w-6 items-center justify-center rounded-full bg-secondary-500">
+          <Text className="text-sm font-semibold text-primary-900">{stepNumber}</Text>
         </View>
-        <Text className="flex-1 text-base text-primary-50/70">{text}</Text>
+        <Text className="flex-1 text-base text-primary-50">{text}</Text>
       </View>
     );
   };
