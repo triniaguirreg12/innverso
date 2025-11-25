@@ -33,6 +33,7 @@
   "checkingNumber": "Número de cuenta",
   "alias": "Alias",
   "bank": "Banco",
+  "beneficiaryName": "Nombre del beneficiario",
   "amount": "Monto",
   "attachReceipt": "Adjuntar comprobante",
   "pleaseAttachReceipt": "Por favor adjunta el comprobante de pago",

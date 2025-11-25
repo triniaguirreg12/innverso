@@ -15,7 +15,11 @@ import { WebView } from 'react-native-webview';
 export default function KoyweWebViewScreen() {
   const router = useRouter();
   const { t: tDeposit } = useTranslation(TRANSLATIONS_NAMESPACES.DEPOSIT);
-  const { depositUrl } = useLocalSearchParams<{ depositUrl?: string }>();
+  const { depositUrl, amount, currency } = useLocalSearchParams<{
+    depositUrl?: string;
+    amount?: string;
+    currency?: string;
+  }>();
   const [isLoading, setIsLoading] = useState(true);
 
   const webviewUrl = depositUrl || 'https://www.google.com';
@@ -31,7 +35,10 @@ export default function KoyweWebViewScreen() {
         router.replace({
           pathname: Screens.PURCHASE_CONFIRMATIONS,
           params: {
-            confirmationTitleText: tDeposit('depositConfirmationTitle'),
+            confirmationTitleText: tDeposit('depositConfirmationTitle', {
+              amount: amount,
+              currency: currency
+            }),
             confirmationDescriptionText: tDeposit('depositConfirmationDescription'),
             status: PurchaseStatus.SUCCESS
           }
@@ -43,8 +50,8 @@ export default function KoyweWebViewScreen() {
         router.replace({
           pathname: Screens.PURCHASE_CONFIRMATIONS,
           params: {
-            confirmationTitleText: tDeposit('depositFailedTitle') || 'Depósito Fallido',
-            confirmationDescriptionText: tDeposit('depositFailedDescription') || 'No se pudo completar el depósito. Por favor intenta nuevamente.',
+            confirmationTitleText: tDeposit('depositFailedTitle'),
+            confirmationDescriptionText: tDeposit('depositFailedDescription'),
             status: PurchaseStatus.ERROR
           }
         });
@@ -79,7 +86,7 @@ export default function KoyweWebViewScreen() {
             originWhitelist={['*']}
             onLoadStart={handleLoadStart}
             onLoadEnd={handleLoadEnd}
-            onError={(syntheticEvent) => {
+            onError={syntheticEvent => {
               const { nativeEvent } = syntheticEvent;
               console.error('Koywe WebView error: ', nativeEvent);
             }}
@@ -95,4 +102,3 @@ export default function KoyweWebViewScreen() {
     </BackgroundWrapper>
   );
 }
-

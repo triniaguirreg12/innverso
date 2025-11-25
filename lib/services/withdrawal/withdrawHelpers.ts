@@ -1,4 +1,4 @@
-import { BankAccountType, WithdrawalCurrency } from '@/lib/types/withdrawal';
+import { BankAccountType, WithdrawalCurrency, WithdrawalTransferMethod } from '@/lib/types/withdrawal';
 
 /**
  * Detects the provider based on country code
@@ -122,6 +122,17 @@ export const getBankAccountTypeDisplayName = (accountType: BankAccountType): str
 };
 
 /**
+ * Converts bank account type to API format string
+ * Matches Flutter's AccountTypeHelper.getApiStringAccountType
+ * @param accountType - Bank account type ('checking' | 'savings')
+ * @returns API format string
+ */
+export const getApiStringAccountType = (accountType: BankAccountType): string => {
+  // API expects lowercase format
+  return accountType === 'checking' ? 'checking' : 'savings';
+};
+
+/**
  * Validates bank account number format (basic validation)
  * @param accountNumber - Bank account number
  * @param countryCode - Two-letter country code
@@ -171,7 +182,7 @@ export const formatBankAccountNumber = (accountNumber: string): string => {
  */
 export const getSupportedWithdrawalCurrencies = (countryCode: string): WithdrawalCurrency[] => {
   const localCurrency = getCurrencyForCountry(countryCode);
-  
+
   // All Koywe countries support both local currency and USD
   if (isKoyweWithdrawalSupported(countryCode)) {
     return [localCurrency, 'USD'];
@@ -180,3 +191,58 @@ export const getSupportedWithdrawalCurrencies = (countryCode: string): Withdrawa
   return ['USD'];
 };
 
+/**
+ * Validates if withdrawal should use Kado flow
+ * @param countryCode - Two-letter country code
+ * @param transferMethod - Transfer method type
+ * @returns boolean indicating if Kado flow should be used
+ */
+export const validateWithdrawKado = (
+  countryCode: string,
+  transferMethod: WithdrawalTransferMethod
+): boolean => {
+  return countryCode === 'US' && transferMethod === 'bank-transfer';
+};
+
+/**
+ * Validates if withdrawal should use Movemoney flow
+ * @param countryCode - Two-letter country code
+ * @param transferMethod - Transfer method type
+ * @returns boolean indicating if Movemoney flow should be used
+ */
+export const validateWithdrawMovemoney = (
+  countryCode: string,
+  transferMethod: WithdrawalTransferMethod
+): boolean => {
+  return countryCode === 'MX' && transferMethod === 'bank-transfer';
+};
+
+/**
+ * Validates if withdrawal should use Bridge flow
+ * @param countryCode - Two-letter country code
+ * @param transferMethod - Transfer method type
+ * @returns boolean indicating if Bridge flow should be used
+ */
+export const validateWithdrawBridge = (
+  countryCode: string,
+  transferMethod: WithdrawalTransferMethod
+): boolean => {
+  return countryCode === 'US' && transferMethod === 'bridge';
+};
+
+/**
+ * Validates if withdrawal should use Koywe flow
+ * @param countryCode - Two-letter country code
+ * @param transferMethod - Transfer method type
+ * @returns boolean indicating if Koywe flow should be used
+ */
+export const validateWithdrawKoywe = (
+  countryCode: string,
+  transferMethod: WithdrawalTransferMethod
+): boolean => {
+  const koyweCountries = ['CL', 'CO', 'PE', 'AR'];
+  const isKoyweCountry = koyweCountries.includes(countryCode);
+  const isKoyweWithdrawal =
+    transferMethod === 'bank-transfer' || transferMethod === 'usdBankTransfer';
+  return isKoyweCountry && isKoyweWithdrawal;
+};

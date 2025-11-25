@@ -28,7 +28,7 @@ export default function DepositReceiptScreen() {
 
   const bankParams: BankParams = useMemo(() => {
     if (typeof bankDetails === 'string') {
-      return JSON.parse(bankDetails);
+      return JSON.parse(bankDetails) as BankParams;
     }
     return bankDetails as BankParams;
   }, [bankDetails]);
@@ -94,19 +94,22 @@ export default function DepositReceiptScreen() {
   const getBankDetailsText = () => {
     const lines: string[] = [];
 
-    if (country === 'MX' && bankParams.bank.accountNumber) {
-      lines.push(`${tDeposit('checkingNumber')}: ${bankParams.bank.accountNumber}`);
+    if (country === 'MX' && bankParams.bank.account_number) {
+      lines.push(`${tDeposit('checkingNumber')}: ${bankParams.bank.account_number}`);
     }
 
     if (country === 'AR') {
-      if (bankParams.bank.accountNumber) {
-        lines.push(`CBU: ${bankParams.bank.accountNumber}`);
+      if (bankParams.bank.account_number) {
+        lines.push(`CBU: ${bankParams.bank.account_number}`);
       }
       if (bankParams.bank.memo) {
         lines.push(`${tDeposit('alias')}: ${bankParams.bank.memo}`);
       }
-      if (bankParams.bank.details.beneficiaryName) {
-        lines.push(`${tDeposit('bank')}: ${bankParams.bank.details.beneficiaryName}`);
+      if (bankParams.bank.details.name) {
+        lines.push(`${tDeposit('bank')}: ${bankParams.bank.details.name}`);
+      }
+      if (bankParams.bank.details.beneficiary_name) {
+        lines.push(`${tDeposit('beneficiaryName')}: ${bankParams.bank.details.beneficiary_name}`);
       }
     }
 
@@ -114,14 +117,17 @@ export default function DepositReceiptScreen() {
       if (bankParams.bank.details.id) {
         lines.push(`RUC: ${bankParams.bank.details.id}`);
       }
-      if (bankParams.bank.accountNumber) {
-        lines.push(`CTA: ${bankParams.bank.accountNumber}`);
+      if (bankParams.bank.account_number) {
+        lines.push(`CTA: ${bankParams.bank.account_number}`);
       }
-      if (bankParams.bank.routingNumber) {
-        lines.push(`CCI: ${bankParams.bank.routingNumber}`);
+      if (bankParams.bank.routing_number) {
+        lines.push(`CCI: ${bankParams.bank.routing_number}`);
       }
-      if (bankParams.bank.details.beneficiaryName) {
-        lines.push(`${tDeposit('bank')}: ${bankParams.bank.details.beneficiaryName}`);
+      if (bankParams.bank.details.name) {
+        lines.push(`${tDeposit('bank')}: ${bankParams.bank.details.name}`);
+      }
+      if (bankParams.bank.details.beneficiary_name) {
+        lines.push(`${tDeposit('beneficiaryName')}: ${bankParams.bank.details.beneficiary_name}`);
       }
     }
 
@@ -137,8 +143,7 @@ export default function DepositReceiptScreen() {
       Alert.alert(tCommon('error'), tDeposit('pleaseAttachReceipt'));
       return;
     }
-
-    if (!bankParams.info.orderId) {
+    if (!bankParams.info.order_id) {
       Alert.alert(tCommon('error'), 'Order ID not found');
       return;
     }
@@ -152,7 +157,7 @@ export default function DepositReceiptScreen() {
       } as any;
 
       await uploadReceipt.mutateAsync({
-        orderId: bankParams.info.orderId,
+        orderId: bankParams.info.order_id,
         file
       });
 
@@ -198,7 +203,7 @@ export default function DepositReceiptScreen() {
         <View className="flex-1">
           <PrimaryAppBar title={tDeposit('addMoney')} />
           <SafeAreaScrollView className="flex-1 px-5 pt-4">
-            <View className="space-y-6">
+            <View className="flex flex-col gap-y-6">
               {/* Title */}
               <View className="mt-8">
                 <Text className="text-center text-xl font-semibold text-white">
@@ -214,7 +219,7 @@ export default function DepositReceiptScreen() {
               </View>
 
               {/* Transfer Steps */}
-              <View className="space-y-3">
+              <View className="gap-y-3">
                 <View className="flex-row items-start">
                   <View className="mr-3 h-6 w-6 items-center justify-center rounded-full bg-primary-500">
                     <Text className="text-sm font-semibold text-white">1</Text>
@@ -255,23 +260,39 @@ export default function DepositReceiptScreen() {
 
                 <View className="space-y-3">
                   {country === 'MX' &&
-                    renderBankDetail(tDeposit('checkingNumber'), bankParams.bank.accountNumber || '', true)}
+                    renderBankDetail(tDeposit('checkingNumber'), bankParams.bank.account_number || '', true)}
+                  {bankParams.bank.details.name &&
+                    renderBankDetail(tDeposit('bank'), bankParams.bank.details.name)}
+                  {bankParams.bank.details.beneficiary_name &&
+                    renderBankDetail(tDeposit('beneficiaryName'), bankParams.bank.details.beneficiary_name)}
 
                   {country === 'AR' && (
                     <>
-                      {renderBankDetail('CBU', bankParams.bank.accountNumber || '', true)}
+                      {renderBankDetail('CBU', bankParams.bank.account_number || '', true)}
                       {bankParams.bank.memo &&
                         renderBankDetail(tDeposit('alias'), bankParams.bank.memo, true)}
-                      {renderBankDetail(tDeposit('bank'), bankParams.bank.details.beneficiaryName || '')}
+                      {bankParams.bank.details.name &&
+                        renderBankDetail(tDeposit('bank'), bankParams.bank.details.name)}
+                      {bankParams.bank.details.beneficiary_name &&
+                        renderBankDetail(
+                          tDeposit('beneficiaryName'),
+                          bankParams.bank.details.beneficiary_name
+                        )}
                     </>
                   )}
 
                   {country === 'PE' && (
                     <>
                       {renderBankDetail('RUC', bankParams.bank.details.id || '', true)}
-                      {renderBankDetail('CTA', bankParams.bank.accountNumber || '', true)}
-                      {renderBankDetail('CCI', bankParams.bank.routingNumber || '', true)}
-                      {renderBankDetail(tDeposit('bank'), bankParams.bank.details.beneficiaryName || '')}
+                      {renderBankDetail('CTA', bankParams.bank.account_number || '', true)}
+                      {renderBankDetail('CCI', bankParams.bank.routing_number || '', true)}
+                      {bankParams.bank.details.name &&
+                        renderBankDetail(tDeposit('bank'), bankParams.bank.details.name)}
+                      {bankParams.bank.details.beneficiary_name &&
+                        renderBankDetail(
+                          tDeposit('beneficiaryName'),
+                          bankParams.bank.details.beneficiary_name
+                        )}
                     </>
                   )}
 

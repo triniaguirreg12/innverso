@@ -69,14 +69,14 @@ export interface BankDetails {
   id?: string;
   name?: string;
   code?: string;
-  beneficiaryName?: string;
+  beneficiary_name?: string;
   address?: string;
 }
 
 export interface BankData {
-  accountNumber?: string;
+  account_number?: string;
   details: BankDetails;
-  routingNumber?: string;
+  routing_number?: string;
   memo?: string;
 }
 
@@ -88,7 +88,7 @@ export interface TransferDetails {
     currency: string;
     rate: number;
   };
-  orderId?: string;
+  order_id?: string;
   memo?: string;
 }
 
@@ -121,4 +121,3 @@ export interface DepositMethodOption {
   description: string;
   icon?: string;
 }
-

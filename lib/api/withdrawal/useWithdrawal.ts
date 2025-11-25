@@ -4,7 +4,9 @@ import {
   deleteBankAccount,
   getAvailableBanks,
   getAvailableInstitutions,
-  setWithdrawal
+  makeWithdrawal,
+  setWithdrawal,
+  startKadoWithdrawal
 } from '@/lib/services/withdrawal';
 import {
   AddBankAccountRequest,
@@ -13,8 +15,12 @@ import {
   CalculateWithdrawalFeeResponse,
   DeleteBankAccountRequest,
   Institution,
+  MakeWithdrawalRequest,
+  MakeWithdrawalResponse,
   SetWithdrawalRequest,
-  SetWithdrawalResponse
+  SetWithdrawalResponse,
+  StartKadoWithdrawalRequest,
+  StartKadoWithdrawalResponse
 } from '@/lib/types/withdrawal';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { ApiErrorResponse } from 'apisauce';
@@ -46,11 +52,7 @@ export function useCalculateWithdrawalFee() {
 export function useSetWithdrawal() {
   const queryClient = useQueryClient();
 
-  return useMutation<
-    SetWithdrawalResponse,
-    ApiErrorResponse<SetWithdrawalResponse>,
-    SetWithdrawalRequest
-  >({
+  return useMutation<SetWithdrawalResponse, ApiErrorResponse<SetWithdrawalResponse>, SetWithdrawalRequest>({
     mutationKey: ['setWithdrawal'],
     mutationFn: (variables: SetWithdrawalRequest) => setWithdrawal(variables),
     onSuccess: () => {
@@ -117,3 +119,41 @@ export function useGetAvailableInstitutions(countryCode?: string, name?: string)
   });
 }
 
+/**
+ * Hook to start Kado withdrawal flow
+ * POST /withdrawal/kado/start
+ */
+export function useStartKadoWithdrawal() {
+  const queryClient = useQueryClient();
+
+  return useMutation<
+    StartKadoWithdrawalResponse,
+    ApiErrorResponse<StartKadoWithdrawalResponse>,
+    StartKadoWithdrawalRequest
+  >({
+    mutationKey: ['startKadoWithdrawal'],
+    mutationFn: (variables: StartKadoWithdrawalRequest) => startKadoWithdrawal(variables),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/withdrawal/kado/start'] });
+    }
+  });
+}
+
+/**
+ * Hook to execute Movemoney withdrawal
+ * POST /withdrawal/make
+ */
+export function useMakeWithdrawal() {
+  const queryClient = useQueryClient();
+
+  return useMutation<MakeWithdrawalResponse, ApiErrorResponse<MakeWithdrawalResponse>, MakeWithdrawalRequest>(
+    {
+      mutationKey: ['makeWithdrawal'],
+      mutationFn: (variables: MakeWithdrawalRequest) => makeWithdrawal(variables),
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['/withdrawal/make'] });
+        queryClient.invalidateQueries({ queryKey: ['availableBanks'] });
+      }
+    }
+  );
+}

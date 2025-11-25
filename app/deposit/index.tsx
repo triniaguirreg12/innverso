@@ -113,7 +113,7 @@ export default function DepositMethodsScreen() {
             </View>
 
             <SafeAreaScrollView className="flex-1">
-              <View className="space-y-4">
+              <View className="gap-y-4">
                 {availableMethods.map(method => (
                   <BaseCard
                     key={method.id}
