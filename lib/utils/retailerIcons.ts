@@ -4,29 +4,37 @@
  * Only includes icons that exist in assets/images
  */
 export const RETAILER_ICONS: Record<string, any> = {
-  'dollar-general': require('@/assets/images/dollar_general.png'),
-  'walgreens': require('@/assets/images/walgreens.png'),
-  'cvs': require('@/assets/images/cvs.png'),
-  'office-max': require('@/assets/images/office_max.png'),
-  'winn-dixie': require('@/assets/images/winn_dixie.png'),
-  'weis-markets': require('@/assets/images/weis.png'),
-  'tops-gas-station': require('@/assets/images/tops_gas_stations.png'),
-  '7-eleven': require('@/assets/images/seven_eleven.png'),
-  'office-depot': require('@/assets/images/office_depot.png'),
-  'kroger': require('@/assets/images/kroger.png'),
-  'ralphs': require('@/assets/images/ralphs.png'),
-  'bakers-plus-supermarkets': require('@/assets/images/bakers_plus_supermarkets.png'),
-  'city-market': require('@/assets/images/city_market.png'),
-  'dillons-supermarkets': require('@/assets/images/dillons_supermarkets.png'),
-  'food-4-less': require('@/assets/images/food_for_less.png'),
-  'fred-meyer': require('@/assets/images/fred_meyer.png'),
-  'jay-c': require('@/assets/images/jayc.png'),
-  'king-soopers': require('@/assets/images/king_soopers.png'),
-  'marianos': require('@/assets/images/marianos.png'),
-  'metro-market': require('@/assets/images/metro_market.png'),
-  'qfc-quality-food-centers': require('@/assets/images/qfc.png'),
-  'smiths-food-drug-store': require('@/assets/images/smiths_food_drugstore.png'),
-  'TODO': require('@/assets/images/food_CO.png')
+  'dollar-general': require('@/assets/images/retailers/dollar_general.png'),
+  walgreens: require('@/assets/images/retailers/walgreens.png'),
+  cvs: require('@/assets/images/retailers/cvs.png'),
+  'office-max': require('@/assets/images/retailers/office_max.png'),
+  'winn-dixie': require('@/assets/images/retailers/winn_dixie.png'),
+  'weis-markets': require('@/assets/images/retailers/weis.png'),
+  'tops-gas-station': require('@/assets/images/retailers/tops_gas_stations.png'),
+  '7-eleven': require('@/assets/images/retailers/seven_eleven.png'),
+  'office-depot': require('@/assets/images/retailers/office_depot.png'),
+  kroger: require('@/assets/images/retailers/kroger.png'),
+  ralphs: require('@/assets/images/retailers/ralphs.png'),
+  'bakers-plus-supermarkets': require('@/assets/images/retailers/bakers_plus_supermarkets.png'),
+  'city-market': require('@/assets/images/retailers/city_market.png'),
+  'dillons-supermarkets': require('@/assets/images/retailers/dillons_supermarkets.png'),
+  'food-4-less': require('@/assets/images/retailers/food_for_less.png'),
+  'fred-meyer': require('@/assets/images/retailers/fred_meyer.png'),
+  'jay-c': require('@/assets/images/retailers/jayc.png'),
+  'king-soopers': require('@/assets/images/retailers/king_soopers.png'),
+  marianos: require('@/assets/images/retailers/marianos.png'),
+  'metro-market': require('@/assets/images/retailers/metro_market.png'),
+  'qfc-quality-food-centers': require('@/assets/images/retailers/qfc.png'),
+  'smiths-food-drug-store': require('@/assets/images/retailers/smiths_food_drugstore.png'),
+  loves: require('@/assets/images/retailers/loves.png'),
+  'fresco-y-mas': require('@/assets/images/retailers/fresco.png'),
+  'frys-food-drug-store': require('@/assets/images/retailers/frys_food_drugstore.png'),
+  'gerbes-super-markets': require('@/assets/images/retailers/gerbes.png'),
+  'pay-less-super-markets': require('@/assets/images/retailers/pay_less_supermarkets.png'),
+  'pick-n-save': require('@/assets/images/retailers/pick_save.png'),
+  oxxo: require('@/assets/images/retailers/oxxo.png'),
+  'harveys-supermarket': require('@/assets/images/retailers/harveys_supermarket.png'),
+  'food-CO': require('@/assets/images/retailers/food_CO.png')
 };
 
 /**
@@ -64,7 +72,7 @@ export function getRetailerTypeFromLocationId(locationId: string): string {
     'city-market': 'city-market',
     dillons: 'dillons-supermarkets',
     'food-4-less': 'food-4-less',
-    'food4less': 'food-4-less',
+    food4less: 'food-4-less',
     'fred-meyer': 'fred-meyer',
     frys: 'frys-food-drug-store',
     gerbes: 'gerbes-super-markets',
@@ -77,7 +85,10 @@ export function getRetailerTypeFromLocationId(locationId: string): string {
     qfc: 'qfc-quality-food-centers',
     'ruler-foods': 'ruler-foods',
     smiths: 'smiths-food-drug-store',
-    'family-dollar': 'family-dollar'
+    'family-dollar': 'family-dollar',
+    oxxo: 'oxxo',
+    harveys: 'harveys-supermarket',
+    'harveys-supermarket': 'harveys-supermarket'
   };
 
   return prefixMap[prefix] || prefix;
@@ -92,9 +103,8 @@ export function getRetailerIcon(identifier: string): any {
   if (RETAILER_ICONS[identifier]) {
     return RETAILER_ICONS[identifier];
   }
-  
+
   // Otherwise, try to extract from locationId
   const retailerType = getRetailerTypeFromLocationId(identifier);
   return RETAILER_ICONS[retailerType] || null;
 }
-

@@ -191,3 +191,13 @@ export interface CashDepositResponse {
   currency: string;
   retailer: Retailer;
 }
+
+// Bridge KYC Status Response
+export interface BridgeKYCStatusResponse {
+  status: string;
+}
+
+// Bridge Terms of Service URL Response
+export interface BridgeTermsOfServiceUrlResponse {
+  url: string;
+}

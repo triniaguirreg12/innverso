@@ -3,6 +3,8 @@ import { REQUEST_ID_HEADER } from '@/constants/auth';
 import { authActions } from '@/lib/store';
 import {
   AcceptQuoteResponse,
+  BridgeKYCStatusResponse,
+  BridgeTermsOfServiceUrlResponse,
   CreateDepositQuoteRequest,
   DepositQuoteResponse,
   UploadPaymentReceiptRequest
@@ -90,4 +92,46 @@ export const uploadPaymentReceipt = async ({ orderId, file }: UploadPaymentRecei
   }
 
   throw new Error(response.problem || 'Failed to upload payment receipt');
+};
+
+/**
+ * Get Bridge KYC status
+ * GET /kyc/bridge
+ */
+export const getBridgeKYCStatus = async (): Promise<BridgeKYCStatusResponse> => {
+  const response = await api.get<BridgeKYCStatusResponse>(`/kyc/bridge`);
+  console.log('[DEPOSIT] Bridge KYC status response:', response.data);
+
+  const requestId = response.headers?.[REQUEST_ID_HEADER];
+  if (requestId) {
+    authActions.setRequestId(requestId);
+  }
+
+  if (response.ok && response.data) {
+    return response.data;
+  }
+
+  throw new Error(response.problem || 'Failed to get Bridge KYC status');
+};
+
+/**
+ * Get Bridge terms of service URL
+ * GET /payment_gateway/bridge/terms_of_service_url
+ */
+export const getBridgeTermsOfServiceUrl = async (): Promise<BridgeTermsOfServiceUrlResponse> => {
+  const response = await api.get<BridgeTermsOfServiceUrlResponse>(
+    `/payment_gateway/bridge/terms_of_service_url`
+  );
+  console.log('[DEPOSIT] Bridge terms of service URL response:', response.data);
+
+  const requestId = response.headers?.[REQUEST_ID_HEADER];
+  if (requestId) {
+    authActions.setRequestId(requestId);
+  }
+
+  if (response.ok && response.data) {
+    return response.data;
+  }
+
+  throw new Error(response.problem || 'Failed to get Bridge terms of service URL');
 };

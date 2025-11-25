@@ -1,11 +1,19 @@
-import { acceptDepositQuote, createDepositQuote, uploadPaymentReceipt } from '@/lib/services/deposit';
+import {
+  acceptDepositQuote,
+  createDepositQuote,
+  getBridgeKYCStatus,
+  getBridgeTermsOfServiceUrl,
+  uploadPaymentReceipt
+} from '@/lib/services/deposit';
 import {
   AcceptQuoteResponse,
+  BridgeKYCStatusResponse,
+  BridgeTermsOfServiceUrlResponse,
   CreateDepositQuoteRequest,
   DepositQuoteResponse,
   UploadPaymentReceiptRequest
 } from '@/lib/types/deposit';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { ApiErrorResponse } from 'apisauce';
 
 /**
@@ -60,6 +68,32 @@ export function useUploadPaymentReceipt() {
       // Invalidate any relevant queries if needed
       queryClient.invalidateQueries({ queryKey: ['/deposit/payment_receipt'] });
     }
+  });
+}
+
+/**
+ * Hook to get Bridge KYC status
+ * GET /kyc/bridge
+ */
+export function useBridgeKYCStatus(enabled: boolean = true) {
+  return useQuery<BridgeKYCStatusResponse, ApiErrorResponse<BridgeKYCStatusResponse>>({
+    queryKey: ['bridgeKYCStatus'],
+    queryFn: () => getBridgeKYCStatus(),
+    enabled,
+    retry: 1
+  });
+}
+
+/**
+ * Hook to get Bridge terms of service URL
+ * GET /payment_gateway/bridge/terms_of_service_url
+ */
+export function useBridgeTermsOfServiceUrl(enabled: boolean = true) {
+  return useQuery<BridgeTermsOfServiceUrlResponse, ApiErrorResponse<BridgeTermsOfServiceUrlResponse>>({
+    queryKey: ['bridgeTermsOfServiceUrl'],
+    queryFn: () => getBridgeTermsOfServiceUrl(),
+    enabled,
+    retry: 1
   });
 }
 
