@@ -75,18 +75,17 @@ export default function BridgeSummaryScreen() {
       router.push({
         pathname: Screens.PURCHASE_CONFIRMATIONS,
         params: {
-          confirmationTitleText: tWithdrawal('withdrawalConfirmationTitle') || 'Withdrawal Successful',
-          confirmationDescriptionText:
-            tWithdrawal('withdrawalConfirmationDescription', {
-              amount: formattedAmount,
-              currency: selectedCurrency
-            }) || `Successfully withdrew ${formattedAmount} ${selectedCurrency}`,
+          confirmationTitleText: tWithdrawal('withdrawalConfirmationTitle'),
+          confirmationDescriptionText: tWithdrawal('withdrawalConfirmationDescription', {
+            amount: formattedAmount,
+            currency: selectedCurrency
+          }),
           status: PurchaseStatus.SUCCESS
         }
       });
     } catch (error) {
       console.error('Bridge withdrawal error:', error);
-      Alert.alert(tWithdrawal('withdrawalFailed') || 'Withdrawal Failed', String(error));
+      Alert.alert(tWithdrawal('withdrawalFailed'), String(error));
     }
   };
 
@@ -98,13 +97,13 @@ export default function BridgeSummaryScreen() {
     <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
         <View className="flex-1">
-          <PrimaryAppBar title={tWithdrawal('bridgeWithdrawalSummary') || 'Bridge Withdrawal Summary'} />
+          <PrimaryAppBar title={tWithdrawal('bridgeWithdrawalSummary')} />
           <SafeAreaScrollView className="flex-1 px-5 pt-4">
             <View className="flex flex-col gap-y-6">
               {/* Bank Info Card */}
               <View className="rounded-3xl border border-white/20 bg-black/40 p-5">
                 <Text className="mb-2 text-sm font-normal text-primary-50/70">
-                  {tWithdrawal('bankAccount') || 'Bank Account'}
+                  {tWithdrawal('bankAccount')}
                 </Text>
                 <Text className="text-base font-semibold text-white">{bankName}</Text>
               </View>
@@ -112,13 +111,13 @@ export default function BridgeSummaryScreen() {
               {/* Summary Card */}
               <View className="rounded-3xl border border-white/20 bg-black/40 p-5">
                 <Text className="mb-4 text-xl font-medium text-white">
-                  {tWithdrawal('withdrawalSummary') || 'Withdrawal Summary'}
+                  {tWithdrawal('withdrawalSummary')}
                 </Text>
 
                 <View className="space-y-3">
                   <View className="flex-row items-center justify-between">
                     <Text className="text-sm font-normal text-primary-50/70">
-                      {tWithdrawal('youWithdraw') || 'You Withdraw'}
+                      {tWithdrawal('youWithdraw')}
                     </Text>
                     <Text className="text-base font-semibold text-white">
                       {formatCurrency(displayAmount, selectedCurrency)} {selectedCurrency}
@@ -129,7 +128,7 @@ export default function BridgeSummaryScreen() {
 
                   <View className="flex-row items-center justify-between">
                     <Text className="text-sm font-normal text-primary-50/70">
-                      {tWithdrawal('transactionFee') || 'Transaction Fee'}
+                      {tWithdrawal('transactionFee')}
                     </Text>
                     <Text className="text-base font-semibold text-white">
                       {formatCurrency(fee, 'USD')} USD
@@ -140,7 +139,7 @@ export default function BridgeSummaryScreen() {
 
                   <View className="flex-row items-center justify-between">
                     <Text className="text-sm font-normal text-primary-50/70">
-                      {tWithdrawal('exchangeRate') || 'Exchange Rate'}
+                      {tWithdrawal('exchangeRate')}
                     </Text>
                     <Text className="text-base font-semibold text-white">
                       1 USD = {formatCurrency(rate, targetCurrency)} {targetCurrency}
@@ -151,7 +150,7 @@ export default function BridgeSummaryScreen() {
 
                   <View className="flex-row items-center justify-between">
                     <Text className="text-sm font-normal text-primary-50/70">
-                      {tWithdrawal('youReceive') || 'You Receive'}
+                      {tWithdrawal('youReceive')}
                     </Text>
                     <Text className="text-lg font-bold text-white">
                       {formatCurrency(displayReceiveAmount, displayReceiveCurrency)} {displayReceiveCurrency}
@@ -164,7 +163,7 @@ export default function BridgeSummaryScreen() {
           <View className="px-7 pb-5">
             <Button
               className="py-5"
-              title={tWithdrawal('withdrawMoney') || 'Confirm Withdrawal'}
+              title={tWithdrawal('withdrawMoney')}
               onPress={handleConfirm}
               intent="primary"
               disabled={setWithdrawalMutation.isPending}
@@ -176,4 +175,3 @@ export default function BridgeSummaryScreen() {
     </BackgroundWrapper>
   );
 }
-

@@ -30,6 +30,7 @@ interface AddressData {
 
 export default function DepositRetailerScreen() {
   const { t: tDeposit } = useTranslation(TRANSLATIONS_NAMESPACES.DEPOSIT);
+  const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
   const { address } = useLocalSearchParams<{ address?: string }>();
   const [retailerGroups, setRetailerGroups] = useState<RetailerGroup[]>([]);
   const [selectedRetailerGroup, setSelectedRetailerGroup] = useState<RetailerGroup | null>(null);
@@ -42,7 +43,7 @@ export default function DepositRetailerScreen() {
   useEffect(() => {
     const loadRetailers = async () => {
       if (!address) {
-        Alert.alert('Error', 'Address information is missing');
+        Alert.alert(tCommon('error'), tDeposit('addressNotAvailable'));
         router.back();
         return;
       }
@@ -91,15 +92,12 @@ export default function DepositRetailerScreen() {
         if (response.retailerGroups && response.retailerGroups.length > 0) {
           setRetailerGroups(response.retailerGroups);
         } else {
-          Alert.alert(
-            'No Retailers Found',
-            'No retailers found near your location. Please try a different address.'
-          );
+          Alert.alert(tDeposit('noRetailersFound'), tDeposit('noRetailersFoundDescription'));
           router.back();
         }
       } catch (error: any) {
         console.error('Error loading retailers:', error);
-        Alert.alert('Error', error.message || 'Failed to load retailers. Please try again.');
+        Alert.alert(tCommon('error'), error.message);
         router.back();
       } finally {
         setIsLoading(false);
@@ -145,9 +143,7 @@ export default function DepositRetailerScreen() {
           <PrimaryAppBar title={tDeposit('retailerSelector')} />
           <View className="flex-1 items-center justify-center">
             <ActivityIndicator size="large" color={ComponentColors.primary[50]} />
-            <Text className="mt-4 text-base text-primary-50/70">
-              {tDeposit('loading') || 'Cargando comercios...'}
-            </Text>
+            <Text className="mt-4 text-base text-primary-50/70">{tCommon('loading')}</Text>
           </View>
         </SafeAreaView>
       </BackgroundWrapper>
@@ -171,7 +167,7 @@ export default function DepositRetailerScreen() {
               {/* Retailer Dropdown */}
               <View>
                 <Text className="mb-2 text-base font-medium text-primary-50">
-                  {tDeposit('selectRetailer') || 'Seleccionar comercio'}
+                  {tDeposit('selectRetailer')}
                 </Text>
                 <Pressable
                   accessibilityRole="button"
@@ -187,9 +183,7 @@ export default function DepositRetailerScreen() {
                       />
                     )}
                     <Text className="text-base font-normal text-primary-50">
-                      {selectedRetailerGroup?.retailerName ||
-                        tDeposit('selectRetailer') ||
-                        'Seleccionar comercio'}
+                      {selectedRetailerGroup?.retailerName || tDeposit('selectRetailer')}
                     </Text>
                   </View>
                   <DownArrowIcon width={dSizeX1_25} height={dSizeX1_25} color={ComponentColors.primary[50]} />
@@ -240,7 +234,7 @@ export default function DepositRetailerScreen() {
           <View className="px-0 pb-5">
             <Button
               className="py-3"
-              title={tDeposit('tutorialNext') || 'Siguiente'}
+              title={tDeposit('tutorialNext')}
               onPress={handleContinue}
               intent="primary"
               disabled={!selectedRetailerGroup}

@@ -20,7 +20,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 export default function AddBankAccountScreen() {
   const { t: tWithdrawal } = useTranslation(TRANSLATIONS_NAMESPACES.WITHDRAWAL);
   const params = useLocalSearchParams();
-  const countryCode = authActions.getCountryCode() || 'CL';
+  const countryCode = authActions.getCountryCode();
 
   const institutionCode = params.institutionCode as string | undefined;
   const institutionName = params.institutionName as string | undefined;
@@ -157,7 +157,7 @@ export default function AddBankAccountScreen() {
 
     try {
       await addBankMutation.mutateAsync({
-        bank_account_name: institutionName || accountAlias || 'My Account',
+        bank_account_name: institutionName || accountAlias,
         bank_account_number: accountNumber,
         bank_account_alias: accountAlias || undefined,
         bank_code: institutionCode,
@@ -175,7 +175,7 @@ export default function AddBankAccountScreen() {
       ]);
     } catch (error: any) {
       console.error('Failed to add bank account:', error);
-      Alert.alert(tWithdrawal('error'), error.message || tWithdrawal('failedToAddBankAccount'));
+      Alert.alert(tWithdrawal('error'), error.message);
     }
   };
 

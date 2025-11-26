@@ -29,6 +29,7 @@ interface AddressData {
 
 export default function DepositInstructionsScreen() {
   const { t: tDeposit } = useTranslation(TRANSLATIONS_NAMESPACES.DEPOSIT);
+  const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
   const { retailer, address } = useLocalSearchParams<{ retailer?: string; address?: string }>();
   const [isCreatingDeposit, setIsCreatingDeposit] = useState(false);
 
@@ -54,23 +55,23 @@ export default function DepositInstructionsScreen() {
 
   const handleGetDirections = useCallback(async () => {
     if (!addressData || !addressData.fullAddress) {
-      Alert.alert('Error', 'Address not available');
+      Alert.alert(tCommon('error'), tDeposit('addressNotAvailable'));
       return;
     }
 
     const address = encodeURIComponent(addressData.fullAddress);
-    const url = `https://maps.google.com/?daddr=${address}`;
+    const url = `https://maps.google.com/?daddr=${address}`; //verificar esto
 
     try {
       const supported = await Linking.canOpenURL(url);
       if (supported) {
         await Linking.openURL(url);
       } else {
-        Alert.alert('Error', 'Cannot open maps application');
+        Alert.alert(tCommon('error'), tDeposit('cannotOpenMapsApplication'));
       }
     } catch (error) {
       console.error('Error opening maps:', error);
-      Alert.alert('Error', 'Failed to open maps');
+      Alert.alert(tCommon('error'), tDeposit('errorOpeningMaps'));
     }
   }, [addressData]);
 
@@ -80,7 +81,7 @@ export default function DepositInstructionsScreen() {
 
   const handleCreateBarcode = useCallback(async () => {
     if (!retailerData || !retailerData.retailerId) {
-      Alert.alert('Error', 'Missing retailer information');
+      Alert.alert(tCommon('error'), tDeposit('missingRetailerInformation'));
       return;
     }
 
@@ -99,7 +100,7 @@ export default function DepositInstructionsScreen() {
       });
     } catch (error: any) {
       console.error('Error creating cash deposit:', error);
-      Alert.alert('Error', error.message || 'Failed to create deposit. Please try again.');
+      Alert.alert(tCommon('error'), error.message);
     } finally {
       setIsCreatingDeposit(false);
     }
@@ -189,7 +190,7 @@ export default function DepositInstructionsScreen() {
               className="py-3"
               title={
                 isCreatingDeposit || createCashDeposit.isPending
-                  ? tDeposit('loading') || 'Cargando...'
+                  ? tCommon('loading')
                   : tDeposit('movemoneyDepositCreateBarcode')
               }
               onPress={handleCreateBarcode}

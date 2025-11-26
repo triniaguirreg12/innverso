@@ -23,6 +23,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function DepositQuoteScreen() {
   const { t: tDeposit } = useTranslation(TRANSLATIONS_NAMESPACES.DEPOSIT);
+  const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
   const countryCode = useCountryCode();
   const { provider, methodType } = useLocalSearchParams<{ provider?: string; methodType?: string }>();
 
@@ -92,7 +93,7 @@ export default function DepositQuoteScreen() {
 
     try {
       if (!countryCode) {
-        Alert.alert('Error', 'User country not found. Please try logging in again.');
+        Alert.alert(tCommon('error'), tDeposit('userCountryNotFound'));
         return;
       }
 
@@ -107,7 +108,7 @@ export default function DepositQuoteScreen() {
       const koyweMethod = getKoywePaymentMethod(countryCode);
 
       if (!koyweMethod) {
-        Alert.alert('Error', 'Deposit not supported for your country');
+        Alert.alert(tCommon('error'), tDeposit('depositNotSupportedForCountry'));
         return;
       }
 
@@ -142,7 +143,7 @@ export default function DepositQuoteScreen() {
       });
     } catch (error: any) {
       console.error('Failed to create quote:', error);
-      Alert.alert('Error', error.message || 'Failed to create deposit quote. Please try again.');
+      Alert.alert(tCommon('error'), error.message);
       setShouldCheckBridgeKYC(false); // Reset on error
     }
   };
@@ -157,7 +158,7 @@ export default function DepositQuoteScreen() {
     // If KYC check failed, show error
     if (bridgeKYCStatus.isError) {
       console.error('[BRIDGE] KYC status check failed:', bridgeKYCStatus.error);
-      Alert.alert('Error', 'Failed to check KYC status. Please try again.');
+      Alert.alert(tCommon('error'), tDeposit('failedToCheckKycStatus'));
       setShouldCheckBridgeKYC(false);
       return;
     }
@@ -168,7 +169,7 @@ export default function DepositQuoteScreen() {
     // If terms URL fetch failed, show error
     if (bridgeTermsUrl.isError) {
       console.error('[BRIDGE] Terms URL fetch failed:', bridgeTermsUrl.error);
-      Alert.alert('Error', 'Failed to get Bridge terms URL. Please try again.');
+      Alert.alert(tCommon('error'), tDeposit('failedToGetBridgeTermsUrl'));
       setShouldCheckBridgeKYC(false);
       return;
     }

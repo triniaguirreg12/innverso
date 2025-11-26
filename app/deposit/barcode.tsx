@@ -39,9 +39,7 @@ export default function DepositBarcodeScreen() {
         <SafeAreaView className="flex-1 bg-transparent">
           <PrimaryAppBar title={tDeposit('barcodeTitle')} />
           <View className="flex-1 items-center justify-center px-5">
-            <Text className="text-center text-lg text-primary-50">
-              {tDeposit('error') || 'Error loading barcode'}
-            </Text>
+            <Text className="text-center text-lg text-primary-50">{tDeposit('barcodeLoadingError')}</Text>
           </View>
         </SafeAreaView>
       </BackgroundWrapper>
@@ -85,9 +83,7 @@ export default function DepositBarcodeScreen() {
               className="mb-6 w-full rounded-2xl p-5"
               style={{ backgroundColor: ComponentColors.secondary[500] + '0A' }}
             >
-              <Text className="mb-4 text-lg font-semibold text-primary-50">
-                {tDeposit('depositDetails')}
-              </Text>
+              <Text className="mb-4 text-lg font-semibold text-primary-50">{tDeposit('depositDetails')}</Text>
 
               <View className="space-y-3">
                 <View className="flex-row items-center justify-between">
@@ -130,4 +126,3 @@ export default function DepositBarcodeScreen() {
     </BackgroundWrapper>
   );
 }
-

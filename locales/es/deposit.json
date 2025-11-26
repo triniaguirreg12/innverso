@@ -79,5 +79,19 @@
   "barcodeTitle": "Código de barras",
   "barcodeSubtitle": "Muestra este código al cajero para realizar tu depósito",
   "barcodeCancel": "Cancelar depósito",
-  "selectYourAddress": "Selecciona tu dirección"
+  "barcodeLoadingError": "Error al cargar el código de barras",
+  "selectYourAddress": "Selecciona tu dirección",
+  "alertFailedToPickDocument": "Error al seleccionar el documento",
+  "orderIdNotFound": "No se encontró el ID de la orden",
+  "addressNotAvailable": "No se encontró la dirección",
+  "cannotOpenMapsApplication": "No se puede abrir la aplicación de mapas",
+  "errorOpeningMaps": "Error al abrir mapas",
+  "missingRetailerInformation": "No se encontró información del comercio",
+  "invalidQuoteId": "El ID de la cotización no es válido",
+  "userCountryNotFound": "No se encontró el país del usuario",
+  "depositNotSupportedForCountry": "El depósito no está soportado para tu país",
+  "failedToCheckKycStatus": "Error al verificar el estado de KYC.",
+  "failedToGetBridgeTermsUrl": "Error al obtener la URL de los términos de servicio",
+  "noRetailersFound": "No se encontraron comercios",
+  "noRetailersFoundDescription": "No se encontraron comercios cerca de tu ubicación. Por favor, intenta con una dirección diferente."
 }

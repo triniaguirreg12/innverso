@@ -13,14 +13,7 @@ import type { ParsedAddress, SearchedPlace } from '@/lib/types/geolocation';
 import { router } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  ActivityIndicator,
-  Keyboard,
-  Pressable,
-  Text,
-  TouchableWithoutFeedback,
-  View
-} from 'react-native';
+import { ActivityIndicator, Keyboard, Pressable, Text, TouchableWithoutFeedback, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Toast } from 'toastify-react-native';
 
@@ -167,19 +160,22 @@ export default function DepositAddressScreen() {
     [clearSearch]
   );
 
-  const handleZipCodeChange = useCallback((text: string) => {
-    setZipCode(text);
-    setZipCodeError('');
+  const handleZipCodeChange = useCallback(
+    (text: string) => {
+      setZipCode(text);
+      setZipCodeError('');
 
-    if (text.length > 0 && !hasSelectedFromList) {
-      setZipCodeError(tDeposit('zipCodeWithoutAddress'));
-      return;
-    }
+      if (text.length > 0 && !hasSelectedFromList) {
+        setZipCodeError(tDeposit('zipCodeWithoutAddress'));
+        return;
+      }
 
-    if (text.length > 0 && !US_ZIP_CODE_REGEX.test(text)) {
-      setZipCodeError(tDeposit('zipCodeError'));
-    }
-  }, [hasSelectedFromList, tDeposit]);
+      if (text.length > 0 && !US_ZIP_CODE_REGEX.test(text)) {
+        setZipCodeError(tDeposit('zipCodeError'));
+      }
+    },
+    [hasSelectedFromList, tDeposit]
+  );
 
   const handleClearAddress = useCallback(() => {
     setStreetAddress('');
@@ -227,21 +223,10 @@ export default function DepositAddressScreen() {
         })
       }
     });
-  }, [
-    streetAddress,
-    hasSelectedFromList,
-    parsedAddress,
-    zipCode,
-    selectedPlace,
-    router,
-    tDeposit
-  ]);
+  }, [streetAddress, hasSelectedFromList, parsedAddress, zipCode, selectedPlace, router, tDeposit]);
 
   const isFormValid =
-    streetAddress &&
-    hasSelectedFromList &&
-    parsedAddress &&
-    (!zipCode || US_ZIP_CODE_REGEX.test(zipCode));
+    streetAddress && hasSelectedFromList && parsedAddress && (!zipCode || US_ZIP_CODE_REGEX.test(zipCode));
 
   return (
     <BackgroundWrapper background={background}>
@@ -287,9 +272,7 @@ export default function DepositAddressScreen() {
                     >
                       {searchedPlaces.length > 0 ? (
                         <>
-                          <Text className="mb-1 text-sm text-gray-400">
-                            {tDeposit('selectYourAddress') || 'Selecciona tu dirección'}
-                          </Text>
+                          <Text className="mb-1 text-sm text-gray-400">{tDeposit('selectYourAddress')}</Text>
                           <View
                             style={{
                               height: searchedPlaces.length > 3 ? 180 : searchedPlaces.length * 60
@@ -331,9 +314,7 @@ export default function DepositAddressScreen() {
                     </View>
                   )}
 
-                  {addressError && (
-                    <Text className="mt-1 text-sm text-red-500">{addressError}</Text>
-                  )}
+                  {addressError && <Text className="mt-1 text-sm text-red-500">{addressError}</Text>}
 
                   {!hasSelectedFromList && streetAddress.length > 0 && !isSearching && !showSearchResults && (
                     <Text className="mt-1 text-sm text-red-500">{tDeposit('addressLengthError')}</Text>
@@ -359,7 +340,7 @@ export default function DepositAddressScreen() {
               <Button
                 className="py-3"
                 onPress={handleContinue}
-                title={tDeposit('tutorialNext') || 'Siguiente'}
+                title={tDeposit('tutorialNext')}
                 disabled={!isFormValid}
               />
             </View>
@@ -369,4 +350,3 @@ export default function DepositAddressScreen() {
     </BackgroundWrapper>
   );
 }
-

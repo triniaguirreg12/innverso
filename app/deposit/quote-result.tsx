@@ -8,7 +8,6 @@ import { DepositProvider } from '@/constants/deposit';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useAcceptDepositQuote } from '@/lib/api/deposit';
-import { useCountryCode } from '@/lib/store';
 import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -17,7 +16,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function DepositQuoteResultScreen() {
   const { t: tDeposit } = useTranslation(TRANSLATIONS_NAMESPACES.DEPOSIT);
-  const countryCode = useCountryCode();
+  const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
+
   const {
     quoteId,
     originalAmount,
@@ -49,7 +49,7 @@ export default function DepositQuoteResultScreen() {
 
   const handleConfirm = async () => {
     if (!quoteId) {
-      Alert.alert('Error', 'Invalid quote ID');
+      Alert.alert(tCommon('error'), tDeposit('invalidQuoteId'));
       return;
     }
 
@@ -142,7 +142,7 @@ export default function DepositQuoteResultScreen() {
         });
       }
 
-      Alert.alert('Error', error.message || 'Failed to process deposit. Please try again.');
+      Alert.alert(tCommon('error'), error.message);
     }
   };
 
