@@ -1,5 +1,6 @@
 import {
   acceptDepositQuote,
+  createBridgeKYC,
   createDepositQuote,
   getBridgeKYCStatus,
   getBridgeTermsOfServiceUrl,
@@ -7,8 +8,10 @@ import {
 } from '@/lib/services/deposit';
 import {
   AcceptQuoteResponse,
+  BridgeKYCResponse,
   BridgeKYCStatusResponse,
   BridgeTermsOfServiceUrlResponse,
+  CreateBridgeKYCRequest,
   CreateDepositQuoteRequest,
   DepositQuoteResponse,
   UploadPaymentReceiptRequest
@@ -23,18 +26,16 @@ import type { ApiErrorResponse } from 'apisauce';
 export function useCreateDepositQuote() {
   const queryClient = useQueryClient();
 
-  return useMutation<
-    DepositQuoteResponse,
-    ApiErrorResponse<DepositQuoteResponse>,
-    CreateDepositQuoteRequest
-  >({
-    mutationKey: ['createDepositQuote'],
-    mutationFn: (variables: CreateDepositQuoteRequest) => createDepositQuote(variables),
-    onSuccess: () => {
-      // Invalidate any relevant queries if needed
-      queryClient.invalidateQueries({ queryKey: ['/deposit/quote'] });
+  return useMutation<DepositQuoteResponse, ApiErrorResponse<DepositQuoteResponse>, CreateDepositQuoteRequest>(
+    {
+      mutationKey: ['createDepositQuote'],
+      mutationFn: (variables: CreateDepositQuoteRequest) => createDepositQuote(variables),
+      onSuccess: () => {
+        // Invalidate any relevant queries if needed
+        queryClient.invalidateQueries({ queryKey: ['/deposit/quote'] });
+      }
     }
-  });
+  );
 }
 
 /**
@@ -97,3 +98,18 @@ export function useBridgeTermsOfServiceUrl(enabled: boolean = true) {
   });
 }
 
+/**
+ * Hook to create Bridge KYC with signed agreement ID
+ * POST /kyc/bridge
+ */
+export function useCreateBridgeKYC() {
+  const queryClient = useQueryClient();
+
+  return useMutation<BridgeKYCResponse, ApiErrorResponse<BridgeKYCResponse>, CreateBridgeKYCRequest>({
+    mutationKey: ['createBridgeKYC'],
+    mutationFn: (variables: CreateBridgeKYCRequest) => createBridgeKYC(variables),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['bridgeKYCStatus'] });
+    }
+  });
+}

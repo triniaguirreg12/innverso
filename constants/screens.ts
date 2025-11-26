@@ -41,6 +41,7 @@ export const Screens = {
   DEPOSIT_INSTRUCTIONS: '/deposit/instructions',
   DEPOSIT_BARCODE: '/deposit/barcode',
   DEPOSIT_BRIDGE_WEBVIEW: '/deposit/bridge-webview',
+  DEPOSIT_BRIDGE_BANK_INSTRUCTIONS: '/deposit/bridge-bank-instructions',
   WITHDRAWAL_METHODS: '/withdrawal',
   WITHDRAWAL_QUOTE: '/withdrawal/quote',
   WITHDRAWAL_QUOTE_RESULT: '/withdrawal/quote-result',

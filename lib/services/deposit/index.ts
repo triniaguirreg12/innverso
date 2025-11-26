@@ -1,5 +1,6 @@
 export {
   acceptDepositQuote,
+  createBridgeKYC,
   createDepositQuote,
   getBridgeKYCStatus,
   getBridgeTermsOfServiceUrl,

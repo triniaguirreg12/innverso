@@ -16,7 +16,7 @@ import { getKoywePaymentMethod } from '@/lib/services/deposit';
 import { useCountryCode } from '@/lib/store';
 import { Currency } from '@/lib/types/deposit';
 import { router, useLocalSearchParams } from 'expo-router';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -49,13 +49,17 @@ export default function DepositQuoteScreen() {
   const createQuote = useCreateDepositQuote();
   const isBridgeProvider = provider === DepositProvider.BRIDGE;
 
-  // Bridge-specific hooks - enabled when user submits amount for Bridge
   const bridgeKYCStatus = useBridgeKYCStatus(isBridgeProvider && shouldCheckBridgeKYC);
-  const bridgeTermsUrl = useBridgeTermsOfServiceUrl(
-    isBridgeProvider && shouldCheckBridgeKYC && bridgeKYCStatus.isSuccess
-  );
 
-  // Clear error when amount changes after validation attempt
+  const shouldFetchTermsUrl =
+    isBridgeProvider &&
+    shouldCheckBridgeKYC &&
+    bridgeKYCStatus.isSuccess &&
+    !bridgeKYCStatus.isLoading &&
+    bridgeKYCStatus.data?.status !== 'APPROVED';
+
+  const bridgeTermsUrl = useBridgeTermsOfServiceUrl(shouldFetchTermsUrl);
+
   const handleAmountChange = (newAmount: number) => {
     setErrorMessage('');
     setAmount(newAmount);
@@ -64,17 +68,51 @@ export default function DepositQuoteScreen() {
   const handleCurrencySelect = (currency: Currency) => {
     setSelectedCurrency(currency);
     setShowCurrencyPicker(false);
-    setAmount(0); // Reset amount when currency changes
-    setErrorMessage(''); // Clear error when currency changes
-    setHasAttemptedSubmit(false); // Reset validation attempt flag
+    setAmount(0);
+    setErrorMessage('');
+    setHasAttemptedSubmit(false);
   };
+
+  // Helper function to create Bridge deposit quote
+  const createBridgeQuote = useCallback(async () => {
+    try {
+      if (!countryCode) {
+        Alert.alert(tCommon('error'), tDeposit('userCountryNotFound'));
+        return;
+      }
+
+      const quoteData = await createQuote.mutateAsync({
+        sourceCurrency: 'USD',
+        targetCurrency: 'USD',
+        type: 'bank-transfer',
+        sourceAmount: amount
+      });
+
+      router.push({
+        pathname: Screens.DEPOSIT_QUOTE_RESULT,
+        params: {
+          quoteId: quoteData.quoteId.toString(),
+          originalAmount: quoteData.amountInCurrency.toString(),
+          convertedAmount: quoteData.amountInUsd.toString(),
+          sourceCurrency: quoteData.currency,
+          targetCurrency: 'USD',
+          exchangeRate: quoteData.exchangeRate.toString(),
+          fee: quoteData.fee.toString(),
+          expirationTime: quoteData.expirationTime.toString(),
+          provider: provider || '',
+          methodType: methodType || ''
+        }
+      });
+    } catch (error: any) {
+      Alert.alert(tCommon('error'), error.message);
+    }
+  }, [countryCode, amount, createQuote, router, provider, methodType, tCommon, tDeposit]);
 
   const calculateQuote = async () => {
     if (amount <= 0) return;
 
     setHasAttemptedSubmit(true);
 
-    // Check minimum amount for selected currency
     const minimumAmount = MINIMUM_DEPOSIT_AMOUNTS[selectedCurrency];
     if (amount < minimumAmount) {
       setErrorMessage(
@@ -89,7 +127,7 @@ export default function DepositQuoteScreen() {
       return;
     }
 
-    setErrorMessage(''); // Clear error if validation passes
+    setErrorMessage('');
 
     try {
       if (!countryCode) {
@@ -97,14 +135,11 @@ export default function DepositQuoteScreen() {
         return;
       }
 
-      // Handle Bridge provider differently - no quote creation needed
       if (isBridgeProvider) {
-        // For Bridge, skip quote creation and go directly to KYC check
         setShouldCheckBridgeKYC(true);
-        return; // The useEffect will handle navigation after KYC check and URL fetch
+        return;
       }
 
-      // Handle Koywe provider (existing flow)
       const koyweMethod = getKoywePaymentMethod(countryCode);
 
       if (!koyweMethod) {
@@ -112,16 +147,13 @@ export default function DepositQuoteScreen() {
         return;
       }
 
-      // Determine source and target based on selected currency
       const isUSDSelected = selectedCurrency === 'USD';
 
       const quoteData = await createQuote.mutateAsync({
         sourceCurrency: isUSDSelected ? 'USD' : selectedCurrency,
         targetCurrency: isUSDSelected ? selectedCurrency : 'USD',
         type: 'bank-transfer',
-        ...(isUSDSelected
-          ? { targetAmount: amount } // User enters USD, wants CLP
-          : { sourceAmount: amount }), // User enters CLP, wants USD
+        ...(isUSDSelected ? { targetAmount: amount } : { sourceAmount: amount }),
         method: koyweMethod
       });
 
@@ -142,13 +174,12 @@ export default function DepositQuoteScreen() {
         }
       });
     } catch (error: any) {
-      console.error('Failed to create quote:', error);
       Alert.alert(tCommon('error'), error.message);
-      setShouldCheckBridgeKYC(false); // Reset on error
+      setShouldCheckBridgeKYC(false);
     }
   };
 
-  // Handle Bridge flow: Check KYC and get URL, then navigate to webview
+  // Handle Bridge flow: Check KYC status, then either create quote or show webview
   useEffect(() => {
     if (!isBridgeProvider || !shouldCheckBridgeKYC) return;
 
@@ -157,36 +188,43 @@ export default function DepositQuoteScreen() {
 
     // If KYC check failed, show error
     if (bridgeKYCStatus.isError) {
-      console.error('[BRIDGE] KYC status check failed:', bridgeKYCStatus.error);
       Alert.alert(tCommon('error'), tDeposit('failedToCheckKycStatus'));
       setShouldCheckBridgeKYC(false);
       return;
     }
 
-    // Wait for terms URL fetch
-    if (bridgeTermsUrl.isLoading) return;
-
-    // If terms URL fetch failed, show error
-    if (bridgeTermsUrl.isError) {
-      console.error('[BRIDGE] Terms URL fetch failed:', bridgeTermsUrl.error);
-      Alert.alert(tCommon('error'), tDeposit('failedToGetBridgeTermsUrl'));
+    // If KYC is APPROVED, skip webview and create quote directly
+    if (bridgeKYCStatus.isSuccess && bridgeKYCStatus.data?.status === 'APPROVED') {
+      createBridgeQuote();
       setShouldCheckBridgeKYC(false);
       return;
     }
 
-    // Both checks succeeded, navigate to webview
-    if (bridgeKYCStatus.isSuccess && bridgeTermsUrl.isSuccess && bridgeTermsUrl.data?.url) {
-      console.log('[BRIDGE] Navigating to webview with URL:', bridgeTermsUrl.data.url);
-      router.push({
-        pathname: Screens.DEPOSIT_BRIDGE_WEBVIEW,
-        params: {
-          depositUrl: bridgeTermsUrl.data.url,
-          amount: amount.toString(),
-          currency: selectedCurrency
-        }
-      });
-      // Reset state
-      setShouldCheckBridgeKYC(false);
+    // If KYC is NOT APPROVED, wait for terms URL and navigate to webview
+    if (bridgeKYCStatus.isSuccess && bridgeKYCStatus.data?.status !== 'APPROVED') {
+      // Wait for terms URL fetch
+      if (bridgeTermsUrl.isLoading) return;
+
+      // If terms URL fetch failed, show error
+      if (bridgeTermsUrl.isError) {
+        Alert.alert(tCommon('error'), tDeposit('failedToGetBridgeTermsUrl'));
+        setShouldCheckBridgeKYC(false);
+        return;
+      }
+
+      // Navigate to webview for terms acceptance
+      if (bridgeTermsUrl.isSuccess && bridgeTermsUrl.data?.url) {
+        router.push({
+          pathname: Screens.DEPOSIT_BRIDGE_WEBVIEW,
+          params: {
+            depositUrl: bridgeTermsUrl.data.url,
+            amount: amount.toString(),
+            currency: selectedCurrency
+          }
+        });
+        // Reset state
+        setShouldCheckBridgeKYC(false);
+      }
     }
   }, [
     isBridgeProvider,
@@ -194,12 +232,15 @@ export default function DepositQuoteScreen() {
     bridgeKYCStatus.isLoading,
     bridgeKYCStatus.isSuccess,
     bridgeKYCStatus.isError,
+    bridgeKYCStatus.data,
     bridgeTermsUrl.isLoading,
     bridgeTermsUrl.isSuccess,
     bridgeTermsUrl.isError,
     bridgeTermsUrl.data,
     amount,
-    selectedCurrency
+    selectedCurrency,
+    createBridgeQuote,
+    router
   ]);
 
   return (
@@ -280,7 +321,7 @@ export default function DepositQuoteScreen() {
               className="py-5"
               title={
                 createQuote.isPending || bridgeKYCStatus.isLoading || bridgeTermsUrl.isLoading
-                  ? 'Loading...'
+                  ? tCommon('loading')
                   : tDeposit('calculateQuote')
               }
               onPress={calculateQuote}

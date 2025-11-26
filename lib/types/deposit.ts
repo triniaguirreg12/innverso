@@ -201,3 +201,14 @@ export interface BridgeKYCStatusResponse {
 export interface BridgeTermsOfServiceUrlResponse {
   url: string;
 }
+
+// Bridge KYC Creation Request
+export interface CreateBridgeKYCRequest {
+  signedAgreementId: string;
+}
+
+// Bridge KYC Creation Response
+export interface BridgeKYCResponse {
+  id?: string;
+  status?: string;
+}
