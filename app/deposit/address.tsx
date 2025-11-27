@@ -5,6 +5,7 @@ import Button from '@/components/common/Button';
 import { BaseInput } from '@/components/common/Input/BaseInput';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { ComponentColors } from '@/constants/Colors';
+import { US_STATE_REGEX, US_ZIP_CODE_REGEX } from '@/constants/auth';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useSearchPlace } from '@/lib/api/geolocation';
@@ -15,10 +16,6 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Keyboard, Pressable, Text, TouchableWithoutFeedback, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Toast } from 'toastify-react-native';
-
-// US Zip code regex: 5 digits or 5+4 format
-const US_ZIP_CODE_REGEX = /^\d{5}(-\d{4})?$/;
 
 export default function DepositAddressScreen() {
   const { t: tDeposit } = useTranslation(TRANSLATIONS_NAMESPACES.DEPOSIT);
@@ -94,7 +91,7 @@ export default function DepositAddressScreen() {
       city = secondaryParts[0];
 
       const statePart = secondaryParts[1];
-      const stateMatch = statePart.match(/^([A-Z]{2})\s+(\d{5})$/);
+      const stateMatch = statePart.match(US_STATE_REGEX);
       if (stateMatch) {
         region = stateMatch[1];
         postalCode = stateMatch[2];

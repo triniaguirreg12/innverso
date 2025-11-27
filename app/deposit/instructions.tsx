@@ -10,7 +10,6 @@ import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useCreateCashDeposit } from '@/lib/api/deposit/useCashDeposit';
 import type { Retailer } from '@/lib/types/deposit';
 import { Image } from 'expo-image';
-import * as Linking from 'expo-linking';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -32,7 +31,6 @@ export default function DepositInstructionsScreen() {
   const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
   const { retailer, address } = useLocalSearchParams<{ retailer?: string; address?: string }>();
   const [isCreatingDeposit, setIsCreatingDeposit] = useState(false);
-
   const createCashDeposit = useCreateCashDeposit();
 
   const retailerData: Retailer | null = useMemo(() => {
@@ -52,28 +50,6 @@ export default function DepositInstructionsScreen() {
       return null;
     }
   }, [address]);
-
-  const handleGetDirections = useCallback(async () => {
-    if (!addressData || !addressData.fullAddress) {
-      Alert.alert(tCommon('error'), tDeposit('addressNotAvailable'));
-      return;
-    }
-
-    const address = encodeURIComponent(addressData.fullAddress);
-    const url = `https://maps.google.com/?daddr=${address}`; //verificar esto
-
-    try {
-      const supported = await Linking.canOpenURL(url);
-      if (supported) {
-        await Linking.openURL(url);
-      } else {
-        Alert.alert(tCommon('error'), tDeposit('cannotOpenMapsApplication'));
-      }
-    } catch (error) {
-      console.error('Error opening maps:', error);
-      Alert.alert(tCommon('error'), tDeposit('errorOpeningMaps'));
-    }
-  }, [addressData]);
 
   const handleSeeTutorial = useCallback(() => {
     router.back();
@@ -120,7 +96,7 @@ export default function DepositInstructionsScreen() {
   return (
     <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
-        <PrimaryAppBar title={tDeposit('depositTitle')} buildDefaultLeading={false} />
+        <PrimaryAppBar title={tDeposit('depositTitle')} />
         <View className="flex-1">
           <SafeAreaScrollView className="flex-1 px-5 pt-4">
             {/* Retailer Info */}
@@ -163,14 +139,6 @@ export default function DepositInstructionsScreen() {
 
               {renderStep(4, tDeposit('movemoneyStep4'))}
               {renderStep(5, tDeposit('movemoneyStep5'))}
-
-              {/* Directions Button */}
-              <Button
-                className="mt-4 py-3"
-                title={tDeposit('movemoneyBarcodeDirections')}
-                onPress={handleGetDirections}
-                intent="primary"
-              />
 
               {/* See Tutorial Link */}
               <Pressable onPress={handleSeeTutorial} className="mt-4 items-center">

@@ -95,7 +95,6 @@ export default function DepositQuoteResultScreen() {
       else if (provider === DepositProvider.BRIDGE) {
         if (result.action === 'redirect') {
           // Bridge: WebView payment flow
-          console.log('[QUOTE_RESULT] Bridge WebView flow, URL:', result.redirect.url);
           router.push({
             pathname: Screens.DEPOSIT_BRIDGE_WEBVIEW,
             params: {
