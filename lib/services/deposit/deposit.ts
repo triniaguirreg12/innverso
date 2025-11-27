@@ -3,6 +3,10 @@ import { REQUEST_ID_HEADER } from '@/constants/auth';
 import { authActions } from '@/lib/store';
 import {
   AcceptQuoteResponse,
+  BridgeKYCResponse,
+  BridgeKYCStatusResponse,
+  BridgeTermsOfServiceUrlResponse,
+  CreateBridgeKYCRequest,
   CreateDepositQuoteRequest,
   DepositQuoteResponse,
   UploadPaymentReceiptRequest
@@ -32,16 +36,7 @@ export const createDepositQuote = async (data: CreateDepositQuoteRequest): Promi
  * POST /deposit/quote/:quoteId/order
  */
 export const acceptDepositQuote = async (quoteId: number): Promise<AcceptQuoteResponse> => {
-  console.log('[DEPOSIT] Accepting quote:', quoteId);
   const response = await api.post<AcceptQuoteResponse>(`/deposit/quote/${quoteId}/order`);
-
-  console.log('[DEPOSIT] Accept quote response:', {
-    ok: response.ok,
-    status: response.status,
-    problem: response.problem,
-    data: response.data,
-    originalError: response.originalError
-  });
 
   const requestId = response.headers?.[REQUEST_ID_HEADER];
   if (requestId) {
@@ -49,17 +44,8 @@ export const acceptDepositQuote = async (quoteId: number): Promise<AcceptQuoteRe
   }
 
   if (response.ok && response.data) {
-    console.log('[DEPOSIT] Quote accepted successfully:', response.data);
     return response.data;
   }
-
-  // Log full error details
-  console.error('[DEPOSIT] Accept quote failed:', {
-    status: response.status,
-    problem: response.problem,
-    data: response.data,
-    originalError: response.originalError
-  });
 
   throw new Error(response.problem || 'Failed to accept deposit quote');
 };
@@ -89,4 +75,63 @@ export const uploadPaymentReceipt = async ({ orderId, file }: UploadPaymentRecei
   }
 
   throw new Error(response.problem || 'Failed to upload payment receipt');
+};
+
+/**
+ * Get Bridge KYC status
+ * GET /kyc/bridge
+ */
+export const getBridgeKYCStatus = async (): Promise<BridgeKYCStatusResponse> => {
+  const response = await api.get<BridgeKYCStatusResponse>(`/kyc/bridge`);
+
+  const requestId = response.headers?.[REQUEST_ID_HEADER];
+  if (requestId) {
+    authActions.setRequestId(requestId);
+  }
+
+  if (response.ok && response.data) {
+    return response.data;
+  }
+
+  throw new Error(response.problem || 'Failed to get Bridge KYC status');
+};
+
+/**
+ * Get Bridge terms of service URL
+ * GET /payment_gateway/bridge/terms_of_service_url
+ */
+export const getBridgeTermsOfServiceUrl = async (): Promise<BridgeTermsOfServiceUrlResponse> => {
+  const response = await api.get<BridgeTermsOfServiceUrlResponse>(
+    `/payment_gateway/bridge/terms_of_service_url`
+  );
+
+  const requestId = response.headers?.[REQUEST_ID_HEADER];
+  if (requestId) {
+    authActions.setRequestId(requestId);
+  }
+
+  if (response.ok && response.data) {
+    return response.data;
+  }
+
+  throw new Error(response.problem || 'Failed to get Bridge terms of service URL');
+};
+
+/**
+ * Create Bridge KYC with signed agreement ID
+ * POST /kyc/bridge
+ */
+export const createBridgeKYC = async (data: CreateBridgeKYCRequest): Promise<BridgeKYCResponse> => {
+  const response = await api.post<BridgeKYCResponse, CreateBridgeKYCRequest>(`/kyc/bridge`, data);
+
+  const requestId = response.headers?.[REQUEST_ID_HEADER];
+  if (requestId) {
+    authActions.setRequestId(requestId);
+  }
+
+  if (response.ok && response.data) {
+    return response.data;
+  }
+
+  throw new Error(response.problem || 'Failed to create Bridge KYC');
 };

@@ -19,6 +19,15 @@ export const COUNTRY_CURRENCY_MAP: Record<string, Currency> = {
 };
 export const EXCHANGE_RATE = 1000; // 1 USD = 1000 CLP
 
+export const MINIMUM_DEPOSIT_AMOUNTS: Record<Currency, number> = {
+  USD: 10,
+  ARS: 25000,
+  CLP: 20000,
+  MXN: 10000,
+  PEN: 100,
+  COP: 0
+};
+
 // Deposit provider types
 export enum DepositProvider {
   KOYWE = 'KOYWE',

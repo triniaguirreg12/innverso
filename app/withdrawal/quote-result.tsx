@@ -148,12 +148,11 @@ export default function WithdrawalQuoteResultScreen() {
         router.push({
           pathname: Screens.PURCHASE_CONFIRMATIONS,
           params: {
-            confirmationTitleText: tWithdrawal('withdrawalConfirmationTitle') || 'Withdrawal Successful',
-            confirmationDescriptionText:
-              tWithdrawal('withdrawalConfirmationDescription', {
-                amount: formattedAmount,
-                currency: selectedCurrency
-              }) || `Successfully withdrew ${formattedAmount} ${selectedCurrency}`,
+            confirmationTitleText: tWithdrawal('withdrawalConfirmationTitle'),
+            confirmationDescriptionText: tWithdrawal('withdrawalConfirmationDescription', {
+              amount: formattedAmount,
+              currency: selectedCurrency
+            }),
             status: PurchaseStatus.SUCCESS
           }
         });
@@ -181,12 +180,11 @@ export default function WithdrawalQuoteResultScreen() {
         router.push({
           pathname: Screens.PURCHASE_CONFIRMATIONS,
           params: {
-            confirmationTitleText: tWithdrawal('withdrawalConfirmationTitle') || 'Withdrawal Successful',
-            confirmationDescriptionText:
-              tWithdrawal('withdrawalConfirmationDescription', {
-                amount: formattedAmount,
-                currency: selectedCurrency
-              }) || `Successfully withdrew ${formattedAmount} ${selectedCurrency}`,
+            confirmationTitleText: tWithdrawal('withdrawalConfirmationTitle'),
+            confirmationDescriptionText: tWithdrawal('withdrawalConfirmationDescription', {
+              amount: formattedAmount,
+              currency: selectedCurrency
+            }),
             status: PurchaseStatus.SUCCESS
           }
         });
@@ -214,12 +212,11 @@ export default function WithdrawalQuoteResultScreen() {
         router.push({
           pathname: Screens.PURCHASE_CONFIRMATIONS,
           params: {
-            confirmationTitleText: tWithdrawal('withdrawalConfirmationTitle') || 'Withdrawal Successful',
-            confirmationDescriptionText:
-              tWithdrawal('withdrawalConfirmationDescription', {
-                amount: formattedAmount,
-                currency: selectedCurrency
-              }) || `Successfully withdrew ${formattedAmount} ${selectedCurrency}`,
+            confirmationTitleText: tWithdrawal('withdrawalConfirmationTitle'),
+            confirmationDescriptionText: tWithdrawal('withdrawalConfirmationDescription', {
+              amount: formattedAmount,
+              currency: selectedCurrency
+            }),
             status: PurchaseStatus.SUCCESS
           }
         });
@@ -227,8 +224,8 @@ export default function WithdrawalQuoteResultScreen() {
     } catch (error) {
       console.error('[handleConfirm] Error:', error);
       Alert.alert(
-        tWithdrawal('errorTitle') || 'Error',
-        error instanceof Error ? error.message : tWithdrawal('errorMessage') || 'An error occurred'
+        tWithdrawal('errorTitle'),
+        error instanceof Error ? error.message : tWithdrawal('errorMessage')
       );
     }
   };
@@ -246,21 +243,19 @@ export default function WithdrawalQuoteResultScreen() {
               {/* Bank Info Card */}
               <View className="rounded-3xl border border-white/20 bg-black/40 p-5">
                 <Text className="mb-2 text-sm font-normal text-primary-50/70">
-                  {tWithdrawal('bankAccount') || 'Bank Account'}
+                  {tWithdrawal('bankAccount')}
                 </Text>
                 <Text className="text-base font-semibold text-white">{bankName}</Text>
               </View>
 
               {/* Quote Result Card */}
               <View className="rounded-3xl border border-white/20 bg-black/40 p-5">
-                <Text className="mb-4 text-xl font-medium text-white">
-                  {tWithdrawal('quoteResult') || 'Withdrawal Details'}
-                </Text>
+                <Text className="mb-4 text-xl font-medium text-white">{tWithdrawal('quoteResult')}</Text>
 
                 <View className="space-y-3">
                   <View className="flex-row items-center justify-between">
                     <Text className="text-sm font-normal text-primary-50/70">
-                      {tWithdrawal('youWithdraw') || 'You Withdraw'}
+                      {tWithdrawal('youWithdraw')}
                     </Text>
                     <Text className="text-base font-semibold text-white">
                       {formatCurrency(displayAmount, selectedCurrency)} {selectedCurrency}
@@ -271,7 +266,7 @@ export default function WithdrawalQuoteResultScreen() {
 
                   <View className="flex-row items-center justify-between">
                     <Text className="text-sm font-normal text-primary-50/70">
-                      {tWithdrawal('transactionFee') || 'Transaction Fee'}
+                      {tWithdrawal('transactionFee')}
                     </Text>
                     <Text className="text-base font-semibold text-white">
                       {formatCurrency(fee, 'USD')} USD
@@ -282,7 +277,7 @@ export default function WithdrawalQuoteResultScreen() {
 
                   <View className="flex-row items-center justify-between">
                     <Text className="text-sm font-normal text-primary-50/70">
-                      {tWithdrawal('exchangeRate') || 'Exchange Rate'}
+                      {tWithdrawal('exchangeRate')}
                     </Text>
                     <Text className="text-base font-semibold text-white">
                       1 USD = {formatCurrency(rate, targetCurrency)} {targetCurrency}
@@ -293,7 +288,7 @@ export default function WithdrawalQuoteResultScreen() {
 
                   <View className="flex-row items-center justify-between">
                     <Text className="text-sm font-normal text-primary-50/70">
-                      {tWithdrawal('youReceive') || 'You Receive'}
+                      {tWithdrawal('youReceive')}
                     </Text>
                     <Text className="text-lg font-bold text-white">
                       {formatCurrency(displayReceiveAmount, displayReceiveCurrency)} {displayReceiveCurrency}
@@ -302,7 +297,7 @@ export default function WithdrawalQuoteResultScreen() {
 
                   <View className="mt-3 rounded-xl bg-primary-50/10 p-3">
                     <Text className="text-xs font-normal text-primary-50/70">
-                      {tWithdrawal('quoteExpiry') || 'This quote is valid for 5 minutes'}
+                      {tWithdrawal('quoteExpiry')}
                     </Text>
                   </View>
                 </View>
@@ -312,7 +307,7 @@ export default function WithdrawalQuoteResultScreen() {
           <View className="px-7 pb-5">
             <Button
               className="py-5"
-              title={tWithdrawal('withdrawMoney') || 'Confirm Withdrawal'}
+              title={tWithdrawal('withdrawMoney')}
               onPress={handleConfirm}
               intent="primary"
               disabled={

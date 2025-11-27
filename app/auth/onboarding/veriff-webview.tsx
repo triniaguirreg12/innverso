@@ -27,44 +27,36 @@ export default function VeriffWebViewScreen() {
     (async () => {
       try {
         const cameraStatus = await requestCameraPermission();
-        
+
         const audioStatus = await Audio.requestPermissionsAsync();
         setAudioPermissionStatus(audioStatus.status);
 
         if (cameraStatus.granted && audioStatus.granted) {
           setPermissionsGranted(true);
         } else {
-          Alert.alert(
-            tAuth('permissionsRequired') || 'Permissions Required',
-            tAuth('cameraAndMicrophoneNeeded') || 'Camera and microphone access is required for identity verification. Please enable these permissions in your device settings.',
-            [
-              {
-                text: tCommon('cancel') || 'Cancel',
-                style: 'cancel',
-                onPress: () => router.back()
-              },
-              {
-                text: tCommon('retry') || 'Retry',
-                onPress: () => {
-                  setIsRequestingPermissions(true);
-                  requestCameraPermission();
-                }
+          Alert.alert(tAuth('permissionsRequired'), tAuth('cameraAndMicrophoneNeeded'), [
+            {
+              text: tCommon('cancel'),
+              style: 'cancel',
+              onPress: () => router.back()
+            },
+            {
+              text: tCommon('retry'),
+              onPress: () => {
+                setIsRequestingPermissions(true);
+                requestCameraPermission();
               }
-            ]
-          );
+            }
+          ]);
         }
       } catch (error) {
         console.error('Error requesting permissions:', error);
-        Alert.alert(
-          tCommon('error') || 'Error',
-          tAuth('permissionError') || 'Failed to request permissions. Please try again.',
-          [
-            {
-              text: tCommon('ok') || 'OK',
-              onPress: () => router.back()
-            }
-          ]
-        );
+        Alert.alert(tCommon('error'), tAuth('permissionError'), [
+          {
+            text: tCommon('ok'),
+            onPress: () => router.back()
+          }
+        ]);
       } finally {
         setIsRequestingPermissions(false);
       }
@@ -73,7 +65,7 @@ export default function VeriffWebViewScreen() {
 
   const handleWebViewNavigationStateChange = useCallback((navState: any) => {
     const url = navState.url.toLowerCase();
-    if (url === process.env.EXPO_PUBLIC_VERIFF_URL || url === "https://www.veriff.com/") {
+    if (url === process.env.EXPO_PUBLIC_VERIFF_URL || url === 'https://www.veriff.com/') {
       router.replace(Screens.AUTH_ONBOARDING_PROCESSING_VERIFICATION);
     }
   }, []);
@@ -88,9 +80,7 @@ export default function VeriffWebViewScreen() {
           </LoadingWrapper>
         ) : !permissionsGranted ? (
           <View className="flex-1 items-center justify-center px-6">
-            <Text className="text-center text-lg text-white">
-              {tAuth('permissionsNotGranted') || 'Permissions are required to continue with identity verification.'}
-            </Text>
+            <Text className="text-center text-lg text-white">{tAuth('permissionsNotGranted')}</Text>
           </View>
         ) : (
           <WebView
@@ -99,7 +89,7 @@ export default function VeriffWebViewScreen() {
             originWhitelist={['*']}
             onLoadStart={() => console.log('Veriff WebView loading started')}
             onLoadEnd={() => console.log('Veriff WebView loading ended')}
-            onError={(syntheticEvent) => {
+            onError={syntheticEvent => {
               const { nativeEvent } = syntheticEvent;
               console.error('WebView error: ', nativeEvent);
             }}

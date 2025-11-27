@@ -35,7 +35,7 @@ export default function KadoWebViewScreen() {
         router.replace({
           pathname: Screens.PURCHASE_CONFIRMATIONS,
           params: {
-            confirmationTitleText: tWithdrawal('withdrawalConfirmationTitle') || 'Withdrawal Successful',
+            confirmationTitleText: tWithdrawal('withdrawalConfirmationTitle'),
             confirmationDescriptionText: tWithdrawal('withdrawalConfirmationDescription', {
               amount: amount,
               currency: currency
@@ -50,8 +50,8 @@ export default function KadoWebViewScreen() {
         router.replace({
           pathname: Screens.PURCHASE_CONFIRMATIONS,
           params: {
-            confirmationTitleText: tWithdrawal('withdrawalFailed') || 'Withdrawal Failed',
-            confirmationDescriptionText: tWithdrawal('withdrawalFailedDescription') || 'The withdrawal could not be completed',
+            confirmationTitleText: tWithdrawal('withdrawalFailedTitle'),
+            confirmationDescriptionText: tWithdrawal('withdrawalFailedDescription'),
             status: PurchaseStatus.ERROR
           }
         });
@@ -71,7 +71,7 @@ export default function KadoWebViewScreen() {
   return (
     <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
-        <PrimaryAppBar title={tWithdrawal('withdrawalTitle') || 'Withdrawal'} />
+        <PrimaryAppBar title={tWithdrawal('withdrawalTitle')} />
         <View className="flex-1">
           {isLoading && (
             <View className="absolute z-10 h-full w-full">
@@ -102,4 +102,3 @@ export default function KadoWebViewScreen() {
     </BackgroundWrapper>
   );
 }
-

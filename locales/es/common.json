@@ -39,5 +39,7 @@
   "success": "Éxito",
   "copiedToClipboard": "copiado al portapapeles",
   "processing": "Procesando...",
-  "goToDashboard": "Ir al inicio"
+  "goToDashboard": "Ir al inicio",
+  "withdraw": "Retirar",
+  "deposit": "Depositar"
 }

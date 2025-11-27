@@ -78,7 +78,12 @@ export const getCoordinatesFromAddress = async (
 
   const zipCode = zipCodeComponent?.long_name ?? '';
 
+  const latitude = firstResult.geometry?.location?.lat;
+  const longitude = firstResult.geometry?.location?.lng;
+
   return {
-    zipCode
+    zipCode,
+    latitude,
+    longitude
   };
 };

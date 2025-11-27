@@ -167,6 +167,7 @@ function RootLayoutNav({ isSignedIn }: { isSignedIn: boolean }) {
               <Stack.Screen name="deposit/quote" />
               <Stack.Screen name="deposit/quote-result" />
               <Stack.Screen name="deposit/koywe-webview" />
+              <Stack.Screen name="deposit/bridge-webview" />
               <Stack.Screen name="deposit/receipt" />
               <Stack.Screen name="deposit/success" />
               <Stack.Screen name="withdrawal/index" />

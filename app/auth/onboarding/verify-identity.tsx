@@ -42,10 +42,7 @@ export default function VerifyIdentityScreen() {
       setIsVerifying(false);
       console.error('Verification error:', error);
 
-      Alert.alert(
-        tCommon('error') || 'Error',
-        tCommon('somethingWentWrong') || 'Algo salió mal. Por favor intenta de nuevo.'
-      );
+      Alert.alert(tCommon('error'), tCommon('somethingWentWrong'));
     }
   }, [requestVerification, router, tCommon]);
 

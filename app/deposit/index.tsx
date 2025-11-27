@@ -42,7 +42,7 @@ export default function DepositMethodsScreen() {
           provider: DepositProvider.CFX,
           methodType: DepositMethodType.CASH,
           title: tDeposit('cashDeposit'),
-          description: tDeposit('cashDepositCfxDescription')
+          description: tDeposit('processingTime')
         };
       }
 
@@ -51,8 +51,8 @@ export default function DepositMethodsScreen() {
           id: 'bridge-bank',
           provider: DepositProvider.BRIDGE,
           methodType: DepositMethodType.BANK,
-          title: tDeposit('bankDeposit'),
-          description: tDeposit('bankDepositBridgeDescription')
+          title: tDeposit('bankDepositBridgeDescription'),
+          description: tDeposit('processingTime')
         };
       }
 
@@ -68,6 +68,14 @@ export default function DepositMethodsScreen() {
   }, [countryCode, tDeposit]);
 
   const handleDepositMethodPress = (methodOption: DepositMethodOption) => {
+    // CFX cash deposits skip quote flow and go directly to address selection
+    if (methodOption.provider === DepositProvider.CFX && methodOption.methodType === DepositMethodType.CASH) {
+      router.push({
+        pathname: Screens.DEPOSIT_ADDRESS
+      });
+      return;
+    }
+
     // Navigate to quote screen with provider and method info
     router.push({
       pathname: Screens.DEPOSIT_QUOTE,

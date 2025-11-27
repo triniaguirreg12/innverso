@@ -1,4 +1,11 @@
-export { acceptDepositQuote, createDepositQuote, uploadPaymentReceipt } from './deposit';
+export {
+  acceptDepositQuote,
+  createBridgeKYC,
+  createDepositQuote,
+  getBridgeKYCStatus,
+  getBridgeTermsOfServiceUrl,
+  uploadPaymentReceipt
+} from './deposit';
 export {
   getKoywePaymentMethod,
   getMinimumDepositAmount,

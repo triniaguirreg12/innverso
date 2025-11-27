@@ -83,7 +83,7 @@ export function Modal({
             <View className="mt-6 h-28 flex-col gap-y-3">
               {showCancelButton ? (
                 <Button
-                  title={cancelLabel || 'Depositar'}
+                  title={cancelLabel}
                   onPress={onCancel || handleClose}
                   intent="secondary"
                   width="full"
@@ -91,12 +91,7 @@ export function Modal({
               ) : null}
 
               {showAcceptButton ? (
-                <Button
-                  title={acceptLabel || 'Retirar'}
-                  onPress={onAccept || handleClose}
-                  intent="primary"
-                  width="full"
-                />
+                <Button title={acceptLabel} onPress={onAccept || handleClose} intent="primary" width="full" />
               ) : null}
             </View>
           ) : null}

@@ -18,8 +18,8 @@ import {
   isKoyweWithdrawalSupported,
   validateWithdrawalAmount
 } from '@/lib/services/withdrawal';
-import { WithdrawalTransferMethod } from '@/lib/types/withdrawal';
 import { authActions, useCurrentBalance } from '@/lib/store';
+import { WithdrawalTransferMethod } from '@/lib/types/withdrawal';
 import { BankAccount, BankAccountType } from '@/lib/types/withdrawal';
 import { router } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -176,7 +176,7 @@ export default function WithdrawalQuoteScreen() {
               {/* Bank Account Selector */}
               <View>
                 <Text className="mb-2 text-base font-medium text-primary-50">
-                  {tWithdrawal('selectBankAccount') || 'Select Bank Account'}
+                  {tWithdrawal('selectBankAccount')}
                 </Text>
                 {loadingBanks ? (
                   <View className="flex-row items-center justify-center rounded-full bg-secondary-gray px-4 py-4">
@@ -332,7 +332,7 @@ export default function WithdrawalQuoteScreen() {
                   />
                 </View>
                 <Text className="mt-2 text-sm font-normal text-primary-50/50">
-                  {tWithdrawal('availableBalance') || 'Available'}: ${currentBalance.toFixed(2)} USD
+                  {tWithdrawal('availableBalance')}: ${currentBalance.toFixed(2)} USD
                 </Text>
               </View>
             </View>

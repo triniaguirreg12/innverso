@@ -8,7 +8,6 @@ import { DepositProvider } from '@/constants/deposit';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useAcceptDepositQuote } from '@/lib/api/deposit';
-import { useCountryCode } from '@/lib/store';
 import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -17,7 +16,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function DepositQuoteResultScreen() {
   const { t: tDeposit } = useTranslation(TRANSLATIONS_NAMESPACES.DEPOSIT);
-  const countryCode = useCountryCode();
+  const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
+
   const {
     quoteId,
     originalAmount,
@@ -49,22 +49,17 @@ export default function DepositQuoteResultScreen() {
 
   const handleConfirm = async () => {
     if (!quoteId) {
-      Alert.alert('Error', 'Invalid quote ID');
+      Alert.alert(tCommon('error'), tDeposit('invalidQuoteId'));
       return;
     }
 
-    console.log('[QUOTE_RESULT] Starting quote acceptance, quoteId:', quoteId);
-
     try {
       const result = await acceptQuote.mutateAsync(parseInt(quoteId as string));
-
-      console.log('[QUOTE_RESULT] Quote accepted, result:', JSON.stringify(result, null, 2));
 
       // Handle Koywe provider (CL, PE, MX, AR)
       if (provider === DepositProvider.KOYWE) {
         if (result.action === 'redirect') {
           // Chile: WebView payment flow
-          console.log('[QUOTE_RESULT] Koywe Chile WebView flow, URL:', result.redirect.url);
           router.push({
             pathname: Screens.DEPOSIT_KOYWE_WEBVIEW,
             params: {
@@ -75,7 +70,6 @@ export default function DepositQuoteResultScreen() {
           });
         } else if (result.action === 'pay_with_bank') {
           // Peru, Mexico, Argentina: Manual bank transfer
-          console.log('[QUOTE_RESULT] Koywe bank transfer flow for PE/MX/AR');
           router.push({
             pathname: Screens.DEPOSIT_RECEIPT,
             params: {
@@ -88,7 +82,6 @@ export default function DepositQuoteResultScreen() {
       }
       // Handle CFX provider (USA - Cash)
       else if (provider === DepositProvider.CFX && result.action === 'pay_with_bank') {
-        console.log('[QUOTE_RESULT] CFX cash deposit flow');
         router.push({
           pathname: Screens.DEPOSIT_CASH_INSTRUCTIONS,
           params: {
@@ -99,36 +92,33 @@ export default function DepositQuoteResultScreen() {
         });
       }
       // Handle Bridge provider (USA - Bank)
-      else if (provider === DepositProvider.BRIDGE && result.action === 'pay_with_bank') {
-        console.log('[QUOTE_RESULT] Bridge bank transfer flow');
-        router.push({
-          pathname: Screens.DEPOSIT_RECEIPT,
-          params: {
-            bankDetails: JSON.stringify(result.bank_params),
-            sourceCurrency: sourceCurrency as string,
-            targetCurrency: targetCurrency as string
-          }
-        });
+      else if (provider === DepositProvider.BRIDGE) {
+        if (result.action === 'redirect') {
+          // Bridge: WebView payment flow
+          router.push({
+            pathname: Screens.DEPOSIT_BRIDGE_WEBVIEW,
+            params: {
+              depositUrl: result.redirect.url,
+              amount: originalAmount as string,
+              currency: sourceCurrency as string
+            }
+          });
+        } else if (result.action === 'pay_with_bank') {
+          // Bridge: Bank transfer instructions screen
+          router.push({
+            pathname: Screens.DEPOSIT_BRIDGE_BANK_INSTRUCTIONS,
+            params: {
+              bankDetails: JSON.stringify(result.bank_params),
+              sourceCurrency: sourceCurrency as string,
+              targetCurrency: targetCurrency as string,
+              originalAmount: originalAmount as string,
+              fee: fee as string
+            }
+          });
+        }
       }
     } catch (error: any) {
-      console.error('[QUOTE_RESULT] Error accepting quote:', {
-        message: error.message,
-        name: error.name,
-        stack: error.stack,
-        fullError: JSON.stringify(error, Object.getOwnPropertyNames(error))
-      });
-
-      // Try to get more details from the mutation error
-      if (acceptQuote.error) {
-        console.error('[QUOTE_RESULT] Mutation error details:', {
-          status: acceptQuote.error.status,
-          problem: acceptQuote.error.problem,
-          data: acceptQuote.error.data,
-          originalError: acceptQuote.error.originalError
-        });
-      }
-
-      Alert.alert('Error', error.message || 'Failed to process deposit. Please try again.');
+      Alert.alert(tCommon('error'), error.message);
     }
   };
 
@@ -139,7 +129,6 @@ export default function DepositQuoteResultScreen() {
           <PrimaryAppBar title={tDeposit('quoteTitle')} />
           <SafeAreaScrollView className="flex-1 px-5 pt-4">
             <View className="space-y-6">
-              {/* Quote Result Card */}
               <View className="mt-4 rounded-3xl border border-white/20 bg-black/40 p-5">
                 <Text className="mb-4 text-xl font-medium text-white">{tDeposit('quoteResult')}</Text>
 
@@ -147,35 +136,62 @@ export default function DepositQuoteResultScreen() {
                   <View className="flex-row items-center justify-between">
                     <Text className="text-sm font-normal text-primary-50/70">{tDeposit('youDeposit')}</Text>
                     <Text className="text-base font-semibold text-white">
-                      {formatCurrency(originalAmount as string, sourceCurrency as string)} {sourceCurrency}
+                      {formatCurrency(
+                        (
+                          parseFloat(originalAmount as string) + parseFloat((fee as string) || '0')
+                        ).toString(),
+                        sourceCurrency as string
+                      )}{' '}
+                      {sourceCurrency}
                     </Text>
                   </View>
 
                   <View className="h-px w-full bg-separator" />
+                  {fee && parseFloat(fee as string) > 0 && (
+                    <>
+                      <View className="flex-row items-center justify-between">
+                        <Text className="text-sm font-normal text-primary-50/70">
+                          {tDeposit('commission')}
+                        </Text>
+                        <Text className="text-base font-semibold text-white">
+                          {formatCurrency(fee as string, sourceCurrency as string)} {sourceCurrency}
+                        </Text>
+                      </View>
+                      <View className="h-px w-full bg-separator" />
+                    </>
+                  )}
 
                   <View className="flex-row items-center justify-between">
-                    <Text className="text-sm font-normal text-primary-50/70">{tDeposit('youReceive')}</Text>
+                    <Text className="text-sm font-normal text-primary-50/70">
+                      {tDeposit('totalToReceive')}
+                    </Text>
                     <Text className="text-base font-semibold text-white">
                       {formatCurrency(convertedAmount as string, targetCurrency as string)} {targetCurrency}
                     </Text>
                   </View>
-
                   <View className="h-px w-full bg-separator" />
 
-                  <View className="flex-row items-center justify-between">
-                    <Text className="text-sm font-normal text-primary-50/70">{tDeposit('exchangeRate')}</Text>
-                    <Text className="text-base font-semibold text-white">
-                      1 {sourceCurrency} = {parseFloat(exchangeRate as string).toFixed(6)} {targetCurrency}
-                    </Text>
-                  </View>
+                  {provider === DepositProvider.BRIDGE && (
+                    <>
+                      <View className="flex-row items-center justify-between">
+                        <Text className="text-sm font-normal text-primary-50/70">{tDeposit('method')}</Text>
+                        <Text className="text-base font-semibold text-white">
+                          {tDeposit('bankTransfer24h')}
+                        </Text>
+                      </View>
+                    </>
+                  )}
 
-                  {fee && parseFloat(fee as string) > 0 && (
+                  {exchangeRate && (
                     <>
                       <View className="h-px w-full bg-separator" />
                       <View className="flex-row items-center justify-between">
-                        <Text className="text-sm font-normal text-primary-50/70">Fee</Text>
+                        <Text className="text-sm font-normal text-primary-50/70">
+                          {tDeposit('exchangeRate')}
+                        </Text>
                         <Text className="text-base font-semibold text-white">
-                          ${parseFloat(fee as string).toFixed(2)} USD
+                          1 {sourceCurrency} = {parseFloat(exchangeRate as string).toFixed(3)}{' '}
+                          {targetCurrency}
                         </Text>
                       </View>
                     </>
@@ -185,7 +201,9 @@ export default function DepositQuoteResultScreen() {
                     <>
                       <View className="h-px w-full bg-separator" />
                       <View className="flex-row items-center justify-between">
-                        <Text className="text-sm font-normal text-primary-50/70">Quote Expires</Text>
+                        <Text className="text-sm font-normal text-primary-50/70">
+                          {tDeposit('quoteExpires')}
+                        </Text>
                         <Text className="text-base font-semibold text-white">
                           {new Date(parseInt(expirationTime as string) * 1000).toLocaleTimeString()}
                         </Text>
@@ -199,7 +217,7 @@ export default function DepositQuoteResultScreen() {
           <View className="px-7 pb-5">
             <Button
               className="py-5"
-              title={acceptQuote.isPending ? 'Processing...' : tDeposit('addMoney')}
+              title={acceptQuote.isPending ? tCommon('loading') : tDeposit('addMoney')}
               onPress={handleConfirm}
               intent="primary"
               disabled={acceptQuote.isPending}

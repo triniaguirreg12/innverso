@@ -1,2 +1,9 @@
-export { useAcceptDepositQuote, useCreateDepositQuote, useUploadPaymentReceipt } from './useDepositQuote';
+export {
+  useAcceptDepositQuote,
+  useBridgeKYCStatus,
+  useBridgeTermsOfServiceUrl,
+  useCreateBridgeKYC,
+  useCreateDepositQuote,
+  useUploadPaymentReceipt
+} from './useDepositQuote';
 

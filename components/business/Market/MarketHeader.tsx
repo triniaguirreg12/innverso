@@ -1,7 +1,9 @@
 import InfoIcon from '@/assets/svg/info.svg';
 import { Modal } from '@/components/common/Modals/Modal';
 import { dSizeX1_5 } from '@/constants/dimensions';
+import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 
 interface MarketHeaderProps {
@@ -12,6 +14,7 @@ interface MarketHeaderProps {
 
 export function MarketHeader({ title, infoTitle, infoContent }: MarketHeaderProps) {
   const [visible, setVisible] = useState(false);
+  const { t: tCommon } = useTranslation(TRANSLATIONS_NAMESPACES.COMMON);
 
   const openInfo = () => {
     setVisible(true);
@@ -36,6 +39,8 @@ export function MarketHeader({ title, infoTitle, infoContent }: MarketHeaderProp
         content={infoContent}
         onCancel={closeInfo}
         onAccept={closeInfo}
+        acceptLabel={tCommon('withdraw')}
+        cancelLabel={tCommon('deposit')}
       />
     </View>
   );

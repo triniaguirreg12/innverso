@@ -72,7 +72,7 @@ export default function DepositReceiptScreen() {
       }
     } catch (error) {
       console.error('Error picking document:', error);
-      Alert.alert(tCommon('error'), 'Failed to pick document');
+      Alert.alert(tCommon('error'), tDeposit('alertFailedToPickDocument'));
     }
   };
 
@@ -144,7 +144,7 @@ export default function DepositReceiptScreen() {
       return;
     }
     if (!bankParams.info.order_id) {
-      Alert.alert(tCommon('error'), 'Order ID not found');
+      Alert.alert(tCommon('error'), tDeposit('orderIdNotFound'));
       return;
     }
 
@@ -175,7 +175,7 @@ export default function DepositReceiptScreen() {
       });
     } catch (error: any) {
       console.error('Error uploading receipt:', error);
-      Alert.alert(tCommon('error'), error.message || tDeposit('uploadReceiptError'));
+      Alert.alert(tCommon('error'), error.message);
     }
   };
 
