@@ -32,7 +32,8 @@ export default function BalanceContainer() {
   const isOpen = (key: DialogKey) => activeDialog === key;
 
   return (
-    <View className="rounded-3xl border border-white bg-black">
+    <View className="rounded-3xl border border-white bg-black pb-4">
+      {/* TODO remove pb-4 when top ups are implemented */}
       <View className="px-5 pt-4">
         <Text className="mb-3 text-xl font-medium text-white">{tDashboard('availableBalances')}</Text>
       </View>
@@ -62,8 +63,9 @@ export default function BalanceContainer() {
           </View>
         </View>
       </View>
+      {/* TODO uncomment when top ups are implemented 
       <View className="my-4 h-px w-full bg-separator" />
-      <View className="px-5 pb-4">
+        <View className="px-5 pb-4">
         <View className="flex-row items-center justify-between">
           <Text className="text-sm font-normal text-white">{tDashboard('forStocks')}</Text>
           <Pressable accessibilityRole="button" onPress={() => openDialog('forStocks')}>
@@ -81,6 +83,7 @@ export default function BalanceContainer() {
           </View>
         </View>
       </View>
+      */}
       <Modal
         visible={isOpen('current')}
         title={tDashboard('modals.current.title')}
