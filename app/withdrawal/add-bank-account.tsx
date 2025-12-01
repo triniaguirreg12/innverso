@@ -25,7 +25,7 @@ export default function AddBankAccountScreen() {
   const institutionCode = params.institutionCode as string | undefined;
   const institutionName = params.institutionName as string | undefined;
 
-  const [accountType, setAccountType] = useState<BankAccountType>('checking');
+  const [accountType, setAccountType] = useState<BankAccountType>('CHECKING');
   const [accountNumber, setAccountNumber] = useState('');
   const [accountAlias, setAccountAlias] = useState('');
   const [routingNumber, setRoutingNumber] = useState('');
@@ -156,6 +156,17 @@ export default function AddBankAccountScreen() {
     if (!canAddBankAccount()) return;
 
     try {
+      console.log('request', {
+        bank_account_name: institutionName || accountAlias || 'My Account',
+        bank_account_number: accountNumber,
+        bank_account_alias: accountAlias || undefined,
+        bank_code: institutionCode,
+        provider: 'koywe',
+        bank_account_type: accountType,
+        routing_number: routingNumber || undefined,
+        partner_id: process.env.EXPO_PUBLIC_PARTNER_ID || ''
+      });
+      
       await addBankMutation.mutateAsync({
         bank_account_name: institutionName || accountAlias,
         bank_account_number: accountNumber,
@@ -222,10 +233,10 @@ export default function AddBankAccountScreen() {
                 {/* Checking */}
                 <Pressable
                   accessibilityRole="button"
-                  onPress={() => setAccountType('checking')}
+                  onPress={() => setAccountType('CHECKING')}
                   className={cx(
                     'h-12 flex-1 items-center justify-center rounded-full border',
-                    accountType === 'checking'
+                    accountType === 'CHECKING'
                       ? 'border-secondary-500 bg-secondary-500'
                       : 'border-secondary-500 bg-transparent'
                   )}
@@ -233,7 +244,7 @@ export default function AddBankAccountScreen() {
                   <Text
                     className={cx(
                       'text-center text-base font-medium',
-                      accountType === 'checking' ? 'text-neutral-900' : 'text-white'
+                      accountType === 'CHECKING' ? 'text-neutral-900' : 'text-white'
                     )}
                     numberOfLines={1}
                   >
@@ -244,10 +255,10 @@ export default function AddBankAccountScreen() {
                 {/* Savings */}
                 <Pressable
                   accessibilityRole="button"
-                  onPress={() => setAccountType('savings')}
+                  onPress={() => setAccountType('SAVINGS')}
                   className={cx(
                     'h-12 flex-1 items-center justify-center rounded-full border',
-                    accountType === 'savings'
+                    accountType === 'SAVINGS'
                       ? 'border-secondary-500 bg-secondary-500'
                       : 'border-secondary-500 bg-transparent'
                   )}
@@ -255,7 +266,7 @@ export default function AddBankAccountScreen() {
                   <Text
                     className={cx(
                       'text-center text-base font-medium',
-                      accountType === 'savings' ? 'text-neutral-900' : 'text-white'
+                      accountType === 'SAVINGS' ? 'text-neutral-900' : 'text-white'
                     )}
                     numberOfLines={1}
                   >

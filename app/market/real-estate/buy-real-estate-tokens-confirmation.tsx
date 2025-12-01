@@ -11,8 +11,9 @@ import { PurchaseSource, PurchaseStatus } from '@/constants/purchase';
 import { Screens } from '@/constants/screens';
 import { TOKEN_CONFIRMATION_INFORMATION_LINES } from '@/constants/tokens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { useBalance } from '@/lib/api/balance';
 import { useBuyRealEstate } from '@/lib/api/realState/useBuyRealEstate';
-import { useBalance } from '@/lib/store';
+import { useBalance as useBalanceStore } from '@/lib/store';
 import { formatUsdValue } from '@/utils/format';
 import { getTokenInformationLines } from '@/utils/realEstate';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -24,7 +25,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 export default function BuyRealEstateTokensConfirmationScreen() {
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
   const { realEstateItem, quantity, totalValue, id } = useLocalSearchParams();
-  const { subtractFromCurrentBalance, addToPortfolioBalance } = useBalance();
+  const { addToPortfolioBalance } = useBalanceStore();
+  const { refetch: refetchBalance } = useBalance(undefined, false);
   const { mutate: buyRealEstateMutation, isPending } = useBuyRealEstate();
 
   const parsedRealEstateItem = useMemo(() => {
@@ -74,7 +76,7 @@ export default function BuyRealEstateTokensConfirmationScreen() {
       },
       {
         onSuccess: () => {
-          subtractFromCurrentBalance(parsedTotalValue);
+          refetchBalance();
           addToPortfolioBalance(parsedTotalValue);
           router.push({
             pathname: Screens.PURCHASE_CONFIRMATIONS,
@@ -103,7 +105,7 @@ export default function BuyRealEstateTokensConfirmationScreen() {
     parsedQuantity,
     parsedTotalValue,
     confirmationTitleText,
-    subtractFromCurrentBalance,
+    refetchBalance,
     addToPortfolioBalance,
     tMarket
   ]);

@@ -1,6 +1,6 @@
 export type WithdrawalCurrency = 'USD' | 'CLP' | 'COP' | 'PEN' | 'ARS';
 
-export type BankAccountType = 'checking' | 'savings';
+export type BankAccountType = 'CHECKING' | 'SAVINGS';
 
 export type FundsTransferType = 'wire' | 'cash';
 

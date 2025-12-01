@@ -11,8 +11,9 @@ import { PurchaseSource, PurchaseStatus } from '@/constants/purchase';
 import { Screens } from '@/constants/screens';
 import { STOCK_CONFIRMATION_INFORMATION_LINES, StocksSide } from '@/constants/stocks';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
+import { useBalance } from '@/lib/api/balance';
 import { useBuyStocks } from '@/lib/api/stocks';
-import { useBalance } from '@/lib/store';
+import { useBalance as useBalanceStore } from '@/lib/store';
 import { formatUsdValue } from '@/utils/format';
 import { getStockInformationLines } from '@/utils/market';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -24,8 +25,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 export default function BuyStockTokensConfirmationScreen() {
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
   const { id, name, ticker, lastPrice, quantity, totalValue } = useLocalSearchParams();
-  const { subtractFromStocksBalance, addToPortfolioBalance } = useBalance();
-
+  const { subtractFromStocksBalance, addToPortfolioBalance } = useBalanceStore();
+  const { refetch: refetchBalance } = useBalance(undefined, false);
   const { mutate: buyStocksMutation, isPending } = useBuyStocks();
 
   const parsedQuantity = useMemo(() => {
@@ -70,7 +71,7 @@ export default function BuyStockTokensConfirmationScreen() {
       },
       {
         onSuccess: () => {
-          subtractFromStocksBalance(parsedTotalValue);
+          refetchBalance();
           addToPortfolioBalance(parsedTotalValue);
           router.push({
             pathname: Screens.PURCHASE_CONFIRMATIONS,
