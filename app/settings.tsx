@@ -17,24 +17,20 @@ export default function SettingsScreen() {
   const { data: user } = useUser({ enabled: false });
 
   const handleLogout = () => {
-    Alert.alert(
-      tCommon('logout'),
-      tCommon('logoutConfirmation'),
-      [
-        {
-          text: tCommon('close'),
-          style: 'cancel'
-        },
-        {
-          text: tCommon('logout'),
-          style: 'destructive',
-          onPress: () => {
-            router.replace(Screens.AUTH_INDEX);
-            authActions.clearTokens();
-          }
+    Alert.alert(tCommon('logout'), tCommon('logoutConfirmation'), [
+      {
+        text: tCommon('close'),
+        style: 'cancel'
+      },
+      {
+        text: tCommon('logout'),
+        style: 'destructive',
+        onPress: () => {
+          authActions.clearTokens();
+          router.replace(Screens.AUTH_INDEX);
         }
-      ]
-    );
+      }
+    ]);
   };
 
   return (
@@ -42,15 +38,9 @@ export default function SettingsScreen() {
       <SafeAreaView className="flex-1 bg-transparent">
         <PrimaryAppBar title={tCommon('settings')} />
         <View className="w-full gap-y-4 px-5 py-5">
-          <Button
-            className="py-3"
-            onPress={handleLogout}
-            title={tCommon('logout')}
-            intent="secondary"
-          />
+          <Button className="py-3" onPress={handleLogout} title={tCommon('logout')} intent="secondary" />
         </View>
       </SafeAreaView>
     </BackgroundWrapper>
   );
 }
-

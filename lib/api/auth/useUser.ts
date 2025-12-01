@@ -1,4 +1,5 @@
 import { getUser } from '@/lib/services/auth/auth';
+import { authActions } from '@/lib/store';
 import { UserResponse } from '@/lib/types/login';
 import type { ApiErrorResponse } from 'apisauce';
 import { createQuery } from 'react-query-kit';
@@ -9,7 +10,14 @@ export const useUser = createQuery<UserResponse, void, ApiErrorResponse<UserResp
   queryKey: ['/users/current'],
   fetcher: async () => {
     const response = await getUser();
-    return handleServerResponse(response);
+    const data = handleServerResponse(response);
+
+    // Save countryCode to Zustand store when user data is fetched
+    if (data?.country_code) {
+      authActions.setCountryCode(data.country_code);
+    }
+
+    return data;
   },
   retry: (failureCount, error: any) => {
     if (error?.status === 401) {

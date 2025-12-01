@@ -75,6 +75,7 @@ export const useAuthStore = create<AuthState>()(
 
 export const useIsAuthenticated = () => useAuthStore(state => state.isAuthenticated);
 export const useAccessToken = () => useAuthStore(state => state.tokens.accessToken);
+export const useCountryCode = () => useAuthStore(state => state.tokens.countryCode);
 
 export const authActions = {
   setTokens: (tokens: AuthTokens) => useAuthStore.getState().setTokens(tokens),

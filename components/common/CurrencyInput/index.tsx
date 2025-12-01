@@ -40,7 +40,8 @@ export function CurrencyInput({
 
       if (cleaned.length > 0) {
         const numericValue = parseInt(cleaned, 10);
-        currentValue = numericValue / 100;
+        const divisor = Math.pow(10, decimalDigits);
+        currentValue = numericValue / divisor;
       } else {
         currentValue = 0;
       }
@@ -49,13 +50,14 @@ export function CurrencyInput({
       setDisplayValue(formattedValue);
       onChangeValue(clampedValue);
     },
-    [enabled, minValue, formatAmount, onChangeValue]
+    [enabled, minValue, formatAmount, onChangeValue, decimalDigits]
   );
 
   const handleFocus = useCallback(() => {
     setIsFocused(true);
     const currentNumericValue = parseFloat(displayValue.replace(/,/g, '')) || 0;
-    const currentSequence = Math.round(currentNumericValue * 100).toString();
+    const multiplier = Math.pow(10, decimalDigits);
+    const currentSequence = Math.round(currentNumericValue * multiplier).toString();
     setInputSequence(currentSequence);
 
     textInputRef.current?.focus();
@@ -63,16 +65,17 @@ export function CurrencyInput({
       const textLength = currentSequence.length;
       textInputRef.current.setSelection(textLength, textLength);
     }
-  }, [displayValue]);
+  }, [displayValue, decimalDigits]);
 
   const handleBlur = useCallback(() => {
     setIsFocused(false);
-    const currentValue = inputSequence.length > 0 ? parseInt(inputSequence, 10) / 100 : 0;
+    const divisor = Math.pow(10, decimalDigits);
+    const currentValue = inputSequence.length > 0 ? parseInt(inputSequence, 10) / divisor : 0;
     const clampedValue = Math.max(currentValue, minValue);
     const formattedValue = formatAmount(clampedValue);
     setDisplayValue(formattedValue);
     onChangeValue(clampedValue);
-  }, [inputSequence, minValue, formatAmount, onChangeValue]);
+  }, [inputSequence, minValue, formatAmount, onChangeValue, decimalDigits]);
 
   useEffect(() => {
     const formattedValue = formatAmount(value);

@@ -1,5 +1,6 @@
 import { handleServerResponse } from '@/lib/api/handleServerResponse';
 import { convertToFullUser, createSoftUser, getSoftUserMe, patchSoftUserMe } from '@/lib/services/auth/auth';
+import { authActions } from '@/lib/store';
 import {
   CreateSoftUserRequestVariables,
   SoftUserResponse,
@@ -25,7 +26,12 @@ export function useSoftUserMe(enabled: boolean = true) {
     queryKey: ['softUser'],
     queryFn: async () => {
       const response = await getSoftUserMe();
-      return handleServerResponse(response);
+      const data = handleServerResponse(response);
+      // Save countryCode to Zustand store when user data is fetched
+      if (data?.country_code) {
+        authActions.setCountryCode(data.country_code);
+      }
+      return data;
     },
     enabled,
     retry: true

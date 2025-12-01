@@ -28,8 +28,36 @@ export const Screens = {
   AUTH_ONBOARDING_PROCESSING_VERIFICATION: '/auth/onboarding/processing-verification',
   AUTH_ONBOARDING_PERSONAL_INFORMATION: '/auth/onboarding/personal-information',
   WELCOME_SCREEN: '/auth/welcome',
-  SETTINGS: '/settings'
+  SETTINGS: '/settings',
+  DEPOSIT_METHODS: '/deposit',
+  DEPOSIT_QUOTE: '/deposit/quote',
+  DEPOSIT_QUOTE_RESULT: '/deposit/quote-result',
+  DEPOSIT_KOYWE_WEBVIEW: '/deposit/koywe-webview',
+  DEPOSIT_RECEIPT: '/deposit/receipt',
+  DEPOSIT_CASH_INSTRUCTIONS: '/deposit/cash-instructions',
+  DEPOSIT_ADDRESS: '/deposit/address',
+  DEPOSIT_RETAILER: '/deposit/retailer',
+  DEPOSIT_TUTORIAL: '/deposit/tutorial',
+  DEPOSIT_INSTRUCTIONS: '/deposit/instructions',
+  DEPOSIT_BARCODE: '/deposit/barcode',
+  DEPOSIT_BRIDGE_WEBVIEW: '/deposit/bridge-webview',
+  DEPOSIT_BRIDGE_BANK_INSTRUCTIONS: '/deposit/bridge-bank-instructions',
+  WITHDRAWAL_METHODS: '/withdrawal',
+  WITHDRAWAL_QUOTE: '/withdrawal/quote',
+  WITHDRAWAL_QUOTE_RESULT: '/withdrawal/quote-result',
+  WITHDRAWAL_SELECT_INSTITUTION: '/withdrawal/select-institution',
+  WITHDRAWAL_ADD_BANK_ACCOUNT: '/withdrawal/add-bank-account',
+  WITHDRAWAL_KADO_WEBVIEW: '/withdrawal/kado-webview',
+  WITHDRAWAL_BRIDGE_SUMMARY: '/withdrawal/bridge-summary'
 } as const satisfies Record<string, Href>;
 
-export const PROTECTED_ROUTES = ['(tabs)', 'market', 'actions', 'settings', 'portfolio'] as const;
+export const PROTECTED_ROUTES = [
+  '(tabs)',
+  'market',
+  'actions',
+  'settings',
+  'portfolio',
+  'deposit',
+  'withdrawal'
+] as const;
 export const AUTH_ROUTES = ['auth'] as const;

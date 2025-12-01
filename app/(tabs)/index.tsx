@@ -6,10 +6,20 @@ import TransactionsContainer from '@/components/business/Dashboard/Transactions/
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { TAB_BAR_HEIGHT } from '@/constants/dimensions';
+import { useBalance } from '@/lib/api/balance';
+import { usePortfolio } from '@/lib/api/portfolio';
 import React from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function HomeScreen() {
+  console.log('[DASHBOARD] Dashboard/Home screen rendered');
+
+  // Fetch balance from backend and sync with store
+  useBalance();
+
+  // Fetch portfolio from backend and sync with store
+  usePortfolio();
+
   return (
     <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
