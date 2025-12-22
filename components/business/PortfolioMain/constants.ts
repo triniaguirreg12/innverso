@@ -78,4 +78,10 @@ export const PORTFOLIO_CRYPTO_MOCKED_PIE_CHART_DATA: PortfolioData = {
   ]
 };
 
+export const EMPTY_PORTFOLIO_DATA: PortfolioData = {
+  type: PortfolioInfoTab.ACTIONS,
+  percentageYielded: 0,
+  data: []
+};
+
 export const PIE_CHART_COLORS = ['#646464', '#DDBF5E', '#F97066', '#6CE9A6', '#A4BCFD', '#D7D7D7'];
