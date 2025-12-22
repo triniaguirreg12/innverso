@@ -1,7 +1,7 @@
 import api from '@/config/api';
 import { REQUEST_ID_HEADER } from '@/constants/auth';
 import { Screens } from '@/constants/screens';
-import { saveTokens } from '@/lib/services/auth/tokenStorage';
+import { saveOtpToken, saveTokens } from '@/lib/services/auth/tokenStorage';
 import { authActions } from '@/lib/store';
 import { balanceActions } from '@/lib/store/balanceStore';
 import {
@@ -74,9 +74,7 @@ export const sendOtp = async ({
   });
 
   if (response.ok && response.data) {
-    saveTokens({
-      accessToken: response.data?.access_token || ''
-    });
+    saveOtpToken(response.data?.access_token || '');
     return response.data;
   }
 

@@ -9,6 +9,7 @@ import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useVerifyOtp } from '@/lib/api/auth/useLogin';
 import { useUser } from '@/lib/api/auth/useUser';
 import { useBalance } from '@/lib/api/balance';
+import { authActions } from '@/lib/store';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -55,6 +56,10 @@ export default function OtpScreen() {
       });
 
       if (response.success) {
+        const accessToken = authActions.getAccessToken();
+        if (accessToken) {
+          authActions.setAccessToken(accessToken);
+        }
         await refetchUser();
         
         if (!isRegister) {

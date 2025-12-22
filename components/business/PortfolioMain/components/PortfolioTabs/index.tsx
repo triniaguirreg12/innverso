@@ -26,12 +26,13 @@ export default function PortfolioTabs({ activeTab, onTabChange }: PortfolioTabsP
         tabName={PortfolioInfoTab.REAL_ESTATE}
         tPortfolio={tPortfolio}
       />
-      <PortfolioTab
+      {/* TODO: Add crypto tab when it is implemented */}
+      {/* <PortfolioTab
         onTabChange={onTabChange}
         activeTab={activeTab}
         tabName={PortfolioInfoTab.CRYPTO}
         tPortfolio={tPortfolio}
-      />
+      /> */}
     </View>
   );
 }

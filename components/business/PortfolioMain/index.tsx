@@ -15,8 +15,7 @@ import PortfolioTabs from './components/PortfolioTabs';
 import { PortfolioInfoTab } from './components/PortfolioTabs/components/PortfolioTab';
 import TokensInformationSection from './components/TokensInformationSection';
 import {
-  PORTFOLIO_ACCIONES_MOCKED_PIE_CHART_DATA,
-  PORTFOLIO_CRYPTO_MOCKED_PIE_CHART_DATA
+  EMPTY_PORTFOLIO_DATA,
 } from './constants';
 import { getColumns, mapPortfolioToActionsData, mapPortfolioToRealEstateData } from './utils';
 
@@ -33,14 +32,15 @@ export default function PortfolioMain() {
   }, [refetch]);
 
   const currentData = useMemo(() => {
-    if (activeTab === PortfolioInfoTab.CRYPTO) return PORTFOLIO_CRYPTO_MOCKED_PIE_CHART_DATA;
 
     if (portfolio) {
       if (activeTab === PortfolioInfoTab.REAL_ESTATE) return mapPortfolioToRealEstateData(portfolio);
       if (activeTab === PortfolioInfoTab.ACTIONS) return mapPortfolioToActionsData(portfolio);
+      // TODO: Add crypto data when it is implemented
+      // if (activeTab === PortfolioInfoTab.CRYPTO) return mapPortfolioToCryptoData(portfolio);
     }
 
-    return PORTFOLIO_ACCIONES_MOCKED_PIE_CHART_DATA;
+    return EMPTY_PORTFOLIO_DATA;
   }, [activeTab, portfolio]);
 
   const onRowTap = (row: RealEstateData | ActionsData | CryptoData) => {

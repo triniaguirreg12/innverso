@@ -10,7 +10,7 @@ import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
 import * as NavigationBar from 'expo-navigation-bar';
-import { Stack } from 'expo-router';
+import { Stack, useSegments } from 'expo-router';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
@@ -69,6 +69,7 @@ function RootLayoutContent() {
   const isSignedIn = useIsAuthenticated();
   const [isHydrated, setIsHydrated] = useState(false);
   const [hasNavigated, setHasNavigated] = useState(false);
+  const segments = useSegments();
 
   // Wait for Zustand store to rehydrate from AsyncStorage
   useEffect(() => {
@@ -91,7 +92,9 @@ function RootLayoutContent() {
 
   // Navigate to dashboard if authenticated after hydration
   useEffect(() => {
-    if (isHydrated && isSignedIn && !hasNavigated) {
+    const firstSegment = segments[0];
+    const isOnAuthScreen = firstSegment === 'auth';
+    if (isHydrated && isSignedIn && !hasNavigated && !isOnAuthScreen) {
       console.log('[LAYOUT] User is authenticated, navigating to dashboard');
       setHasNavigated(true);
       // Use setTimeout to ensure navigation happens after render
@@ -99,7 +102,7 @@ function RootLayoutContent() {
         router.replace('/(tabs)' as any);
       }, 100);
     }
-  }, [isHydrated, isSignedIn, hasNavigated]);
+  }, [isHydrated, isSignedIn, hasNavigated, segments]);
 
   console.log('[LAYOUT] Auth state - isSignedIn:', isSignedIn, 'isHydrated:', isHydrated);
 
