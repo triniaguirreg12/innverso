@@ -31,6 +31,14 @@ export const useAuthStore = create<AuthState>()(
           },
           isAuthenticated: true
         })),
+      setOtpToken: (accessToken: string) =>
+        set(state => ({
+          tokens: {
+            ...state.tokens,
+            accessToken
+          },
+          isAuthenticated: false
+        })),
       setRequestId: (requestId: string) =>
         set(state => ({
           tokens: {
@@ -80,6 +88,7 @@ export const useCountryCode = () => useAuthStore(state => state.tokens.countryCo
 export const authActions = {
   setTokens: (tokens: AuthTokens) => useAuthStore.getState().setTokens(tokens),
   setAccessToken: (accessToken: string) => useAuthStore.getState().setAccessToken(accessToken),
+  setOtpToken: (accessToken: string) => useAuthStore.getState().setOtpToken(accessToken),
   setRequestId: (requestId: string) => useAuthStore.getState().setRequestId(requestId),
   clearTokens: () => useAuthStore.getState().clearTokens(),
   getAccessToken: () => useAuthStore.getState().getAccessToken(),

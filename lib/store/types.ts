@@ -44,6 +44,7 @@ export interface AuthState {
   operationAddress: OperationAddress | null;
   setTokens: (tokens: AuthTokens) => void;
   setAccessToken: (accessToken: string) => void;
+  setOtpToken: (accessToken: string) => void;
   setRequestId: (requestId: string) => void;
   setCountryCode: (countryCode: string) => void;
   setOperationAddress: (address: OperationAddress) => void;
