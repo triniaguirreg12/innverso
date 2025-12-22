@@ -135,18 +135,48 @@ function RootLayoutNav({ isSignedIn }: { isSignedIn: boolean }) {
             <Stack.Screen name="index" />
             <Stack.Screen name="auth/login" />
             <Stack.Screen name="auth/verify-otp" />
-            <Stack.Screen name="auth/welcome" />
+            <Stack.Screen
+              name="auth/welcome"
+              options={{
+                gestureEnabled: false,
+                headerBackVisible: false
+              }}
+            />
             <Stack.Screen name="auth/onboarding/start" />
             <Stack.Screen name="auth/onboarding/select-country" />
             <Stack.Screen name="auth/onboarding/enter-email" />
-            <Stack.Screen name="auth/onboarding/personal-information" />
+            <Stack.Screen
+              name="auth/onboarding/personal-information"
+              options={{
+                gestureEnabled: false,
+                headerBackVisible: false
+              }}
+            />
             <Stack.Screen name="auth/onboarding/operational-address" />
-            <Stack.Screen name="auth/onboarding/verify-identity" />
+            <Stack.Screen
+              name="auth/onboarding/verify-identity"
+              options={{
+                gestureEnabled: false,
+                headerBackVisible: false
+              }}
+            />
             <Stack.Screen name="auth/onboarding/veriff-webview" />
-            <Stack.Screen name="auth/onboarding/processing-verification" />
+            <Stack.Screen
+              name="auth/onboarding/processing-verification"
+              options={{
+                gestureEnabled: false,
+                headerBackVisible: false
+              }}
+            />
 
             <Stack.Protected guard={isSignedIn}>
-              <Stack.Screen name="(tabs)" />
+              <Stack.Screen
+                name="(tabs)"
+                options={{
+                  gestureEnabled: false,
+                  headerBackVisible: false
+                }}
+              />
               <Stack.Screen name="settings" />
               <Stack.Screen name="actions/[id]" />
               <Stack.Screen name="market/crypto" />
