@@ -80,7 +80,6 @@ export const setWithdrawal = async (data: SetWithdrawalRequest): Promise<SetWith
 export const makeWithdrawal = async (data: MakeWithdrawalRequest): Promise<MakeWithdrawalResponse> => {
   try {
     const response = await api.post<MakeWithdrawalResponse, MakeWithdrawalRequest>(`/withdrawal/make`, data);
-    console.log('DAVOLOG makeWithdrawal response', response.data);
     const requestId = response.headers?.[REQUEST_ID_HEADER];
     if (requestId) {
       authActions.setRequestId(requestId);

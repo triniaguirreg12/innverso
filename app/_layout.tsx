@@ -74,16 +74,13 @@ function RootLayoutContent() {
   // Wait for Zustand store to rehydrate from AsyncStorage
   useEffect(() => {
     const unsubscribe = useAuthStore.persist.onFinishHydration(() => {
-      console.log('[LAYOUT] Store hydration finished');
       const token = authActions.getAccessToken();
       const authenticated = authActions.isAuthenticated();
-      console.log('[LAYOUT] After hydration - token exists:', !!token, 'isAuthenticated:', authenticated);
       setIsHydrated(true);
     });
 
     // Check if already hydrated (in case the effect runs after hydration)
     if (useAuthStore.persist.hasHydrated()) {
-      console.log('[LAYOUT] Store already hydrated');
       setIsHydrated(true);
     }
 
@@ -95,7 +92,6 @@ function RootLayoutContent() {
     const firstSegment = segments[0];
     const isOnAuthScreen = firstSegment === 'auth';
     if (isHydrated && isSignedIn && !hasNavigated && !isOnAuthScreen) {
-      console.log('[LAYOUT] User is authenticated, navigating to dashboard');
       setHasNavigated(true);
       // Use setTimeout to ensure navigation happens after render
       setTimeout(() => {
@@ -104,11 +100,8 @@ function RootLayoutContent() {
     }
   }, [isHydrated, isSignedIn, hasNavigated, segments]);
 
-  console.log('[LAYOUT] Auth state - isSignedIn:', isSignedIn, 'isHydrated:', isHydrated);
-
   // Show loading screen while hydrating
   if (!isHydrated) {
-    console.log('[LAYOUT] Waiting for hydration...');
     return (
       <BackgroundWrapper background={background}>
         <AuthLoadingSkeleton />
@@ -120,10 +113,6 @@ function RootLayoutContent() {
 }
 
 function RootLayoutNav({ isSignedIn }: { isSignedIn: boolean }) {
-  useEffect(() => {
-    console.log('[LAYOUT] RootLayoutNav render, isSignedIn:', isSignedIn);
-  }, [isSignedIn]);
-
   return (
     <>
       <View className="flex-1 bg-cod-gray">
@@ -187,9 +176,6 @@ function RootLayoutNav({ isSignedIn }: { isSignedIn: boolean }) {
               <Stack.Screen name="market/p2p" />
               <Stack.Screen name="market/real-estate" />
               <Stack.Screen name="market/purchase-confirmation" />
-              <Stack.Screen name="market/crypto/[id]" />
-              <Stack.Screen name="market/crypto/buy-crypto-tokens" />
-              <Stack.Screen name="market/crypto/buy-crypto-tokens-confirmation" />
               <Stack.Screen name="market/real-estate/real-estate-details" />
               <Stack.Screen name="market/real-estate/buy-real-estate-tokens" />
               <Stack.Screen name="market/real-estate/buy-real-estate-tokens-confirmation" />

@@ -71,7 +71,7 @@ export default function CryptoDetails({
         name={crypto!.name}
         symbol={crypto!.symbol}
         lastPrice={crypto!.lastPrice}
-        buyScreen={Screens.BUY_CRYPTO_ACTIONS}
+        buyScreen={Screens.BUY_CRYPTO_AVAILABLE}
       />
       <DetailsSection
         item={crypto!}

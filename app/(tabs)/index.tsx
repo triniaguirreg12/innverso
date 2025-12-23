@@ -12,8 +12,6 @@ import React from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function HomeScreen() {
-  console.log('[DASHBOARD] Dashboard/Home screen rendered');
-
   // Fetch balance from backend and sync with store
   useBalance();
 

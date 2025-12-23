@@ -31,8 +31,6 @@ export default function CryptoDepositWebViewScreen() {
     (navState: any) => {
       const url = navState.url.toLowerCase();
 
-      console.log('Crypto Deposit WebView navigation:', url);
-
       if (url.includes('success=true') || url.includes('/success')) {
         router.replace({
           pathname: Screens.PURCHASE_CONFIRMATIONS,
@@ -103,4 +101,3 @@ export default function CryptoDepositWebViewScreen() {
     </BackgroundWrapper>
   );
 }
-

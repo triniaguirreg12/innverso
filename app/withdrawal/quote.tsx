@@ -128,7 +128,6 @@ export default function WithdrawalQuoteScreen() {
         bank_account_id: selectedBank.id,
         bank_account_type: (selectedBank.bank_account_type || 'checking') as BankAccountType
       });
-      console.log('DAVOLOG result', result);
 
       // Navigate to result screen with the quote data
       router.push({

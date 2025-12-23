@@ -20,7 +20,6 @@ export default function ProcessingVerificationScreen() {
   const { data: softUser, error } = useSoftUserMe(true);
   const kycStatus = softUser?.session?.status;
   const kycAttemptId = softUser?.session?.attempt_id;
-  console.log('kycStatus', softUser, kycStatus, kycAttemptId);
   useEffect(() => {
     if (!kycStatus || !kycAttemptId) return;
     if (kycStatus === SoftUserKYCStatus.APPROVED) {
