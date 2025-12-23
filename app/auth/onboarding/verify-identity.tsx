@@ -27,7 +27,6 @@ export default function VerifyIdentityScreen() {
         skipChecks: true,
         partner_id: process.env.EXPO_PUBLIC_PARTNER_ID || ''
       });
-      console.log('Verification URL:', response?.verification?.url);
       if (!response?.verification?.url) {
         throw new Error('No verification URL received from backend');
       }

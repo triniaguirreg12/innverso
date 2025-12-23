@@ -174,8 +174,6 @@ export default function PersonalInformationScreen() {
 
       await convertToFullUser({ partnerId: process.env.EXPO_PUBLIC_PARTNER_ID || '' });
 
-      console.log('Pushing to welcome screen');
-
       router.push({
         pathname: Screens.WELCOME_SCREEN
       });

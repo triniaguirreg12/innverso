@@ -8,7 +8,6 @@ export function useKYCStatus(enabled: boolean = false) {
     queryKey: ['kycStatus'],
     queryFn: async () => {
       const response = await requestKYCStatus();
-      console.log('KYC status response:', response);
       return handleServerResponse(response as any);
     },
     enabled,

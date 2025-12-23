@@ -55,7 +55,6 @@ export default function DepositQuoteResultScreen() {
 
     try {
       const result = await acceptQuote.mutateAsync(parseInt(quoteId as string));
-
       // Handle Koywe provider (CL, PE, MX, AR)
       if (provider === DepositProvider.KOYWE) {
         if (result.action === 'redirect') {
@@ -190,8 +189,8 @@ export default function DepositQuoteResultScreen() {
                           {tDeposit('exchangeRate')}
                         </Text>
                         <Text className="text-base font-semibold text-white">
-                          1 {sourceCurrency} = {parseFloat(exchangeRate as string).toFixed(3)}{' '}
-                          {targetCurrency}
+                          1 {targetCurrency} = {parseFloat(exchangeRate as string).toFixed(3)}{' '}
+                          {sourceCurrency}
                         </Text>
                       </View>
                     </>

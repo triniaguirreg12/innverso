@@ -78,8 +78,6 @@ export const acceptCryptoDepositWithBankAccount = async (
     data
   );
 
-  console.log('acceptCryptoDepositWithBankAccount response', response);
-
   const requestId = response.headers?.[REQUEST_ID_HEADER];
   if (requestId) {
     authActions.setRequestId(requestId);

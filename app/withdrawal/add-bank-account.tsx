@@ -156,17 +156,6 @@ export default function AddBankAccountScreen() {
     if (!canAddBankAccount()) return;
 
     try {
-      console.log('request', {
-        bank_account_name: institutionName || accountAlias || 'My Account',
-        bank_account_number: accountNumber,
-        bank_account_alias: accountAlias || undefined,
-        bank_code: institutionCode,
-        provider: 'koywe',
-        bank_account_type: accountType,
-        routing_number: routingNumber || undefined,
-        partner_id: process.env.EXPO_PUBLIC_PARTNER_ID || ''
-      });
-      
       await addBankMutation.mutateAsync({
         bank_account_name: institutionName || accountAlias,
         bank_account_number: accountNumber,
