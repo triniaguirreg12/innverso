@@ -15,13 +15,13 @@ export default function QuantitySelector({
   disabled = false
 }: QuantitySelectorProps) {
   const handleIncrement = () => {
-    if (disabled) return;
+    if (disabled || max <= 0) return;
     const newValue = Math.min(value + step, max);
     onValueChange(newValue);
   };
 
   const handleDecrement = () => {
-    if (disabled) return;
+    if (disabled || min <= 0) return;
     const newValue = Math.max(value - step, min);
     onValueChange(newValue);
   };

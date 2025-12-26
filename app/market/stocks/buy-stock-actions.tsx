@@ -2,7 +2,6 @@ import background from '@/assets/images/background-3.png';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import Button from '@/components/common/Button';
-import { CurrencyInput } from '@/components/common/CurrencyInput';
 import QuantitySelector from '@/components/common/QuantitySelector';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { Screens } from '@/constants/screens';
@@ -17,7 +16,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 export default function BuyStockActionsScreen() {
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
   const { id, name, symbol, lastPrice } = useLocalSearchParams();
-  const [quantity, setQuantity] = useState(1);
+  const [quantity, setQuantity] = useState(0);
 
   const parsedLastPrice = useMemo(() => {
     return lastPrice ? Number(lastPrice) : 0;
@@ -44,6 +43,7 @@ export default function BuyStockActionsScreen() {
   const currentBalance = useStocksBalance();
 
   const maxQuantity = useMemo(() => {
+    if (isNaN(Number(currentBalance)) || Number(currentBalance) <= 0) return 0;
     return Math.floor(Number(currentBalance) / parsedLastPrice);
   }, [currentBalance, parsedLastPrice]);
 
