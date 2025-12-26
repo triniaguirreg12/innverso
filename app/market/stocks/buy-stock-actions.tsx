@@ -6,7 +6,8 @@ import QuantitySelector from '@/components/common/QuantitySelector';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { useStocksBalance } from '@/lib/store';
+import { useBalance } from '@/lib/api/balance';
+import { useCurrentBalance, useStocksBalance } from '@/lib/store';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -40,7 +41,7 @@ export default function BuyStockActionsScreen() {
     });
   }, [id, name, symbol, quantity, totalValue, parsedLastPrice]);
 
-  const currentBalance = useStocksBalance();
+  const currentBalance = useCurrentBalance();
 
   const maxQuantity = useMemo(() => {
     if (isNaN(Number(currentBalance)) || Number(currentBalance) <= 0) return 0;

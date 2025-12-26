@@ -14,22 +14,24 @@ export default function QuantitySelector({
   step = 1,
   disabled = false
 }: QuantitySelectorProps) {
-  const handleIncrement = () => {
-    if (disabled || max <= 0) return;
-    const newValue = Math.min(value + step, max);
-    onValueChange(newValue);
-  };
 
-  const handleDecrement = () => {
-    if (disabled || min <= 0) return;
-    const newValue = Math.max(value - step, min);
-    onValueChange(newValue);
-  };
   const isMaximumReached = value >= max;
   const isMinimumReached = value <= min;
 
   const isDecrementDisabled = isMinimumReached || disabled;
   const isIncrementDisabled = isMaximumReached || disabled;
+
+  const handleIncrement = () => {
+    if (isIncrementDisabled) return;
+    const newValue = Math.min(value + step, max);
+    onValueChange(newValue);
+  };
+
+  const handleDecrement = () => {
+    if (isDecrementDisabled) return;
+    const newValue = Math.max(value - step, min);
+    onValueChange(newValue);
+  };
 
   return (
     <View className="flex-row items-center justify-center rounded-full bg-secondary-500 p-1">
