@@ -2,12 +2,12 @@ import background from '@/assets/images/background-3.png';
 import { PrimaryAppBar } from '@/components/common/AppBar/PrimaryAppBar';
 import BackgroundWrapper from '@/components/common/BackgroundWrapper';
 import Button from '@/components/common/Button';
-import { CurrencyInput } from '@/components/common/CurrencyInput';
 import QuantitySelector from '@/components/common/QuantitySelector';
 import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { useStocksBalance } from '@/lib/store';
+import { useBalance } from '@/lib/api/balance';
+import { useCurrentBalance, useStocksBalance } from '@/lib/store';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -17,7 +17,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 export default function BuyStockActionsScreen() {
   const { t: tMarket } = useTranslation(TRANSLATIONS_NAMESPACES.MARKET);
   const { id, name, symbol, lastPrice } = useLocalSearchParams();
-  const [quantity, setQuantity] = useState(1);
+  const [quantity, setQuantity] = useState(0);
 
   const parsedLastPrice = useMemo(() => {
     return lastPrice ? Number(lastPrice) : 0;
@@ -41,9 +41,10 @@ export default function BuyStockActionsScreen() {
     });
   }, [id, name, symbol, quantity, totalValue, parsedLastPrice]);
 
-  const currentBalance = useStocksBalance();
+  const currentBalance = useCurrentBalance();
 
   const maxQuantity = useMemo(() => {
+    if (isNaN(Number(currentBalance)) || Number(currentBalance) <= 0) return 0;
     return Math.floor(Number(currentBalance) / parsedLastPrice);
   }, [currentBalance, parsedLastPrice]);
 
