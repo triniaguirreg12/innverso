@@ -1,8 +1,11 @@
 import EyeIcon from '@/assets/svg/eye.svg';
 import { ComponentColors } from '@/constants/Colors';
 import { dSize } from '@/constants/dimensions';
+import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { usePortfolioProfitPercentage, usePortfolioTotal } from '@/lib/store';
+import { router } from 'expo-router';
+import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 
@@ -14,6 +17,10 @@ export default function PortfolioSummary() {
 
   const portfolioTotal = usePortfolioTotal();
   const profitPercentage = usePortfolioProfitPercentage();
+
+  const handleViewDetailPress = useCallback(() => {
+    router.push(Screens.PORTFOLIO);
+  }, []);
 
   return (
     <View className="items-center gap-y-5 rounded-2xl pb-5 pt-3">
@@ -28,7 +35,12 @@ export default function PortfolioSummary() {
       </Text>
       <ProfitTag profit={profitPercentage} className="h-8" />
       <View className="flex-row gap-x-3">
-        <Button intent="primary" title={tDashboard('viewDetail')} className="w-52" onPress={() => {}} />
+        <Button
+          intent="primary"
+          title={tDashboard('viewDetail')}
+          className="w-52"
+          onPress={handleViewDetailPress}
+        />
       </View>
     </View>
   );

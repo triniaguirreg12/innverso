@@ -53,7 +53,8 @@ export const Screens = {
   WITHDRAWAL_SELECT_INSTITUTION: '/withdrawal/select-institution',
   WITHDRAWAL_ADD_BANK_ACCOUNT: '/withdrawal/add-bank-account',
   WITHDRAWAL_KADO_WEBVIEW: '/withdrawal/kado-webview',
-  WITHDRAWAL_BRIDGE_SUMMARY: '/withdrawal/bridge-summary'
+  WITHDRAWAL_BRIDGE_SUMMARY: '/withdrawal/bridge-summary',
+  PORTFOLIO: '/(tabs)/portfolio'
 } as const satisfies Record<string, Href>;
 
 export const PROTECTED_ROUTES = [
