@@ -31,7 +31,6 @@ export default function PortfolioSummary() {
     <View className="items-center gap-y-5 rounded-2xl pb-5 pt-3">
       <View className="flex-row items-center gap-x-2">
         <Text className="text-2xl font-medium text-white">{tDashboard('portfolio')}</Text>
-        <EyeIcon height={dSize} width={dSize} color={ComponentColors.white} />
       </View>
       <Text className="text-5xl font-bold tracking-tight text-white">
         {tDashboard('usdValue', {
