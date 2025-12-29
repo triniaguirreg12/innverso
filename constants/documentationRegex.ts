@@ -26,9 +26,9 @@ export const DOCUMENTATION_BY_COUNTRY: Record<string, DocumentationConfig> = {
   },
   CL: {
     idType: 'RUN',
-    idRegex: '^\\d{7,8}[0-9kK]$',
+    idRegex: '^(?:\\d{1,2}(?:\\.\\d{3}){2}|\\d{7,8})-?[0-9kK]$',
     tributaryId: 'RUT',
-    tributaryRegex: '^\\d{7,8}[0-9kK]$'
+    tributaryRegex: '^(?:\\d{1,2}(?:\\.\\d{3}){2}|\\d{7,8})-?[0-9kK]$'
   },
   CO: {
     idType: 'CED_CIU',

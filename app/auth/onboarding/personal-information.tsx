@@ -18,7 +18,7 @@ import { useRouter } from 'expo-router';
 import { Skeleton } from 'moti/skeleton';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Keyboard, Pressable, ScrollView, Text, TouchableWithoutFeedback, View } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TouchableWithoutFeedback, View } from 'react-native';
 import { ICountry, getCountryByCca2 } from 'react-native-country-select';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Toast } from 'toastify-react-native';
@@ -59,7 +59,7 @@ export default function PersonalInformationScreen() {
   ];
   const { mutateAsync: convertToFullUser, isPending: isConvertingToFullUser } = useConvertToFullUser();
   const { mutateAsync: updateSoftUser, isPending: isUpdating } = useUpdateSoftUser();
-  const { data: softUser, error, isLoading } = useSoftUserMe(true);
+  const { data: softUser, isLoading } = useSoftUserMe(true);
 
   useEffect(() => {
     if (softUser?.session) {
@@ -241,8 +241,16 @@ export default function PersonalInformationScreen() {
         <PrimaryAppBar buildDefaultLeading={false} title={tAuth('createAccount')} />
 
         <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-          <View className="flex-1">
-            <ScrollView className="flex-1 bg-transparent px-5 pb-10 pt-4">
+          <KeyboardAvoidingView
+            className="flex-1"
+            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
+          >
+            <ScrollView
+              className="flex-1 bg-transparent px-5 pb-10 pt-4"
+              keyboardShouldPersistTaps="handled"
+              contentContainerStyle={{ paddingBottom: 20 }}
+            >
               <Text className="mb-2 text-2xl font-bold text-white">{tAuth('personalInformation')}</Text>
               <Text className="mb-6 text-base text-gray-400">{tAuth('personalInformationSubtitle')}</Text>
 
@@ -406,7 +414,7 @@ export default function PersonalInformationScreen() {
                 disabled={!isFormValid || isConvertingToFullUser || isUpdating}
               />
             </View>
-          </View>
+          </KeyboardAvoidingView>
         </TouchableWithoutFeedback>
       </SafeAreaView>
     </BackgroundWrapper>
