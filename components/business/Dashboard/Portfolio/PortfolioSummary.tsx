@@ -3,9 +3,9 @@ import { ComponentColors } from '@/constants/Colors';
 import { dSize } from '@/constants/dimensions';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { usePortfolioProfitPercentage, usePortfolioTotal } from '@/lib/store';
+import { useCurrentBalance, usePortfolioProfitPercentage, usePortfolioTotal } from '@/lib/store';
 import { router } from 'expo-router';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 
@@ -16,7 +16,12 @@ export default function PortfolioSummary() {
   const { t: tDashboard } = useTranslation(TRANSLATIONS_NAMESPACES.DASHBOARD);
 
   const portfolioTotal = usePortfolioTotal();
+  const currentBalance = useCurrentBalance();
   const profitPercentage = usePortfolioProfitPercentage();
+  const combinedTotal = useMemo(
+    () => portfolioTotal + currentBalance,
+    [portfolioTotal, currentBalance]
+  );
 
   const handleViewDetailPress = useCallback(() => {
     router.push(Screens.PORTFOLIO);
@@ -30,7 +35,7 @@ export default function PortfolioSummary() {
       </View>
       <Text className="text-5xl font-bold tracking-tight text-white">
         {tDashboard('usdValue', {
-          value: portfolioTotal.toFixed(2)
+          value: combinedTotal.toFixed(2)
         })}
       </Text>
       <ProfitTag profit={profitPercentage} className="h-8" />
