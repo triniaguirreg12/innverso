@@ -18,7 +18,16 @@ import { useRouter } from 'expo-router';
 import { Skeleton } from 'moti/skeleton';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TouchableWithoutFeedback, View } from 'react-native';
+import {
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  Text,
+  TouchableWithoutFeedback,
+  View
+} from 'react-native';
 import { ICountry, getCountryByCca2 } from 'react-native-country-select';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Toast } from 'toastify-react-native';
@@ -70,8 +79,8 @@ export default function PersonalInformationScreen() {
       if (softUser.session.lastName) {
         setLastName(softUser.session.lastName);
       }
-      if (softUser.session.dateOfBirth) {
-        setDateOfBirth(softUser.session.dateOfBirth);
+      if (softUser.date_of_birth) {
+        setDateOfBirth(softUser.date_of_birth);
       }
       if (softUser.session.country && !selectedCountry) {
         const country = getCountryByCca2(softUser.session.country);
@@ -207,6 +216,7 @@ export default function PersonalInformationScreen() {
 
   const isDocumentPreFilled = Boolean(softUser?.session?.documentNumber && softUser?.session?.label);
   const isNamePreFilled = Boolean(softUser?.session?.firstName && softUser?.session?.lastName);
+  const isDateOfBirthPreFilled = Boolean(softUser?.date_of_birth);
   const shouldShowTaxIdInput = !COUNTRIES_WITH_TAX_ID_PRELOADED.includes(selectedCountry?.cca2 || '');
   const isTaxIdPreFilled = Boolean(
     COUNTRIES_WITH_TAX_ID_PRELOADED.includes(softUser?.session?.country || '') &&
@@ -294,13 +304,15 @@ export default function PersonalInformationScreen() {
 
                 <View>
                   <Text className="mb-2 text-sm text-gray-400">{tAuth('dateOfBirth')}</Text>
-                  <View style={{ opacity: dateOfBirth ? 0.6 : 1 }}>
+                  <View style={{ opacity: isDateOfBirthPreFilled ? 0.6 : 1 }}>
                     <BaseInput
                       className="py-2"
-                      hint={tAuth('dateOfBirth')}
+                      hint={tAuth('dateOfBirthPlaceholder')}
                       value={dateOfBirth}
+                      onChangeText={setDateOfBirth}
                       roundedSize="lg"
-                      enabled={false}
+                      maxLength={10}
+                      enabled={!isDateOfBirthPreFilled}
                     />
                   </View>
                 </View>
