@@ -54,7 +54,7 @@ export interface SoftUserResponse {
   last_name?: string;
   city?: string;
   region?: string;
-  date_of_birth?: string;
+  date_of_birth: string;
   street?: string;
   postal_code?: string;
   apartment?: string;

@@ -14,11 +14,21 @@ import {
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useConvertToFullUser, useSoftUserMe, useUpdateSoftUser } from '@/lib/api/auth';
+import DateTimePicker from '@react-native-community/datetimepicker';
 import { useRouter } from 'expo-router';
 import { Skeleton } from 'moti/skeleton';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TouchableWithoutFeedback, View } from 'react-native';
+import {
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  Text,
+  TouchableWithoutFeedback,
+  View
+} from 'react-native';
 import { ICountry, getCountryByCca2 } from 'react-native-country-select';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Toast } from 'toastify-react-native';
@@ -35,6 +45,9 @@ export default function PersonalInformationScreen() {
   const [selectedDocumentType, setSelectedDocumentType] = useState<DocumentType | null>(null);
   const [documentNumber, setDocumentNumber] = useState('');
   const [taxIdNumber, setTaxIdNumber] = useState('');
+  const [dateOfBirth, setDateOfBirth] = useState('');
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [showDocumentTypePicker, setShowDocumentTypePicker] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState<ICountry | null>(null);
   const [triggerValidations, setTriggerValidations] = useState(false);
@@ -68,6 +81,13 @@ export default function PersonalInformationScreen() {
       }
       if (softUser.session.lastName) {
         setLastName(softUser.session.lastName);
+      }
+      if (softUser.date_of_birth) {
+        setDateOfBirth(softUser.date_of_birth);
+        const parsedDate = parseDateFromYYYYMMDD(softUser.date_of_birth);
+        if (parsedDate) {
+          setSelectedDate(parsedDate);
+        }
       }
       if (softUser.session.country && !selectedCountry) {
         const country = getCountryByCca2(softUser.session.country);
@@ -128,17 +148,91 @@ export default function PersonalInformationScreen() {
     return tributaryInfo.tributaryId || tAuth('taxIdNumber');
   }, [selectedCountry, tAuth]);
 
+  const formatDateToYYYYMMDD = useCallback((date: Date): string => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }, []);
+
+  const parseDateFromYYYYMMDD = useCallback((dateString: string): Date | null => {
+    if (!dateString || dateString.length !== 10) return null;
+    const [year, month, day] = dateString.split('-').map(Number);
+    if (isNaN(year) || isNaN(month) || isNaN(day)) return null;
+    const date = new Date(year, month - 1, day);
+    if (date.getFullYear() !== year || date.getMonth() + 1 !== month || date.getDate() !== day) {
+      return null;
+    }
+    return date;
+  }, []);
+
+  const formatDateForDisplay = useCallback(
+    (date: Date | string | null): string => {
+      if (!date) return '';
+      let dateObj: Date;
+      if (typeof date === 'string') {
+        const parsed = parseDateFromYYYYMMDD(date);
+        if (!parsed) return date;
+        dateObj = parsed;
+      } else {
+        dateObj = date;
+      }
+      const day = String(dateObj.getDate()).padStart(2, '0');
+      const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const year = dateObj.getFullYear();
+      return `${day}/${month}/${year}`;
+    },
+    [parseDateFromYYYYMMDD]
+  );
+
+  const handleDateChange = useCallback(
+    (event: any, date?: Date) => {
+      if (Platform.OS === 'android') {
+        setShowDatePicker(false);
+      }
+      if (event.type === 'set' && date) {
+        setSelectedDate(date);
+        const formattedDate = formatDateToYYYYMMDD(date);
+        setDateOfBirth(formattedDate);
+      } else if (Platform.OS === 'ios' && event.type === 'dismissed') {
+        setShowDatePicker(false);
+      }
+    },
+    [formatDateToYYYYMMDD]
+  );
+
+  const isDateOfBirthPreFilled = Boolean(softUser?.date_of_birth);
+
+  const handleDatePickerPress = useCallback(() => {
+    if (!isDateOfBirthPreFilled) {
+      setShowDatePicker(true);
+    }
+  }, [isDateOfBirthPreFilled]);
+
   const handleContinue = useCallback(async () => {
     setTriggerValidations(true);
     if (
       !firstName ||
       !lastName ||
+      !dateOfBirth ||
       !selectedDocumentType ||
       !documentNumber ||
       !taxIdNumber ||
       !selectedCountry ||
       !selectedCountry.cca2
     ) {
+      return;
+    }
+
+    // Validar formato de fecha YYYY-MM-DD
+    const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
+    if (!dateRegex.test(dateOfBirth)) {
+      return;
+    }
+
+    // Validar que la fecha no sea futura
+    const parsedDate = parseDateFromYYYYMMDD(dateOfBirth);
+    if (!parsedDate || parsedDate > new Date()) {
       return;
     }
 
@@ -152,6 +246,7 @@ export default function PersonalInformationScreen() {
       console.log('Updating soft user with:', {
         first_name: firstName,
         last_name: lastName,
+        date_of_birth: dateOfBirth,
         documentation_type: selectedDocumentType.value,
         document: documentNumber,
         document_country_code: selectedCountry.cca2,
@@ -162,6 +257,7 @@ export default function PersonalInformationScreen() {
       await updateSoftUser({
         first_name: firstName,
         last_name: lastName,
+        date_of_birth: dateOfBirth,
         documentation_type: selectedDocumentType.value,
         document: documentNumber,
         document_country_code: selectedCountry.cca2,
@@ -183,6 +279,7 @@ export default function PersonalInformationScreen() {
   }, [
     firstName,
     lastName,
+    dateOfBirth,
     selectedDocumentType,
     documentNumber,
     taxIdNumber,
@@ -191,10 +288,12 @@ export default function PersonalInformationScreen() {
     convertToFullUser,
     updateSoftUser,
     getTaxIdRegexError,
+    parseDateFromYYYYMMDD,
     tAuth
   ]);
 
-  const isFormValid = firstName && lastName && selectedDocumentType && documentNumber && taxIdNumber;
+  const isFormValid =
+    firstName && lastName && dateOfBirth && selectedDocumentType && documentNumber && taxIdNumber;
 
   const isDocumentPreFilled = Boolean(softUser?.session?.documentNumber && softUser?.session?.label);
   const isNamePreFilled = Boolean(softUser?.session?.firstName && softUser?.session?.lastName);
@@ -281,6 +380,47 @@ export default function PersonalInformationScreen() {
                       enabled={!isNamePreFilled}
                     />
                   </View>
+                </View>
+
+                <View>
+                  <Text className="mb-2 text-sm text-gray-400">{tAuth('dateOfBirth')}</Text>
+                  {isDateOfBirthPreFilled ? (
+                    <View style={{ opacity: 0.6 }}>
+                      <BaseInput
+                        className="py-2"
+                        hint={tAuth('dateOfBirthPlaceholder')}
+                        value={formatDateForDisplay(dateOfBirth)}
+                        roundedSize="lg"
+                        enabled={false}
+                      />
+                    </View>
+                  ) : (
+                    <>
+                      <Pressable onPress={handleDatePickerPress}>
+                        <BaseInput
+                          className="py-2"
+                          hint={tAuth('dateOfBirthPlaceholder')}
+                          value={selectedDate ? formatDateForDisplay(selectedDate) : ''}
+                          roundedSize="lg"
+                          enabled={false}
+                          pointerEvents="none"
+                        />
+                      </Pressable>
+                      {showDatePicker && (
+                        <DateTimePicker
+                          value={selectedDate || new Date()}
+                          mode="date"
+                          display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+                          onChange={handleDateChange}
+                          maximumDate={new Date()}
+                          minimumDate={new Date(1900, 0, 1)}
+                        />
+                      )}
+                    </>
+                  )}
+                  {triggerValidations && !dateOfBirth && (
+                    <Text className="mt-1 text-sm text-red-500">{tAuth('requiredErrorMessage')}</Text>
+                  )}
                 </View>
 
                 <View>
