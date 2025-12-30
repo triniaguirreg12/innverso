@@ -43,6 +43,7 @@ export interface SoftUserSession {
   personIdNumber: string;
   firstName: string;
   lastName: string;
+  dateOfBirth?: string;
 }
 
 export interface SoftUserResponse {

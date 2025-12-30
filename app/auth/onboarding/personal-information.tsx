@@ -35,6 +35,7 @@ export default function PersonalInformationScreen() {
   const [selectedDocumentType, setSelectedDocumentType] = useState<DocumentType | null>(null);
   const [documentNumber, setDocumentNumber] = useState('');
   const [taxIdNumber, setTaxIdNumber] = useState('');
+  const [dateOfBirth, setDateOfBirth] = useState('');
   const [showDocumentTypePicker, setShowDocumentTypePicker] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState<ICountry | null>(null);
   const [triggerValidations, setTriggerValidations] = useState(false);
@@ -68,6 +69,9 @@ export default function PersonalInformationScreen() {
       }
       if (softUser.session.lastName) {
         setLastName(softUser.session.lastName);
+      }
+      if (softUser.session.dateOfBirth) {
+        setDateOfBirth(softUser.session.dateOfBirth);
       }
       if (softUser.session.country && !selectedCountry) {
         const country = getCountryByCca2(softUser.session.country);
@@ -133,6 +137,7 @@ export default function PersonalInformationScreen() {
     if (
       !firstName ||
       !lastName ||
+      !dateOfBirth ||
       !selectedDocumentType ||
       !documentNumber ||
       !taxIdNumber ||
@@ -152,6 +157,7 @@ export default function PersonalInformationScreen() {
       console.log('Updating soft user with:', {
         first_name: firstName,
         last_name: lastName,
+        date_of_birth: dateOfBirth,
         documentation_type: selectedDocumentType.value,
         document: documentNumber,
         document_country_code: selectedCountry.cca2,
@@ -162,6 +168,7 @@ export default function PersonalInformationScreen() {
       await updateSoftUser({
         first_name: firstName,
         last_name: lastName,
+        date_of_birth: dateOfBirth,
         documentation_type: selectedDocumentType.value,
         document: documentNumber,
         document_country_code: selectedCountry.cca2,
@@ -183,6 +190,7 @@ export default function PersonalInformationScreen() {
   }, [
     firstName,
     lastName,
+    dateOfBirth,
     selectedDocumentType,
     documentNumber,
     taxIdNumber,
@@ -194,7 +202,8 @@ export default function PersonalInformationScreen() {
     tAuth
   ]);
 
-  const isFormValid = firstName && lastName && selectedDocumentType && documentNumber && taxIdNumber;
+  const isFormValid =
+    firstName && lastName && dateOfBirth && selectedDocumentType && documentNumber && taxIdNumber;
 
   const isDocumentPreFilled = Boolean(softUser?.session?.documentNumber && softUser?.session?.label);
   const isNamePreFilled = Boolean(softUser?.session?.firstName && softUser?.session?.lastName);
@@ -279,6 +288,19 @@ export default function PersonalInformationScreen() {
                       onChangeText={setLastName}
                       roundedSize="lg"
                       enabled={!isNamePreFilled}
+                    />
+                  </View>
+                </View>
+
+                <View>
+                  <Text className="mb-2 text-sm text-gray-400">{tAuth('dateOfBirth')}</Text>
+                  <View style={{ opacity: dateOfBirth ? 0.6 : 1 }}>
+                    <BaseInput
+                      className="py-2"
+                      hint={tAuth('dateOfBirth')}
+                      value={dateOfBirth}
+                      roundedSize="lg"
+                      enabled={false}
                     />
                   </View>
                 </View>
