@@ -27,7 +27,11 @@ export const getProperty = async (variables: GetPropertyByIdRequestVariables) =>
 };
 
 export const buyRealEstate = async ({ realEstateId, fractionsQuantity }: BuyRealEstateRequestVariables) =>
-  await api.post<BuyRealEstateResponse>('/real-estate/holdings', {
-    realEstateId,
-    fractionsQuantity
-  });
+  await api.post<BuyRealEstateResponse>(
+    '/real-estate/holdings',
+    {
+      realEstateId,
+      fractionsQuantity
+    },
+    { timeout: 40000 }
+  );
