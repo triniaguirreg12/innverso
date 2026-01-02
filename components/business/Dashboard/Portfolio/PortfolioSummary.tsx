@@ -1,6 +1,3 @@
-import EyeIcon from '@/assets/svg/eye.svg';
-import { ComponentColors } from '@/constants/Colors';
-import { dSize } from '@/constants/dimensions';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useCurrentBalance, usePortfolioProfitPercentage, usePortfolioTotal } from '@/lib/store';
@@ -18,6 +15,7 @@ export default function PortfolioSummary() {
   const portfolioTotal = usePortfolioTotal();
   const currentBalance = useCurrentBalance();
   const profitPercentage = usePortfolioProfitPercentage();
+
   const combinedTotal = useMemo(
     () => portfolioTotal + currentBalance,
     [portfolioTotal, currentBalance]

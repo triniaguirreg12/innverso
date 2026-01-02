@@ -18,6 +18,7 @@ export function useBuyRealEstate() {
       buyRealEstate(variables).then(handleServerResponse),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/real-estate/holdings'] });
+      queryClient.invalidateQueries({ queryKey: ['/portfolio'] });
     }
   });
 }
