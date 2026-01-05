@@ -3,6 +3,7 @@
   "userInitials": "{{initials}}",
   "portfolio": "Portfolio",
   "viewDetail": "View detail",
+  "viewAll": "View all",
   "balance": "Balance",
   "deposit": "Deposit",
   "withdraw": "Withdraw",
@@ -29,4 +30,3 @@
     }
   }
 }
-

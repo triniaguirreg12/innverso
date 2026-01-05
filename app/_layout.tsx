@@ -192,6 +192,7 @@ function RootLayoutNav({ isSignedIn }: { isSignedIn: boolean }) {
               <Stack.Screen name="withdrawal/index" />
               <Stack.Screen name="withdrawal/quote" />
               <Stack.Screen name="withdrawal/quote-result" />
+              <Stack.Screen name="transactions/[id]" />
             </Stack.Protected>
           </Stack>
         </View>
