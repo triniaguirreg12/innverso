@@ -1,6 +1,7 @@
 import { ComponentColors } from '@/constants/Colors';
 import { HistoricalData } from '@/lib/types/actions';
-import { useEffect, useState } from 'react';
+import { calculateGraphYAxisConfig } from '@/utils/graph';
+import { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { LineChart } from 'react-native-gifted-charts';
 
@@ -18,6 +19,10 @@ export default function TableActionGraph({
       setSpacing(width / historicalPrices?.values.length);
     }
   }, [historicalPrices, width]);
+
+  const yAxisConfig = useMemo(() => {
+    return calculateGraphYAxisConfig(historicalPrices.minPrice, historicalPrices.maxPrice);
+  }, [historicalPrices]);
 
   return (
     <View
@@ -46,7 +51,8 @@ export default function TableActionGraph({
           value: value.price,
           date: new Date(value.timestamp * 1000)
         }))}
-        yAxisOffset={historicalPrices?.minPrice}
+        yAxisOffset={yAxisConfig.yAxisOffset}
+        maxValue={yAxisConfig.maxValue}
         trimYAxisAtTop
       />
     </View>
