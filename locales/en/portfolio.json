@@ -1,0 +1,26 @@
+{
+  "title": "Portfolio",
+  "realEstateName": "Real Estate",
+  "actionsName": "Equities",
+  "cryptoName": "Crypto",
+  "quantity": "Quantity",
+  "asset": "Asset",
+  "yieldPercentage": "% Yield",
+  "yieldValue": "Yield",
+  "expectedReturn": "Expected annual yield",
+  "status": "Status",
+  "holdingTitle": "Holding",
+  "financedTitle": "Purchased",
+  "tokensInformation": "Your tokens will be held securely until the total amount is collected.",
+  "equitiesTitle": "Equities",
+  "marketTitle": "Market",
+  "symbol": "Symbol",
+  "usdPrice": "USD Price",
+  "variation": "Variation",
+  "marketCapTitle": "Market Cap.",
+  "marketCap": "{{marketCap}} BUS$",
+  "searchPlaceholder": "Search by title",
+  "noStocksFound": "No stocks found",
+  "tryDifferentSearch": "Try a different search"
+}
+

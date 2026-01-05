@@ -1,0 +1,32 @@
+{
+  "welcomeMessage": "Hi {{name}}!",
+  "userInitials": "{{initials}}",
+  "portfolio": "Portfolio",
+  "viewDetail": "View detail",
+  "balance": "Balance",
+  "deposit": "Deposit",
+  "withdraw": "Withdraw",
+  "exchange": "Exchange",
+  "buy": "Buy stocks",
+  "usdValue": "{{value}} USD",
+  "transactions": "Transactions",
+  "date": "Date {{date}}",
+  "availableBalances": "Available balances",
+  "current": "Current",
+  "forStocks": "For stocks",
+  "modals": {
+    "current": {
+      "title": "Current balance",
+      "content": "The Current Balance is available to access Real Estate or P2P.",
+      "acceptLabel": "Withdraw",
+      "cancelLabel": "Deposit"
+    },
+    "forStocks": {
+      "title": "Balance for Stocks",
+      "content": "Balance available for use only in stocks.",
+      "acceptLabel": "Buy stocks",
+      "cancelLabel": "Exchange"
+    }
+  }
+}
+

@@ -1,3 +1,11 @@
+import enActions from '@/locales/en/actions.json';
+import enAuth from '@/locales/en/auth.json';
+import enCommon from '@/locales/en/common.json';
+import enDashboard from '@/locales/en/dashboard.json';
+import enDeposit from '@/locales/en/deposit.json';
+import enMarket from '@/locales/en/market.json';
+import enPortfolio from '@/locales/en/portfolio.json';
+import enWithdrawal from '@/locales/en/withdrawal.json';
 import esActions from '@/locales/es/actions.json';
 import esAuth from '@/locales/es/auth.json';
 import esCommon from '@/locales/es/common.json';
@@ -19,10 +27,19 @@ const resources = {
     auth: esAuth,
     deposit: esDeposit,
     withdrawal: esWithdrawal
+  },
+  en: {
+    common: enCommon,
+    dashboard: enDashboard,
+    market: enMarket,
+    portfolio: enPortfolio,
+    actions: enActions,
+    auth: enAuth,
+    deposit: enDeposit,
+    withdrawal: enWithdrawal
   }
 } as const;
 
-// Initialize i18next for React Native / Expo
 void i18n.use(initReactI18next).init({
   compatibilityJSON: 'v4',
   resources,
