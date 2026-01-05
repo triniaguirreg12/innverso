@@ -1,7 +1,7 @@
 import api from '@/config/api';
 import { UserResponse } from '@/lib/types/login';
 import { ApiResponse } from 'apisauce';
-import * as FileSystem from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy';
 
 export interface UpdateAvatarResponse {
   user: UserResponse;

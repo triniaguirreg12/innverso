@@ -142,7 +142,7 @@ export default function AvatarSelector({ avatarUrl, onAvatarUpdated }: AvatarSel
             <UserIcon width={64} height={64} color="#5B7A8A" />
           )}
         </View>
-        <View className="absolute -bottom-1 -right-1 h-11 w-11 items-center justify-center rounded-full border-2 border-secondary-500 bg-secondary-500 shadow-md">
+        <View className="absolute -bottom-1 -right-1 h-11 w-11 items-center justify-center rounded-full border-2 border-primary-50 bg-primary-50 shadow-md">
           <PencilIcon width={20} height={20} color="#343434" />
         </View>
       </View>
