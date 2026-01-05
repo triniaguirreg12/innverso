@@ -1,0 +1,14 @@
+{
+  "buy": "Buy",
+  "sell": "Sell",
+  "section": "Section",
+  "subSection": "Subsection",
+  "maxPrice": "Max price",
+  "minPrice": "Min price",
+  "volumeInPeriod": "Volume in period",
+  "openPrice": "Opening price",
+  "closePrice": "Closing price",
+  "name": "Name",
+  "symbol": "Symbol"
+}
+

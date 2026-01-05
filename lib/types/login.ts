@@ -51,6 +51,9 @@ export interface UserResponse {
     postal_code: string;
     tax_id_number: string;
     region: string;
+    avatar?: string;
+    date_of_birth?: string;
+    apartment?: string;
   };
   created_at: string;
   updated_at: string;
