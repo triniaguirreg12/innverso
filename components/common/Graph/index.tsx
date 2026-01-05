@@ -1,7 +1,8 @@
 import SkeletonGraph from '@/components/business/ActionDetails/components/SkeletonGraph';
 import { ComponentColors } from '@/constants/Colors';
 import { HistoricalData, HistoricalDataValue } from '@/lib/types/actions';
-import { useEffect, useState } from 'react';
+import { calculateGraphYAxisConfig } from '@/utils/graph';
+import { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { LineChart } from 'react-native-gifted-charts';
 
@@ -33,6 +34,11 @@ export default function Graph<T>({
       setSpacing(width / historicalPrices.values.length);
     }
   }, [historicalPrices, width]);
+
+  const yAxisConfig = useMemo(() => {
+    if (!historicalPrices) return { yAxisOffset: 0, maxValue: 0 };
+    return calculateGraphYAxisConfig(historicalPrices.minPrice, historicalPrices.maxPrice);
+  }, [historicalPrices]);
 
   return (
     <View
@@ -100,7 +106,8 @@ export default function Graph<T>({
 
               setHistoricalSelectedDataValue(historicalPrices?.values[value.pointerIndex] || null);
             }}
-            yAxisOffset={historicalPrices?.minPrice ?? 0}
+            yAxisOffset={yAxisConfig.yAxisOffset}
+            maxValue={yAxisConfig.maxValue}
             trimYAxisAtTop
           />
         </View>
