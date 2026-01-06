@@ -87,6 +87,14 @@
   "processingPurchaseDescription": "We are processing your purchase. Please wait a moment.",
   "purchaseFailed": "Purchase failed",
   "purchaseFailedDescription": "We could not process your purchase. Please try again.",
-  "tryAgain": "Try again"
+  "tryAgain": "Try again",
+  "sellStock": "Sell Asset",
+  "sellTicker": "Sell",
+  "confirmSale": "Confirm Sale",
+  "sellWarningDisclaimer": "The sale may take up to 24 hours. \nIf the sale is not executed, the tokens will be returned.",
+  "sellWarningDisclaimerDescription": "Your balance will be updated once the sale is completed.",
+  "saleConfirmationDescription": "You successfully sold {{amount}} USD of {{active}}",
+  "noStocksToSell": "You don't have any shares of this asset yet. Buy your first shares to start investing!",
+  "processingSale": "Processing sale...",
+  "availableTokensToSell": "Available tokens to sell: {{tokens}}"
 }
-

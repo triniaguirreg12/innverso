@@ -64,7 +64,7 @@ export default function BuyStockActionsScreen() {
                 </Text>
               </View>
               <View className="mb-4 flex-col items-center justify-between">
-                <QuantitySelector value={quantity} onValueChange={setQuantity} min={1} max={maxQuantity} />
+                <QuantitySelector value={quantity} onValueChange={setQuantity} min={0} max={maxQuantity} />
                 <Text className="mt-5 text-center text-xl font-normal text-primary-400">
                   {tMarket('aproxUsd', {
                     amount: Number(totalValue).toLocaleString()

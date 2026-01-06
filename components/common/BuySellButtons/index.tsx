@@ -1,7 +1,6 @@
 import Button from '@/components/common/Button';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
-import { Action } from '@/lib/types/actions';
 import { router } from 'expo-router';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -13,9 +12,17 @@ export interface BuySellButtonsProps {
   symbol: string;
   lastPrice: number;
   buyScreen: (typeof Screens)[keyof typeof Screens];
+  sellScreen: (typeof Screens)[keyof typeof Screens];
 }
 
-export default function BuySellButtons({ id, name, symbol, lastPrice, buyScreen }: BuySellButtonsProps) {
+export default function BuySellButtons({
+  id,
+  name,
+  symbol,
+  lastPrice,
+  buyScreen,
+  sellScreen
+}: BuySellButtonsProps) {
   const { t: tActions } = useTranslation(TRANSLATIONS_NAMESPACES.ACTIONS);
 
   const handleBuyOnPress = useCallback(() => {
@@ -31,8 +38,16 @@ export default function BuySellButtons({ id, name, symbol, lastPrice, buyScreen 
   }, [id, name, symbol, lastPrice, buyScreen]);
 
   const handleSellOnPress = useCallback(() => {
-    console.log('sell');
-  }, []);
+    router.push({
+      pathname: sellScreen,
+      params: {
+        id,
+        name,
+        symbol,
+        lastPrice
+      }
+    });
+  }, [id, name, symbol, lastPrice, sellScreen]);
 
   return (
     <View className="mb-8 w-full flex-row items-center justify-center gap-x-3">
@@ -45,8 +60,7 @@ export default function BuySellButtons({ id, name, symbol, lastPrice, buyScreen 
         ></Button>
       </View>
       <View className="flex-1">
-        {/* TODO: Enable sell button once implemented */}
-        <Button className="flex-1" title={tActions('sell')} onPress={handleSellOnPress} disabled></Button>
+        <Button className="flex-1" title={tActions('sell')} onPress={handleSellOnPress}></Button>
       </View>
     </View>
   );

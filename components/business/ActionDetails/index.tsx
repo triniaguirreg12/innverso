@@ -124,6 +124,7 @@ export default function ActionDetails({
           symbol={action.ticker}
           lastPrice={action.lastPrice}
           buyScreen={Screens.BUY_STOCK_ACTIONS}
+          sellScreen={Screens.SELL_STOCK_ACTIONS}
         />
         <DetailsSection
           item={action}

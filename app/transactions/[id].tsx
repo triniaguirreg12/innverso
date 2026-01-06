@@ -38,7 +38,7 @@ export default function TransactionDetailsScreen() {
   }
 
   const isPending = transaction.status === 'pending';
-  const isStockTransaction = transaction.type === 'buy_stock' && transaction.stock_order;
+  const isStockTransaction = (transaction.type === 'buy_stock' || transaction.type === 'sell_stock') && transaction.stock_order;
 
   return (
     <BackgroundWrapper background={background}>

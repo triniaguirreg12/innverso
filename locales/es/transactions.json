@@ -13,6 +13,7 @@
   "transactionTypeIncomingTransfer": "Transferencia Recibida",
   "transactionTypeOutgoingTransfer": "Transferencia Enviada",
   "transactionTypeBuyStock": "Compra de Acciones",
+  "transactionTypeSellStock": "Venta de Acciones",
   "transactionTypeRealEstateInvestment": "Inversión Inmobiliaria",
   "transactionTypeReward": "Recompensa",
   "transactionTypeCashback": "Cashback",
@@ -45,4 +46,3 @@
   "orderSide": "Tipo de Orden",
   "contractId": "ID de Contrato"
 }
-

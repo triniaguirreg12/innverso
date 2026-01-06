@@ -22,6 +22,7 @@ export type TransactionType =
   | 'card_activation_fee'
   | 'card_monthly_fee'
   | 'buy_stock'
+  | 'sell_stock'
   | 'real_estate_investment';
 
 // Transaction Status

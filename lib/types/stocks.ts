@@ -144,3 +144,11 @@ export interface StocksObtainerContract {
 export interface GetStocksInfoResponse {
   stocks: StocksObtainerContract[];
 }
+
+export interface GetAvailableStocksResponse {
+  quantity: number;
+}
+
+export interface GetAvailableStocksRequestVariables {
+  contractId: string;
+}
