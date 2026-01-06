@@ -25,9 +25,9 @@ export const TransactionDetailsStock: React.FC<TransactionDetailsStockProps> = (
   };
 
   const InfoRow = ({ label, value }: { label: string; value: string }) => (
-    <View className="flex-row items-center justify-between py-2">
-      <Text className="text-base text-neutral-400">{label}</Text>
-      <Text className="text-base font-semibold text-white">{value}</Text>
+    <View className="flex-row items-start justify-between py-2">
+      <Text className="shrink-0 text-base text-neutral-400">{label}</Text>
+      <Text className="ml-2 shrink text-right text-base font-semibold text-white">{value}</Text>
     </View>
   );
 

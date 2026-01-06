@@ -49,9 +49,11 @@ export const TransactionDetailsInfo: React.FC<TransactionDetailsInfoProps> = ({
     value: string;
     highlight?: boolean;
   }) => (
-    <View className="flex-row items-center justify-between py-2">
-      <Text className="text-base text-neutral-400">{label}</Text>
-      <Text className={`text-base font-semibold ${highlight ? 'text-green-500' : 'text-white'}`}>
+    <View className="flex-row items-start justify-between py-2">
+      <Text className="shrink-0 text-base text-neutral-400">{label}</Text>
+      <Text
+        className={`ml-2 shrink text-right text-base font-semibold ${highlight ? 'text-green-500' : 'text-white'}`}
+      >
         {value}
       </Text>
     </View>
