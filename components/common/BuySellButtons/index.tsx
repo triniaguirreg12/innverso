@@ -45,7 +45,8 @@ export default function BuySellButtons({ id, name, symbol, lastPrice, buyScreen 
         ></Button>
       </View>
       <View className="flex-1">
-        <Button className="flex-1" title={tActions('sell')} onPress={handleSellOnPress}></Button>
+        {/* TODO: Enable sell button once implemented */}
+        <Button className="flex-1" title={tActions('sell')} onPress={handleSellOnPress} disabled></Button>
       </View>
     </View>
   );

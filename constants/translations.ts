@@ -7,5 +7,6 @@ export const TRANSLATIONS_NAMESPACES = {
   ACTIONS: 'actions',
   AUTH: 'auth',
   DEPOSIT: 'deposit',
-  WITHDRAWAL: 'withdrawal'
+  WITHDRAWAL: 'withdrawal',
+  TRANSACTIONS: 'transactions'
 };

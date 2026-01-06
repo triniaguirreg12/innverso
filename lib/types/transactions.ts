@@ -20,10 +20,21 @@ export type TransactionType =
   | 'token_disinvestment'
   | 'card_replacement_fee'
   | 'card_activation_fee'
-  | 'card_monthly_fee';
+  | 'card_monthly_fee'
+  | 'buy_stock'
+  | 'real_estate_investment';
 
 // Transaction Status
-export type TransactionStatus = 'pending' | 'completed' | 'failed' | 'cancelled';
+export type TransactionStatus = 'pending' | 'completed' | 'failed' | 'cancelled' | 'delivered';
+
+// Stock Order (for buy_stock transactions)
+export interface StockOrder {
+  stock_name: string;
+  quantity: number;
+  price_per_stock: number;
+  contract_id?: string;
+  side: 'BUY' | 'SELL';
+}
 
 // Transaction Participant
 export interface TransactionParticipant {
@@ -47,6 +58,7 @@ export interface Transaction {
   bank_account_alias?: string;
   name?: string;
   title?: string;
+  stock_order?: StockOrder;
 }
 
 // Get Transactions Request

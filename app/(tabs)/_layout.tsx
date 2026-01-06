@@ -1,6 +1,7 @@
 import HomeIcon from '@/assets/svg/home.svg';
 import MarketIcon from '@/assets/svg/market.svg';
 import PortfolioIcon from '@/assets/svg/portfolio.svg';
+import TransactionsIcon from '@/assets/svg/transactions.svg';
 import TabBar from '@/components/common/Tabs/TabBar';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { Tabs } from 'expo-router';
@@ -33,6 +34,14 @@ export default function TabLayout() {
           headerShown: false,
           title: tCommon('market'),
           tabBarIcon: MarketIcon
+        })}
+      />
+      <Tabs.Screen
+        name="transactions"
+        options={() => ({
+          headerShown: false,
+          title: tCommon('transactions'),
+          tabBarIcon: TransactionsIcon
         })}
       />
     </Tabs>
