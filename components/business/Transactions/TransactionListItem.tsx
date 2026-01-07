@@ -38,7 +38,7 @@ export const TransactionListItem: React.FC<TransactionListItemProps> = ({ transa
       return `${first_name || ''} ${last_name || ''}`.trim() || t('transactionTypeOutgoingTransfer');
     }
 
-    if (transaction.type === 'buy_stock' && transaction.stock_order) {
+    if ((transaction.type === 'buy_stock' || transaction.type === 'sell_stock') && transaction.stock_order) {
       return transaction.stock_order.stock_name;
     }
 

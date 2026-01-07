@@ -13,6 +13,8 @@ export const Screens = {
   DASHBOARD: '/(tabs)',
   STOCK_CONFIRMATION: '/market/stocks/buy-stock-confirmation',
   BUY_STOCK_ACTIONS: '/market/stocks/buy-stock-actions',
+  SELL_STOCK_ACTIONS: '/market/stocks/sell-stock-actions',
+  SELL_STOCK_CONFIRMATION: '/market/stocks/sell-stock-confirmation',
   BUY_CRYPTO_AVAILABLE: '/market/crypto/buy',
   SELL_CRYPTO_AVAILABLE: '/market/crypto/sell',
   CRYPTO_DEPOSIT_QUOTE: '/market/crypto/deposit/quote',

@@ -2,6 +2,7 @@ import api from '@/config/api';
 import { handleServerResponse } from '@/lib/api/handleServerResponse';
 import { GetStocksInfoByPeriodResponse } from '@/lib/types/actions';
 import {
+  GetAvailableStocksResponse,
   GetStockByPeriodGraphRequestVariables,
   GetStocksByTickersRequestVariables,
   GetStocksByTickersResponse,
@@ -47,3 +48,8 @@ export const buyStocks = async ({ contractId, quantity, price, side }: StocksReq
     price,
     side
   });
+
+export const getAvailableStocksByContractId = async (contractId: string): Promise<GetAvailableStocksResponse> => {
+  const response = await api.get<GetAvailableStocksResponse>(`/stocks/available/${contractId}`);
+  return handleServerResponse(response);
+};

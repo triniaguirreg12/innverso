@@ -1,12 +1,12 @@
 export const Links = {
   en: {
-    terms: 'https://www.skopa.io/english/terms-conditions',
-    privacy: 'https://www.skopa.io/english/privacy-policy',
+    terms: 'https://innverso.io/terms',
+    privacy: 'https://innverso.io/privacy',
     helpCenter: 'https://skopa.help.center'
   },
   es: {
-    terms: 'https://www.skopa.io/spanish/terminos-y-condiciones',
-    privacy: 'https://www.skopa.io/spanish/politica-de-privacidad',
+    terms: 'https://innverso.io/terms',
+    privacy: 'https://innverso.io/privacy',
     helpCenter: 'https://skopa.help.center'
   }
 } as const;

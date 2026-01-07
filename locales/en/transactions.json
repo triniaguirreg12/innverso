@@ -13,6 +13,7 @@
   "transactionTypeIncomingTransfer": "Incoming Transfer",
   "transactionTypeOutgoingTransfer": "Outgoing Transfer",
   "transactionTypeBuyStock": "Stock Purchase",
+  "transactionTypeSellStock": "Stock Sale",
   "transactionTypeRealEstateInvestment": "Real Estate Investment",
   "transactionTypeReward": "Reward",
   "transactionTypeCashback": "Cashback",
@@ -45,4 +46,3 @@
   "orderSide": "Order Side",
   "contractId": "Contract ID"
 }
-

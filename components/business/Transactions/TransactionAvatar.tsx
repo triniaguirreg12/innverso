@@ -1,5 +1,6 @@
 import CryptoIcon from '@/assets/svg/crypto.svg';
 import RealEstateIcon from '@/assets/svg/real-estate.svg';
+import StocksDownIcon from '@/assets/svg/stocks-down.svg';
 import StocksIcon from '@/assets/svg/stocks.svg';
 import UserIcon from '@/assets/svg/user.svg';
 import { ComponentColors } from '@/constants/Colors';
@@ -26,6 +27,7 @@ export const TransactionAvatar: React.FC<TransactionAvatarProps> = ({ type, size
       case 'outgoing_transfer':
         return 'bg-tag-red';
       case 'buy_stock':
+      case 'sell_stock':
         return 'bg-secondary-50';
       case 'real_estate_investment':
         return 'bg-primary-100';
@@ -55,6 +57,7 @@ export const TransactionAvatar: React.FC<TransactionAvatarProps> = ({ type, size
       case 'outgoing_transfer':
         return '#991B1B';
       case 'buy_stock':
+      case 'sell_stock':
         return ComponentColors.secondary[700];
       case 'real_estate_investment':
         return ComponentColors.primary[700];
@@ -82,6 +85,8 @@ export const TransactionAvatar: React.FC<TransactionAvatarProps> = ({ type, size
         return <UserIcon width={iconSize} height={iconSize} color={color} />;
       case 'buy_stock':
         return <StocksIcon width={iconSize} height={iconSize} color={color} />;
+      case 'sell_stock':
+        return <StocksDownIcon width={iconSize} height={iconSize} color={color} />;
       case 'real_estate_investment':
         return <RealEstateIcon width={iconSize} height={iconSize} color={color} />;
       default:

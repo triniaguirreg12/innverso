@@ -21,6 +21,14 @@ export default function TabLayout() {
         })}
       />
       <Tabs.Screen
+        name="transactions"
+        options={() => ({
+          headerShown: false,
+          title: tCommon('transactions'),
+          tabBarIcon: TransactionsIcon
+        })}
+      />
+      <Tabs.Screen
         name="portfolio"
         options={() => ({
           headerShown: false,
@@ -34,14 +42,6 @@ export default function TabLayout() {
           headerShown: false,
           title: tCommon('market'),
           tabBarIcon: MarketIcon
-        })}
-      />
-      <Tabs.Screen
-        name="transactions"
-        options={() => ({
-          headerShown: false,
-          title: tCommon('transactions'),
-          tabBarIcon: TransactionsIcon
         })}
       />
     </Tabs>

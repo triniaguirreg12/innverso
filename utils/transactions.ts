@@ -101,6 +101,7 @@ export const getTransactionTypeLabel = (
     incoming_transfer: t('transactionTypeIncomingTransfer'),
     outgoing_transfer: t('transactionTypeOutgoingTransfer'),
     buy_stock: t('transactionTypeBuyStock'),
+    sell_stock: t('transactionTypeSellStock'),
     real_estate_investment: t('transactionTypeRealEstateInvestment'),
     reward: t('transactionTypeReward'),
     cashback: t('transactionTypeCashback'),
