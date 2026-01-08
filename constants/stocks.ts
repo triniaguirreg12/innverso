@@ -72,7 +72,9 @@ export const DEFAULT_STOCK_TICKERS = [
   'RTX',
   'UNP',
   'LIN',
-  'HOOD'
+  'HOOD',
+  'LOT',
+  'DELL'
 ];
 
 export const STOCK_INFORMATION_LINES: StockInformationLineConfig[] = [
