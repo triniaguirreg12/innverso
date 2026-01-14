@@ -8,25 +8,26 @@ import { SafeAreaScrollView } from '@/components/common/SafeAreaScrollView';
 import { TAB_BAR_HEIGHT } from '@/constants/dimensions';
 import { useBalance } from '@/lib/api/balance';
 import { usePortfolio } from '@/lib/api/portfolio';
-import React from 'react';
+import React, { useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function HomeScreen() {
-  // Fetch balance from backend and sync with store
+  const [scrollable, setScrollable] = useState(true);
+
   useBalance();
 
-  // Fetch portfolio from backend and sync with store
-  usePortfolio();
+  const { data: portfolioData } = usePortfolio();
 
   return (
     <BackgroundWrapper background={background}>
       <SafeAreaView className="flex-1 bg-transparent">
         <SafeAreaScrollView
+          scrollable={scrollable}
           contentContainerClassName="px-5 pt-5 space-y-4 gap-y-4"
           contentContainerStyle={{ paddingBottom: TAB_BAR_HEIGHT }}
         >
           <HomeHeader />
-          <PortfolioSummary />
+          <PortfolioSummary portfolioData={portfolioData} setScrollable={setScrollable} />
           <BalanceContainer />
           <TransactionsContainer />
         </SafeAreaScrollView>
