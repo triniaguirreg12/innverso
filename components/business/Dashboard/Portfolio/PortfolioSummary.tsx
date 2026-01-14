@@ -51,7 +51,7 @@ export default function PortfolioSummary({ portfolioData, setScrollable }: Portf
   }, []);
 
   return (
-    <View className="items-center gap-y-5 rounded-2xl pb-5 pt-3">
+    <View className="items-center gap-y-5 rounded-2xl pt-3">
       <View className="flex-row items-center gap-x-2">
         <Text className="text-2xl font-medium text-white">{tDashboard('portfolio')}</Text>
       </View>
@@ -61,13 +61,6 @@ export default function PortfolioSummary({ portfolioData, setScrollable }: Portf
         })}
       </Text>
       <ProfitTag profit={displayPercentage} className="h-8" />
-      {history.length >= 2 && (
-        <PortfolioGraph
-          history={history}
-          onPointSelected={handlePointSelected}
-          setScrollable={setScrollable}
-        />
-      )}
       <View className="flex-row gap-x-3">
         <Button
           intent="primary"
@@ -76,6 +69,13 @@ export default function PortfolioSummary({ portfolioData, setScrollable }: Portf
           onPress={handleViewDetailPress}
         />
       </View>
+      {history.length >= 2 && (
+        <PortfolioGraph
+          history={history}
+          onPointSelected={handlePointSelected}
+          setScrollable={setScrollable}
+        />
+      )}
     </View>
   );
 }

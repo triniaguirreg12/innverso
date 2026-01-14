@@ -32,7 +32,7 @@ export default function BalanceContainer() {
   const isOpen = (key: DialogKey) => activeDialog === key;
 
   return (
-    <View className="rounded-3xl border border-white bg-black pb-4">
+    <View className="-mt-2.5 rounded-3xl border border-white bg-black pb-4">
       {/* TODO remove pb-4 when top ups are implemented */}
       <View className="px-5 pt-4">
         <Text className="mb-3 text-xl font-medium text-white">{tDashboard('availableBalances')}</Text>

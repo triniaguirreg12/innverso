@@ -1,8 +1,9 @@
 import { ComponentColors } from '@/constants/Colors';
 import { PortfolioSnapshot } from '@/lib/types/portfolio';
+import { formatDayMonthYear } from '@/utils/format';
 import { calculateGraphYAxisConfig } from '@/utils/graph';
-import { useEffect, useMemo, useState } from 'react';
-import { View } from 'react-native';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Text, View } from 'react-native';
 import { LineChart } from 'react-native-gifted-charts';
 
 export interface PortfolioGraphProps {
@@ -27,8 +28,9 @@ export default function PortfolioGraph({ history, onPointSelected, setScrollable
   );
 
   useEffect(() => {
-    if (sortedHistory.length && width > 0) {
-      setSpacing(width / sortedHistory.length);
+    if (sortedHistory.length > 1 && width > 0) {
+      const effectiveWidth = width * 0.95;
+      setSpacing(effectiveWidth / (sortedHistory.length - 1));
     }
   }, [sortedHistory, width]);
 
@@ -39,6 +41,15 @@ export default function PortfolioGraph({ history, onPointSelected, setScrollable
     const maxPrice = Math.max(...values);
     return calculateGraphYAxisConfig(minPrice, maxPrice);
   }, [sortedHistory]);
+
+  const pointerLabelComponent = useCallback((items: { date: Date; value: number }[]) => {
+    const dateFormatted = formatDayMonthYear(items[0].date);
+    return (
+      <View className="w-full justify-center rounded-md border border-secondary-500 bg-tertiary-500 p-2">
+        <Text className="text-center text-white">{dateFormatted}</Text>
+      </View>
+    );
+  }, []);
 
   return (
     <View
@@ -81,6 +92,7 @@ export default function PortfolioGraph({ history, onPointSelected, setScrollable
             setScrollable(true);
             onPointSelected(null);
           },
+          pointerLabelComponent,
           shiftPointerLabelY: 45,
           shiftPointerLabelX: -40
         }}
