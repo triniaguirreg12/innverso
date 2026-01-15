@@ -2,6 +2,7 @@ export interface PortfolioSnapshot {
   date: string;
   stocksTotalValue: number;
   realEstateTotalValue: number;
+  balance: number;
   totalPortfolioValue: number;
 }
 
@@ -33,6 +34,8 @@ export interface GetPortfolioResponse {
     yieldPercentage: number;
     totalValue: number;
   };
+  currentPortfolioValue: number;
+  currentPercentageChange: number;
   history: PortfolioSnapshot[];
   variation: PortfolioVariation;
   historicalChange: PortfolioHistoricalChange;
