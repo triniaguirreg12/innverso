@@ -9,12 +9,9 @@ export const usePortfolio = createQuery<GetPortfolioResponse, void, ApiErrorResp
   fetcher: async () => {
     const data = await getPortfolio();
 
-    const stocksTotal = data?.stocks?.totalValue ?? 0;
-    const realEstateTotal = data?.realEstate?.totalValue ?? 0;
-    const portfolioTotal = stocksTotal + realEstateTotal;
-
+    const portfolioTotal = data?.currentPortfolioValue ?? 0;
     const profit = data?.historicalChange?.absoluteChange ?? 0;
-    const profitPercentage = data?.historicalChange?.percentageChange ?? 0;
+    const profitPercentage = data?.currentPercentageChange ?? 0;
 
     balanceActions.setPortfolioBalance({
       total: portfolioTotal,
