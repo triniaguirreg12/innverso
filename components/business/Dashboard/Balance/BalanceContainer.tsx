@@ -15,7 +15,11 @@ import Modal from '../../../common/Modals/Modal';
 
 type DialogKey = 'current' | 'forStocks';
 
-export default function BalanceContainer() {
+interface BalanceContainerProps {
+  isGraphVisible?: boolean;
+}
+
+export default function BalanceContainer({ isGraphVisible = false }: BalanceContainerProps) {
   const { t: tDashboard } = useTranslation(TRANSLATIONS_NAMESPACES.DASHBOARD);
   const [activeDialog, setActiveDialog] = useState<DialogKey | null>(null);
 
@@ -32,7 +36,7 @@ export default function BalanceContainer() {
   const isOpen = (key: DialogKey) => activeDialog === key;
 
   return (
-    <View className="rounded-3xl border border-white bg-black pb-4">
+    <View className={`rounded-3xl border border-white bg-black pb-4 ${isGraphVisible ? '-mt-2.5' : 'mt-4'}`}>
       {/* TODO remove pb-4 when top ups are implemented */}
       <View className="px-5 pt-4">
         <Text className="mb-3 text-xl font-medium text-white">{tDashboard('availableBalances')}</Text>
