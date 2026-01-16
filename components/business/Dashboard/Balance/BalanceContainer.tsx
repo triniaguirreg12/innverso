@@ -5,6 +5,7 @@ import { dSize } from '@/constants/dimensions';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { useCurrentBalance, useStocksBalance } from '@/lib/store';
+import { formatUsdValue } from '@/utils/format';
 import { router } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -51,7 +52,7 @@ export default function BalanceContainer({ isGraphVisible = false }: BalanceCont
         </View>
         <Text className="mb-3 text-2xl font-bold text-white">
           {tDashboard('usdValue', {
-            value: currentBalance.toFixed(2)
+            value: formatUsdValue(currentBalance, 2, false)
           })}
         </Text>
         <View className="flex-row gap-x-3">
@@ -76,7 +77,7 @@ export default function BalanceContainer({ isGraphVisible = false }: BalanceCont
             <InfoIcon height={dSize} width={dSize} color={ComponentColors.white} />
           </Pressable>
         </View>
-        <Text className="mb-3 text-2xl font-bold text-white">{stocksBalance.toFixed(2)} USD</Text>
+        <Text className="mb-3 text-2xl font-bold text-white">{formatUsdValue(stocksBalance, 2, false)} USD</Text>
 
         <View className="flex-row gap-x-3">
           <View className="flex-1">

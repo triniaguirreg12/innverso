@@ -21,6 +21,7 @@ import {
 import { authActions, useCurrentBalance } from '@/lib/store';
 import { WithdrawalTransferMethod } from '@/lib/types/withdrawal';
 import { BankAccount, BankAccountType } from '@/lib/types/withdrawal';
+import { formatUsdValue } from '@/utils/format';
 import { router } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -331,7 +332,7 @@ export default function WithdrawalQuoteScreen() {
                   />
                 </View>
                 <Text className="mt-2 text-sm font-normal text-primary-50/50">
-                  {tWithdrawal('availableBalance')}: ${currentBalance.toFixed(2)} USD
+                  {tWithdrawal('availableBalance')}: ${formatUsdValue(currentBalance, 2, false)} USD
                 </Text>
               </View>
             </View>

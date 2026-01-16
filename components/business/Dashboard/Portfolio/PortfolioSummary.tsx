@@ -2,6 +2,7 @@ import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { usePortfolioProfitPercentage, usePortfolioTotal } from '@/lib/store';
 import { GetPortfolioResponse, PortfolioSnapshot } from '@/lib/types/portfolio';
+import { formatUsdValue } from '@/utils/format';
 import { router } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -57,7 +58,7 @@ export default function PortfolioSummary({ portfolioData, setScrollable }: Portf
       </View>
       <Text className="text-5xl font-bold tracking-tight text-white">
         {tDashboard('usdValue', {
-          value: displayValue.toFixed(2)
+          value: formatUsdValue(displayValue, 2, false)
         })}
       </Text>
       <ProfitTag profit={displayPercentage} className="h-8" />
