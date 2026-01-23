@@ -1,7 +1,6 @@
 import { getPortfolio } from '@/lib/services/portfolio';
 import { balanceActions } from '@/lib/store';
 import { GetPortfolioResponse } from '@/lib/types/portfolio';
-import { addMockIntradayDataToPortfolio } from '@/utils/portfolioMockData';
 import type { ApiErrorResponse } from 'apisauce';
 import { createQuery } from 'react-query-kit';
 
@@ -14,11 +13,9 @@ export const usePortfolio = createQuery<GetPortfolioResponse, void, ApiErrorResp
       throw new Error('Failed to fetch portfolio data');
     }
 
-    const dataWithMockIntraday = addMockIntradayDataToPortfolio(data) ?? data;
-
-    const portfolioTotal = dataWithMockIntraday.currentPortfolioValue ?? 0;
-    const profit = dataWithMockIntraday.historicalChange?.absoluteChange ?? 0;
-    const profitPercentage = dataWithMockIntraday.currentPercentageChange ?? 0;
+    const portfolioTotal = data.currentPortfolioValue ?? 0;
+    const profit = data.historicalChange?.absoluteChange ?? 0;
+    const profitPercentage = data.currentPercentageChange ?? 0;
 
     balanceActions.setPortfolioBalance({
       total: portfolioTotal,
@@ -26,7 +23,7 @@ export const usePortfolio = createQuery<GetPortfolioResponse, void, ApiErrorResp
       profitPercentage
     });
 
-    return dataWithMockIntraday;
+    return data;
   },
   staleTime: 0,
   refetchOnMount: true
