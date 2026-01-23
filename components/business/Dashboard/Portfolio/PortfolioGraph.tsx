@@ -1,6 +1,6 @@
 import { ComponentColors } from '@/constants/Colors';
-import { PortfolioSnapshot } from '@/lib/types/portfolio';
-import { formatDayMonthYear } from '@/utils/format';
+import { PortfolioSnapshot, PortfolioTimePeriodType } from '@/lib/types/portfolio';
+import { formatDayMonthYear, formatHourMinuteSecond } from '@/utils/format';
 import { calculateGraphYAxisConfig } from '@/utils/graph';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Text, View } from 'react-native';
@@ -10,9 +10,15 @@ export interface PortfolioGraphProps {
   history: PortfolioSnapshot[];
   onPointSelected: (snapshot: PortfolioSnapshot | null) => void;
   setScrollable: (scrollable: boolean) => void;
+  selectedPeriod: PortfolioTimePeriodType;
 }
 
-export default function PortfolioGraph({ history, onPointSelected, setScrollable }: PortfolioGraphProps) {
+export default function PortfolioGraph({
+  history,
+  onPointSelected,
+  setScrollable,
+  selectedPeriod
+}: PortfolioGraphProps) {
   const [width, setWidth] = useState(0);
   const [spacing, setSpacing] = useState(0);
 
@@ -42,14 +48,20 @@ export default function PortfolioGraph({ history, onPointSelected, setScrollable
     return calculateGraphYAxisConfig(minPrice, maxPrice);
   }, [sortedHistory]);
 
-  const pointerLabelComponent = useCallback((items: { date: Date; value: number }[]) => {
-    const dateFormatted = formatDayMonthYear(items[0].date);
-    return (
-      <View className="w-full justify-center rounded-md border border-secondary-500 bg-tertiary-500 p-2">
-        <Text className="text-center text-white">{dateFormatted}</Text>
-      </View>
-    );
-  }, []);
+  const pointerLabelComponent = useCallback(
+    (items: { date: Date; value: number }[]) => {
+      const dateFormatted =
+        selectedPeriod === PortfolioTimePeriodType.INTRADAY
+          ? formatHourMinuteSecond(items[0].date)
+          : formatDayMonthYear(items[0].date);
+      return (
+        <View className="w-full justify-center rounded-md border border-secondary-500 bg-tertiary-500 p-2">
+          <Text className="text-center text-white">{dateFormatted}</Text>
+        </View>
+      );
+    },
+    [selectedPeriod]
+  );
 
   return (
     <View

@@ -1,14 +1,17 @@
+import { PORTFOLIO_TIME_PERIODS } from '@/constants/portfolio';
 import { Screens } from '@/constants/screens';
 import { TRANSLATIONS_NAMESPACES } from '@/constants/translations';
 import { usePortfolioProfitPercentage, usePortfolioTotal } from '@/lib/store';
-import { GetPortfolioResponse, PortfolioSnapshot } from '@/lib/types/portfolio';
+import { GetPortfolioResponse, PortfolioSnapshot, PortfolioTimePeriodType } from '@/lib/types/portfolio';
+import { filterHistoryByPeriod } from '@/utils/portfolio';
 import { formatUsdValue } from '@/utils/format';
 import { router } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 
 import Button from '../../../common/Button';
+import GraphTimePeriods from '../../../common/GraphTimePeriods';
 import ProfitTag from '../../../common/ProfitTag/ProfitTag';
 import PortfolioGraph from './PortfolioGraph';
 
@@ -24,8 +27,29 @@ export default function PortfolioSummary({ portfolioData, setScrollable }: Portf
   const profitPercentage = usePortfolioProfitPercentage();
 
   const [selectedSnapshot, setSelectedSnapshot] = useState<PortfolioSnapshot | null>(null);
+  const [selectedPeriod, setSelectedPeriod] = useState<PortfolioTimePeriodType>(
+    PortfolioTimePeriodType.DAILY
+  );
 
   const history = portfolioData?.history ?? [];
+  const intradayHistory = portfolioData?.intradayHistory ?? [];
+
+  const availablePeriods = useMemo(() => {
+    if (intradayHistory.length >= 2) {
+      return PORTFOLIO_TIME_PERIODS;
+    }
+    return PORTFOLIO_TIME_PERIODS.filter(period => period.type === PortfolioTimePeriodType.DAILY);
+  }, [intradayHistory.length]);
+
+  useEffect(() => {
+    if (intradayHistory.length < 2 && selectedPeriod === PortfolioTimePeriodType.INTRADAY) {
+      setSelectedPeriod(PortfolioTimePeriodType.DAILY);
+    }
+  }, [intradayHistory.length, selectedPeriod]);
+
+  const filteredHistory = useMemo(() => {
+    return filterHistoryByPeriod(history, intradayHistory, selectedPeriod);
+  }, [history, intradayHistory, selectedPeriod]);
 
   const displayValue = useMemo(() => {
     if (selectedSnapshot) {
@@ -35,13 +59,16 @@ export default function PortfolioSummary({ portfolioData, setScrollable }: Portf
   }, [selectedSnapshot, portfolioTotal]);
 
   const displayPercentage = useMemo(() => {
-    if (selectedSnapshot && history.length > 0) {
-      const initialValue = history[history.length - 1].totalPortfolioValue;
+    if (selectedSnapshot && filteredHistory.length > 0) {
+      const initialValue = filteredHistory[filteredHistory.length - 1].totalPortfolioValue;
       const selectedValue = selectedSnapshot.totalPortfolioValue;
       return initialValue > 0 ? ((selectedValue - initialValue) / initialValue) * 100 : 0;
     }
+    if (selectedPeriod === PortfolioTimePeriodType.INTRADAY && intradayHistory.length >= 2) {
+      return portfolioData?.intradayPercentageChange ?? 0;
+    }
     return profitPercentage;
-  }, [selectedSnapshot, history, profitPercentage]);
+  }, [selectedSnapshot, filteredHistory, selectedPeriod, portfolioData?.intradayPercentageChange, profitPercentage, intradayHistory.length]);
 
   const handleViewDetailPress = useCallback(() => {
     router.push(Screens.PORTFOLIO);
@@ -70,12 +97,22 @@ export default function PortfolioSummary({ portfolioData, setScrollable }: Portf
           onPress={handleViewDetailPress}
         />
       </View>
-      {history.length >= 2 && (
-        <PortfolioGraph
-          history={history}
-          onPointSelected={handlePointSelected}
-          setScrollable={setScrollable}
-        />
+      {filteredHistory.length >= 2 && (
+        <>
+          <PortfolioGraph
+            history={filteredHistory}
+            onPointSelected={handlePointSelected}
+            setScrollable={setScrollable}
+            selectedPeriod={selectedPeriod}
+          />
+          {availablePeriods.length > 1 && (
+            <GraphTimePeriods
+              selectedPeriod={selectedPeriod}
+              setSelectedPeriod={setSelectedPeriod}
+              timePeriods={availablePeriods}
+            />
+          )}
+        </>
       )}
     </View>
   );
