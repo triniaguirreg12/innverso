@@ -48,20 +48,66 @@ export default function PortfolioGraph({
     return calculateGraphYAxisConfig(minPrice, maxPrice);
   }, [sortedHistory]);
 
+  const isIntraday = selectedPeriod === PortfolioTimePeriodType.INTRADAY;
+
   const pointerLabelComponent = useCallback(
     (items: { date: Date; value: number }[]) => {
-      const dateFormatted =
-        selectedPeriod === PortfolioTimePeriodType.INTRADAY
-          ? formatHourMinuteSecond(items[0].date)
-          : formatDayMonthYear(items[0].date);
+      const dateFormatted = isIntraday
+        ? formatHourMinuteSecond(items[0].date)
+        : formatDayMonthYear(items[0].date);
       return (
         <View className="w-full justify-center rounded-md border border-secondary-500 bg-tertiary-500 p-2">
           <Text className="text-center text-white">{dateFormatted}</Text>
         </View>
       );
     },
-    [selectedPeriod]
+    [isIntraday]
   );
+
+  const chartProps = useMemo(() => {
+    const baseProps: any = {
+      hideAxesAndRules: true,
+      disableScroll: true,
+      initialSpacing: 0,
+      endSpacing: 0,
+      width,
+      spacing,
+      hideYAxisText: true,
+      hideRules: true,
+      data: chartData,
+      yAxisOffset: yAxisConfig.yAxisOffset,
+      maxValue: yAxisConfig.maxValue,
+      trimYAxisAtTop: true
+    };
+
+    if (isIntraday) {
+      baseProps.animateOnDataChange = false;
+      baseProps.hideDataPoints = false;
+      baseProps.areaChart = true;
+      baseProps.color = ComponentColors.secondary['500'];
+      baseProps.dataPointsColor = ComponentColors.secondary['500'];
+      baseProps.dataPointsWidth = 8;
+      baseProps.dataPointsHeight = 8;
+      baseProps.dataPointsRadius = 4;
+      baseProps.startFillColor = ComponentColors.secondary['300'];
+      baseProps.endFillColor = ComponentColors.secondary['300'];
+      baseProps.startOpacity = 0.2;
+      baseProps.endOpacity = 0.01;
+    } else {
+      baseProps.animateOnDataChange = true;
+      baseProps.animationDuration = 1000;
+      baseProps.onDataChangeAnimationDuration = 300;
+      baseProps.hideDataPoints = true;
+      baseProps.areaChart = true;
+      baseProps.color = ComponentColors.secondary['500'];
+      baseProps.startFillColor = ComponentColors.secondary['300'];
+      baseProps.endFillColor = ComponentColors.secondary['300'];
+      baseProps.startOpacity = 0.2;
+      baseProps.endOpacity = 0.01;
+    }
+
+    return baseProps;
+  }, [width, spacing, chartData, yAxisConfig, isIntraday]);
 
   return (
     <View
@@ -73,25 +119,7 @@ export default function PortfolioGraph({
       }}
     >
       <LineChart
-        animateOnDataChange
-        hideDataPoints
-        hideAxesAndRules
-        disableScroll
-        initialSpacing={0}
-        endSpacing={0}
-        width={width}
-        spacing={spacing}
-        hideYAxisText
-        animationDuration={1000}
-        onDataChangeAnimationDuration={300}
-        hideRules
-        areaChart
-        color={ComponentColors.secondary['500']}
-        startFillColor={ComponentColors.secondary['300']}
-        endFillColor={ComponentColors.secondary['300']}
-        startOpacity={0.2}
-        endOpacity={0.01}
-        data={chartData}
+        {...chartProps}
         pointerConfig={{
           pointerColor: ComponentColors.secondary['300'],
           pointerStripColor: ComponentColors.secondary['300'],
