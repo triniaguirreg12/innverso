@@ -35,11 +35,15 @@ export default function PortfolioSummary({ portfolioData, setScrollable }: Portf
   const intradayHistory = portfolioData?.intradayHistory ?? [];
 
   const availablePeriods = useMemo(() => {
-    if (intradayHistory.length >= 2) {
-      return PORTFOLIO_TIME_PERIODS;
-    }
-    return PORTFOLIO_TIME_PERIODS.filter(period => period.type === PortfolioTimePeriodType.DAILY);
-  }, [intradayHistory.length]);
+    const periods = intradayHistory.length >= 2
+      ? PORTFOLIO_TIME_PERIODS
+      : PORTFOLIO_TIME_PERIODS.filter(period => period.type === PortfolioTimePeriodType.DAILY);
+    
+    return periods.map(period => ({
+      ...period,
+      label: tDashboard(period.translationKey)
+    }));
+  }, [intradayHistory.length, tDashboard]);
 
   useEffect(() => {
     if (intradayHistory.length < 2 && selectedPeriod === PortfolioTimePeriodType.INTRADAY) {
@@ -110,6 +114,8 @@ export default function PortfolioSummary({ portfolioData, setScrollable }: Portf
               selectedPeriod={selectedPeriod}
               setSelectedPeriod={setSelectedPeriod}
               timePeriods={availablePeriods}
+              compact
+              className="-mt-6"
             />
           )}
         </>
