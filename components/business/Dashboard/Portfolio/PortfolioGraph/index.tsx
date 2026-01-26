@@ -1,10 +1,16 @@
-import { ComponentColors } from '@/constants/Colors';
 import { PortfolioSnapshot, PortfolioTimePeriodType } from '@/lib/types/portfolio';
 import { formatDayMonthYear, formatHourMinute } from '@/utils/format';
 import { calculateGraphYAxisConfig } from '@/utils/graph';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Text, View } from 'react-native';
 import { LineChart } from 'react-native-gifted-charts';
+import {
+  DEFAULT_CHART_CONFIG,
+  INTRADAY_CHART_CONFIG,
+  POINTER_CONFIG_BASE,
+  X_AXIS_LABEL_STYLE,
+  Y_AXIS_THRESHOLDS
+} from './config';
 
 export interface PortfolioGraphProps {
   history: PortfolioSnapshot[];
@@ -43,7 +49,7 @@ export default function PortfolioGraph({
           value: snapshot.totalPortfolioValue,
           date,
           label: showLabel ? formatHourMinute(date) : '',
-          labelTextStyle: { color: '#9CA3AF', fontSize: 10 }
+          labelTextStyle: X_AXIS_LABEL_STYLE
         };
       }),
     [sortedHistory, isIntraday, xAxisLabelInterval]
@@ -61,8 +67,9 @@ export default function PortfolioGraph({
     const values = sortedHistory.map(s => s.totalPortfolioValue);
     const minPrice = Math.min(...values);
     const maxPrice = Math.max(...values);
-    return calculateGraphYAxisConfig(minPrice, maxPrice);
-  }, [sortedHistory]);
+    const threshold = isIntraday ? Y_AXIS_THRESHOLDS.intraday : Y_AXIS_THRESHOLDS.default;
+    return calculateGraphYAxisConfig(minPrice, maxPrice, threshold);
+  }, [sortedHistory, isIntraday]);
 
   const pointerLabelComponent = useCallback(
     (items: { date: Date; value: number }[]) => {
@@ -79,7 +86,7 @@ export default function PortfolioGraph({
   );
 
   const chartProps = useMemo(() => {
-    const baseProps: any = {
+    const baseProps = {
       disableScroll: true,
       initialSpacing: 0,
       endSpacing: 0,
@@ -93,38 +100,9 @@ export default function PortfolioGraph({
       trimYAxisAtTop: true
     };
 
-    if (isIntraday) {
-      baseProps.hideAxesAndRules = false;
-      baseProps.xAxisColor = 'transparent';
-      baseProps.yAxisColor = 'transparent';
-      baseProps.xAxisLabelsHeight = 20;
-      baseProps.animateOnDataChange = false;
-      baseProps.hideDataPoints = false;
-      baseProps.areaChart = true;
-      baseProps.color = ComponentColors.secondary['500'];
-      baseProps.dataPointsColor = ComponentColors.secondary['500'];
-      baseProps.dataPointsWidth = 8;
-      baseProps.dataPointsHeight = 8;
-      baseProps.dataPointsRadius = 4;
-      baseProps.startFillColor = ComponentColors.secondary['300'];
-      baseProps.endFillColor = ComponentColors.secondary['300'];
-      baseProps.startOpacity = 0.2;
-      baseProps.endOpacity = 0.01;
-    } else {
-      baseProps.hideAxesAndRules = true;
-      baseProps.animateOnDataChange = true;
-      baseProps.animationDuration = 1000;
-      baseProps.onDataChangeAnimationDuration = 300;
-      baseProps.hideDataPoints = true;
-      baseProps.areaChart = true;
-      baseProps.color = ComponentColors.secondary['500'];
-      baseProps.startFillColor = ComponentColors.secondary['300'];
-      baseProps.endFillColor = ComponentColors.secondary['300'];
-      baseProps.startOpacity = 0.2;
-      baseProps.endOpacity = 0.01;
-    }
+    const periodConfig = isIntraday ? INTRADAY_CHART_CONFIG : DEFAULT_CHART_CONFIG;
 
-    return baseProps;
+    return { ...baseProps, ...periodConfig };
   }, [width, spacing, chartData, yAxisConfig, isIntraday]);
 
   return (
@@ -139,10 +117,7 @@ export default function PortfolioGraph({
       <LineChart
         {...chartProps}
         pointerConfig={{
-          pointerColor: ComponentColors.secondary['300'],
-          pointerStripColor: ComponentColors.secondary['300'],
-          activatePointersInstantlyOnTouch: true,
-          pointerLabelWidth: 100,
+          ...POINTER_CONFIG_BASE,
           onTouchStart: () => {
             setScrollable(false);
           },
@@ -150,9 +125,7 @@ export default function PortfolioGraph({
             setScrollable(true);
             onPointSelected(null);
           },
-          pointerLabelComponent,
-          shiftPointerLabelY: 45,
-          shiftPointerLabelX: -40
+          pointerLabelComponent
         }}
         getPointerProps={(value: { pointerIndex: number; pointerX: number; pointerY: number }) => {
           if (value.pointerX === 0) {

@@ -10,10 +10,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 
-import Button from '../../../common/Button';
-import GraphTimePeriods from '../../../common/GraphTimePeriods';
-import ProfitTag from '../../../common/ProfitTag/ProfitTag';
-import PortfolioGraph from './PortfolioGraph';
+import Button from '../../../../common/Button';
+import GraphTimePeriods from '../../../../common/GraphTimePeriods';
+import ProfitTag from '../../../../common/ProfitTag/ProfitTag';
+import PortfolioGraph from '../PortfolioGraph';
 
 interface PortfolioSummaryProps {
   portfolioData: GetPortfolioResponse | undefined;
