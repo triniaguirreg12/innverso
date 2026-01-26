@@ -1,6 +1,6 @@
 import { ComponentColors } from '@/constants/Colors';
 import { PortfolioSnapshot, PortfolioTimePeriodType } from '@/lib/types/portfolio';
-import { formatDayMonthYear, formatHourMinuteSecond } from '@/utils/format';
+import { formatDayMonthYear, formatHourMinute } from '@/utils/format';
 import { calculateGraphYAxisConfig } from '@/utils/graph';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Text, View } from 'react-native';
@@ -22,15 +22,31 @@ export default function PortfolioGraph({
   const [width, setWidth] = useState(0);
   const [spacing, setSpacing] = useState(0);
 
+  const isIntraday = selectedPeriod === PortfolioTimePeriodType.INTRADAY;
+
   const sortedHistory = useMemo(() => [...history].reverse(), [history]);
+
+  const xAxisLabelInterval = useMemo(() => {
+    const length = sortedHistory.length;
+    if (length <= 4) return 1;
+    if (length <= 8) return 2;
+    if (length <= 12) return 3;
+    return Math.ceil(length / 4);
+  }, [sortedHistory.length]);
 
   const chartData = useMemo(
     () =>
-      sortedHistory.map(snapshot => ({
-        value: snapshot.totalPortfolioValue,
-        date: new Date(snapshot.date)
-      })),
-    [sortedHistory]
+      sortedHistory.map((snapshot, index) => {
+        const date = new Date(snapshot.date);
+        const showLabel = isIntraday && index % xAxisLabelInterval === 0;
+        return {
+          value: snapshot.totalPortfolioValue,
+          date,
+          label: showLabel ? formatHourMinute(date) : '',
+          labelTextStyle: { color: '#9CA3AF', fontSize: 10 }
+        };
+      }),
+    [sortedHistory, isIntraday, xAxisLabelInterval]
   );
 
   useEffect(() => {
@@ -48,12 +64,10 @@ export default function PortfolioGraph({
     return calculateGraphYAxisConfig(minPrice, maxPrice);
   }, [sortedHistory]);
 
-  const isIntraday = selectedPeriod === PortfolioTimePeriodType.INTRADAY;
-
   const pointerLabelComponent = useCallback(
     (items: { date: Date; value: number }[]) => {
       const dateFormatted = isIntraday
-        ? formatHourMinuteSecond(items[0].date)
+        ? formatHourMinute(items[0].date)
         : formatDayMonthYear(items[0].date);
       return (
         <View className="w-full justify-center rounded-md border border-secondary-500 bg-tertiary-500 p-2">
@@ -66,7 +80,6 @@ export default function PortfolioGraph({
 
   const chartProps = useMemo(() => {
     const baseProps: any = {
-      hideAxesAndRules: true,
       disableScroll: true,
       initialSpacing: 0,
       endSpacing: 0,
@@ -81,6 +94,10 @@ export default function PortfolioGraph({
     };
 
     if (isIntraday) {
+      baseProps.hideAxesAndRules = false;
+      baseProps.xAxisColor = 'transparent';
+      baseProps.yAxisColor = 'transparent';
+      baseProps.xAxisLabelsHeight = 20;
       baseProps.animateOnDataChange = false;
       baseProps.hideDataPoints = false;
       baseProps.areaChart = true;
@@ -94,6 +111,7 @@ export default function PortfolioGraph({
       baseProps.startOpacity = 0.2;
       baseProps.endOpacity = 0.01;
     } else {
+      baseProps.hideAxesAndRules = true;
       baseProps.animateOnDataChange = true;
       baseProps.animationDuration = 1000;
       baseProps.onDataChangeAnimationDuration = 300;
