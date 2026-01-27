@@ -8,10 +8,14 @@ export const usePortfolio = createQuery<GetPortfolioResponse, void, ApiErrorResp
   queryKey: ['/portfolio'],
   fetcher: async () => {
     const data = await getPortfolio();
+    
+    if (!data) {
+      throw new Error('Failed to fetch portfolio data');
+    }
 
-    const portfolioTotal = data?.currentPortfolioValue ?? 0;
-    const profit = data?.historicalChange?.absoluteChange ?? 0;
-    const profitPercentage = data?.currentPercentageChange ?? 0;
+    const portfolioTotal = data.currentPortfolioValue ?? 0;
+    const profit = data.historicalChange?.absoluteChange ?? 0;
+    const profitPercentage = data.currentPercentageChange ?? 0;
 
     balanceActions.setPortfolioBalance({
       total: portfolioTotal,

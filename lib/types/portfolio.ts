@@ -1,3 +1,8 @@
+export enum PortfolioTimePeriodType {
+  INTRADAY = 'intraday',
+  DAILY = 'daily'
+}
+
 export interface PortfolioSnapshot {
   date: string;
   stocksTotalValue: number;
@@ -37,6 +42,8 @@ export interface GetPortfolioResponse {
   currentPortfolioValue: number;
   currentPercentageChange: number;
   history: PortfolioSnapshot[];
+  intradayHistory: PortfolioSnapshot[];
+  intradayPercentageChange: number;
   variation: PortfolioVariation;
   historicalChange: PortfolioHistoricalChange;
 }

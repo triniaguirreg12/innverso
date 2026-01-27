@@ -53,3 +53,11 @@ export const formatHourMinuteSecond = (date: Date) => {
     second: '2-digit'
   });
 };
+
+export const formatHourMinute = (date: Date) => {
+  return date.toLocaleTimeString(getLocale(), {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false
+  });
+};
