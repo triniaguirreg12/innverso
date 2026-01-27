@@ -15,8 +15,8 @@
   "availableBalances": "Available balances",
   "current": "Current",
   "forStocks": "For stocks",
-  "timePeriod24H": "24H",
-  "timePeriodDaily": "Daily",
+  "timePeriod24H": "Hours",
+  "timePeriodDaily": "Days",
   "modals": {
     "current": {
       "title": "Current balance",
