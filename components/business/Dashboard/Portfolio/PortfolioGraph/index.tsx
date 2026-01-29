@@ -30,7 +30,13 @@ export default function PortfolioGraph({
 
   const isIntraday = selectedPeriod === PortfolioTimePeriodType.INTRADAY;
 
-  const sortedHistory = useMemo(() => [...history].reverse(), [history]);
+  const sortedHistory = useMemo(() => {
+    if (history.length < 2) return history;
+    const firstDate = new Date(history[0].date).getTime();
+    const lastDate = new Date(history[history.length - 1].date).getTime();
+    const isAscending = firstDate < lastDate;
+    return isAscending ? history : [...history].reverse();
+  }, [history]);
 
   const xAxisLabelInterval = useMemo(() => {
     const length = sortedHistory.length;
